@@ -59,6 +59,23 @@ Bitta 64-bitli katak shunday **9.7 million oynani** manzillaydi.
 `1 000 000 000 000 001` → `A+1` (A = 10¹⁵). Siljishlar ustida hisoblash
 **2.74x tez** (0.481 s → 0.176 s), natija aynan bir xil.
 
+### BST: yangi sanoq tizimi
+
+| Ma'lumot | Matn | bit-pack | **BST** | Tejash |
+|---|---|---|---|---|
+| 10¹⁵ atrofida | 16.00 | 6.25 | **2.13** | **7.51x** |
+| Uch langar | 16.00 | 6.38 | **2.87** | **5.58x** |
+
+`1 000 000 000 000 001` → `A+1`. Grammatika, kanonik eng qisqa shakl va
+binar format — `docs/13`.
+
+### C tezligi
+
+| Amal | Python | C | Tezlashish |
+|---|---|---|---|
+| 200k yozish | 0.186 s | 0.073 s | 2.5x |
+| 200k o'qish | 0.144 s | 0.032 s | 4.5x |
+
 ### M-model (o'rganiladigan kodek)
 
 | Ma'lumot | Model | Entropiya | Tejash |
@@ -106,6 +123,7 @@ docs/
   10-oyna.md               1.9 trillion son -> bitta katak (41 bit)
   11-100tb.md              100 TB: nima qisqaradi, nima yo'q
   12-bekzodjon-raqamlari.md «A+1» yozuvi, AI/GPU tahlili
+  13-bst-sanoq-tizimi.md   yangi sanoq tizimi: grammatika, format, C, CP ID
 impl/
   bcodec.py                kodek (B-son, B-xona, B-token, S-son, I-son)
   bench.py                 asosiy benchmark
@@ -114,20 +132,25 @@ impl/
   window.py                bitta oyna (100 mlrd .. 1.999 trln)
   model.py                 arifmetik koder + o'rganiladigan model
   symbolic.py              langar jadvali: «A+1» yozuvi
-  tests/                   53 test
+  notation.py              BST: nomlar, ifodalar, binar format
+  cp_ids.py                CryptoPrince ID: 12 -> 5 bayt
+  bpack.c + fastbits.py    C bit-packer (2.5-4.5x)
+  tests/                   58 test
 ```
 
 ## Ishga tushirish
 
 ```bash
 cd impl
-python3 -m pytest -q      # 53 test
+python3 -m pytest -q      # 58 test
 python3 bench.py          # asosiy o'lchov
 python3 compare.py        # gzip/xz/Elias/Golomb/Gorilla bilan
 python3 scale.py          # trillion hisobi
 python3 window.py         # bitta oyna: 41 bit
 python3 model.py          # o'rganiladigan model (entropiya)
 python3 symbolic.py       # «A+1» yozuvi + siljishlarda hisoblash
+python3 notation.py       # BST: A, A+1, A·1000+7
+python3 cp_ids.py         # CryptoPrince ID qadoqlash
 ```
 
 ## Halol chegara

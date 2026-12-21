@@ -7,3 +7,5 @@ hpc/bzt_hpc
 hpc/results/*.csv
 hpc/results/dump*/
 hpc/results/*.time
+*.o
+hpc/results/dump/

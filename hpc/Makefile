@@ -1,9 +1,11 @@
 CXX ?= g++
-CXXFLAGS ?= -O3 -march=native -std=c++17 -fopenmp -Wall -Wextra
+ARCH ?= native
+CXXFLAGS ?= -O3 -march=$(ARCH) -std=c++17 -fopenmp -Wall -Wextra
 N ?= 10000000
 REPS ?= 5
 
 .PHONY: all test check bench local clean
+# VM da SIGILL bo'lsa: make ARCH=x86-64-v2
 
 all: build/bzt_hpc
 

@@ -211,7 +211,10 @@ python3 bzt_benchmark.py --seconds 60   # BZT-30 tez tekshiruv
 cd hpc && make && make test && make check   # HPC paketi: qurish + testlar
 ./run_local.sh 10000000 5                   # barcha datasetlar + tahlil
 
-cd glyph && python3 ygoabt.py --out-dir img   # belgilar + legenda + sxema
+./verify.sh                                   # hammasi: testlar + hisob + rasm + C++
+cd glyph && python3 hisob.py 10123456789      # hisob-kitob jadvali (qo'lda tekshiruv)
+python3 hisob.py --batch                      # hajm jadvali (1e3 … 1e9)
+python3 ygoabt.py --out-dir img               # belgilar + legenda + sxema
 python3 poster.py                             # to'liq poster (1600x1200)
 python3 demo_bzt.py                           # YGÖABT + BZT-30 birgalikda
 ```

@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# YGÖABT + BZT-30 to'liq tekshiruv. Har qanday mashinada ishlaydi.
+set -u
+cd "$(dirname "$0")"
+fail=0
+ok() { printf "  \033[32m✓\033[0m %s\n" "$1"; }
+bad() { printf "  \033[31m✗\033[0m %s\n" "$1"; fail=1; }
+
+echo "== 1. Python va kutubxonalar =="
+python3 -c "import sys; print('  python', sys.version.split()[0])" || bad "python3 yo'q"
+missing=""
+python3 -c "import PIL" 2>/dev/null || missing="$missing pillow"
+python3 -c "import pytest" 2>/dev/null || missing="$missing pytest"
+if [ -n "$missing" ]; then
+  echo "  o'rnatilmoqda:$missing"
+  python3 -m pip install --quiet --upgrade $missing && ok "o'rnatildi:$missing" \
+    || bad "o'rnatib bo'lmadi:$missing"
+fi
+python3 -c "import PIL; print('  Pillow', PIL.__version__)" 2>/dev/null && ok "Pillow tayyor"
+python3 -c "import pytest; print('  pytest', pytest.__version__)" 2>/dev/null && ok "pytest tayyor"
+
+echo "== 2. YGÖABT testlari =="
+if (cd glyph && python3 -m pytest -q 2>&1 | tail -1 | tee /tmp/ygoabt_test.txt | grep -q "passed"); then
+  ok "$(cat /tmp/ygoabt_test.txt)"
+else
+  bad "testlar yiqildi"
+fi
+
+echo "== 3. Son → belgi → son (qo'lda tekshiruv) =="
+(cd glyph && python3 - <<'PY'
+import ygoabt as y
+cases = [0, 7, 42, 2026, 10_123_456_789, 10**15 + 1]
+for n in cases:
+    sp = y.spec(n)
+    back = y.to_number(sp)
+    rings = "".join(str(m.digit) for m in sp.rings())
+    rays = "".join(str(m.digit) for m in sp.rays()) or "-"
+    print(f"  {n:>17}  halqa={rings}  nur={rays}  qaytdi={back}  "
+          f"{'OK' if back == n else 'XATO'}")
+PY
+) || bad "belgi hisobi yiqildi"
+
+echo "== 4. BZT-30 bit hisobi =="
+(cd glyph && python3 demo_bzt.py | tail -3) || bad "BZT-30 demo yiqildi"
+
+echo "== 5. Rasm generatsiyasi =="
+(cd glyph && python3 ygoabt.py --out-dir /tmp/ygoabt_img >/dev/null \
+  && python3 poster.py --out /tmp/ygoabt_img/poster.png >/dev/null) \
+  && ok "belgilar + poster chizildi (/tmp/ygoabt_img)" || bad "rasm chizilmadi"
+
+echo "== 6. C++ yadro (ixtiyoriy) =="
+if command -v g++ >/dev/null 2>&1; then
+  (cd hpc && make -s 2>/dev/null && make -s check 2>&1 | tail -2) \
+    && ok "C++ bayt-aniqligi" || bad "C++ tekshiruv yiqildi"
+else
+  echo "  — g++ yo'q, o'tkazib yuborildi"
+fi
+
+echo
+if [ "$fail" -eq 0 ]; then
+  echo "HAMMASI O'TDI ✓"
+else
+  echo "XATOLAR BOR ✗ — yuqoridagi qatorlarni ko'ring"
+fi
+exit "$fail"

@@ -5,6 +5,20 @@
 **Ko'p xonali sonlarni bitta xonaga jamlash nazariyasi va uning ishlaydigan
 realizatsiyasi.**
 
+> ### 🆕 v2 — «Yadro va halqalar» (2026)
+>
+> Yangi nashr: son = **yadro + halqa**. Markazda `0`, atrofida `0.99 → 0.999 → 0.9999`;
+> son `1` ga yetsa — **yangi yadro**. Shakllar alifbosi va «12» lik tizim olib tashlandi.
+>
+> - 📕 [Kitob, 49 sahifa (PDF)](v2-yadro-halqa/book/BEKZODJON_THEORY_YADRO.pdf)
+> - 🖼 [A3 plakat](v2-yadro-halqa/book/BZT_POSTER_A3.pdf) · [PNG](v2-yadro-halqa/images/poster.png)
+> - 💻 [Kod va hujjatlar](v2-yadro-halqa/README.md) — `bzt3/ring.py`, testlar, rasmlar, kitob matni
+> - 📊 Natijalar: chegara yaqinida aniqlik **21× … 9.4 mln×**, bit **27 → 13**,
+>   besh mezon boʻyicha **22/25** (float32 — 13, posit — 17)
+>
+> Oldingi (v1) materiallar quyida oʻz holida saqlangan.
+
+
 > G'oya: 10 ta raqamni, 100 tasini, trillionlab raqamni bitta «xona» — bitta
 > katak, bitta token, bitta indeks — ko'rinishida saqlash. Natijada ma'lumot
 > hajmi kamayadi, o'qish va javob berish tezligi oshadi.

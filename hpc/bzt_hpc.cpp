@@ -103,6 +103,76 @@ std::vector<uint32_t> unpack30(const std::vector<uint8_t>& in, size_t n, int thr
     return out;
 }
 
+// 8 qiymat = 240 bit = 30 bayt, to'liq ochilgan (branchsiz) variant.
+inline void pack8(const uint32_t* v, uint8_t* dst) {
+    const uint64_t v0 = v[0] & MASK30, v1 = v[1] & MASK30;
+    const uint64_t v2 = v[2] & MASK30, v3 = v[3] & MASK30;
+    const uint64_t v4 = v[4] & MASK30, v5 = v[5] & MASK30;
+    const uint64_t v6 = v[6] & MASK30, v7 = v[7] & MASK30;
+    const uint64_t w0 = v0 | (v1 << 30) | ((v2 & 0xF) << 60);
+    const uint64_t w1 = (v2 >> 4) | (v3 << 26) | ((v4 & 0xFF) << 56);
+    const uint64_t w2 = (v4 >> 8) | (v5 << 22) | ((v6 & 0xFFF) << 52);
+    const uint64_t w3 = (v6 >> 12) | (v7 << 18);
+    std::memcpy(dst, &w0, 8);
+    std::memcpy(dst + 8, &w1, 8);
+    std::memcpy(dst + 16, &w2, 8);
+    std::memcpy(dst + 24, &w3, 6);
+}
+
+inline void unpack8(const uint8_t* src, uint32_t* out) {
+    uint64_t w0 = 0, w1 = 0, w2 = 0, w3 = 0;
+    std::memcpy(&w0, src, 8);
+    std::memcpy(&w1, src + 8, 8);
+    std::memcpy(&w2, src + 16, 8);
+    std::memcpy(&w3, src + 24, 6);
+    out[0] = static_cast<uint32_t>(w0 & MASK30);
+    out[1] = static_cast<uint32_t>((w0 >> 30) & MASK30);
+    out[2] = static_cast<uint32_t>(((w0 >> 60) | (w1 << 4)) & MASK30);
+    out[3] = static_cast<uint32_t>((w1 >> 26) & MASK30);
+    out[4] = static_cast<uint32_t>(((w1 >> 56) | (w2 << 8)) & MASK30);
+    out[5] = static_cast<uint32_t>((w2 >> 22) & MASK30);
+    out[6] = static_cast<uint32_t>(((w2 >> 52) | (w3 << 12)) & MASK30);
+    out[7] = static_cast<uint32_t>((w3 >> 18) & MASK30);
+}
+
+std::vector<uint8_t> pack30_fast(const std::vector<uint32_t>& in, int threads) {
+    const size_t n = in.size();
+    const size_t groups = (n + GROUP - 1) / GROUP;
+    std::vector<uint8_t> out(groups * GROUP_BYTES, 0);
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static) num_threads(threads)
+#endif
+    for (long long gg = 0; gg < static_cast<long long>(groups); ++gg) {
+        const size_t g = static_cast<size_t>(gg);
+        const size_t idx = g * GROUP;
+        if (idx + GROUP <= n) {
+            pack8(&in[idx], &out[g * GROUP_BYTES]);
+        } else {
+            pack_group(&in[idx], &out[g * GROUP_BYTES], n - idx);
+        }
+    }
+    out.resize((n * BITS + 7) / 8);
+    return out;
+}
+
+std::vector<uint32_t> unpack30_fast(const std::vector<uint8_t>& in, size_t n, int threads) {
+    std::vector<uint32_t> out(n);
+    const size_t groups = (n + GROUP - 1) / GROUP;
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static) num_threads(threads)
+#endif
+    for (long long gg = 0; gg < static_cast<long long>(groups); ++gg) {
+        const size_t g = static_cast<size_t>(gg);
+        const size_t idx = g * GROUP;
+        if (idx + GROUP <= n) {
+            unpack8(&in[g * GROUP_BYTES], &out[idx]);
+        } else {
+            unpack_group(&in[g * GROUP_BYTES], in.size() - g * GROUP_BYTES, &out[idx], n - idx);
+        }
+    }
+    return out;
+}
+
 void put_varint(std::vector<uint8_t>& out, uint64_t v) {
     while (v >= 0x80) {
         out.push_back(static_cast<uint8_t>((v & 0x7F) | 0x80));
@@ -305,6 +375,10 @@ int main(int argc, char** argv) {
     // ── optional byte-exact dump for the Python cross-check ──────────────
     if (!dump_dir.empty()) {
         const std::vector<uint8_t> packed = pack30(input, threads);
+        if (pack30_fast(input, threads) != packed) {
+            std::cerr << "pack30_fast layout mismatch\n";
+            return 3;
+        }
         const std::vector<uint32_t> decoded = unpack30(packed, n, threads);
         std::ofstream(dump_dir + "/input.bin", std::ios::binary)
             .write(reinterpret_cast<const char*>(input.data()), n * 4);
@@ -349,6 +423,8 @@ int main(int argc, char** argv) {
     // BZT-30: single thread and OpenMP.
     run("bzt30_scalar", 1, pack30, unpack30, payload_bzt);
     if (threads > 1) run("bzt30_omp", threads, pack30, unpack30, payload_bzt);
+    run("bzt30_fast", 1, pack30_fast, unpack30_fast, payload_bzt);
+    if (threads > 1) run("bzt30_fast_omp", threads, pack30_fast, unpack30_fast, payload_bzt);
 
     // Delta + varint: strong baseline for structured data.
     {

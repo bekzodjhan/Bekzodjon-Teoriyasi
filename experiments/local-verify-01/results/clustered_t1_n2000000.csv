@@ -1,0 +1,5 @@
+dataset,method,threads,n,payload_bytes,total_bytes,enc_med_s,dec_med_s,enc_Mvals_s,dec_Mvals_s,peak_rss_mb,exact
+clustered,uint32_memcpy,1,2000000,8000000,8000032,0.00437236,0.0038756,457.419,516.049,41.7305,yes
+clustered,uint32_scalar,1,2000000,8000000,8000032,0.00319872,0.0009442,625.25,2118.2,41.7305,yes
+clustered,bzt30_scalar,1,2000000,7500000,7500032,0.00418467,0.00448233,477.935,446.197,41.7305,yes
+clustered,delta_varint,1,2000000,9155883,9155915,0.0164863,0.0099621,121.313,200.761,59.2461,yes

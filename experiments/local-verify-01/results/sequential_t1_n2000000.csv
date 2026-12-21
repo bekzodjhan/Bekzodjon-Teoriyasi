@@ -1,0 +1,5 @@
+dataset,method,threads,n,payload_bytes,total_bytes,enc_med_s,dec_med_s,enc_Mvals_s,dec_Mvals_s,peak_rss_mb,exact
+sequential,uint32_memcpy,1,2000000,8000000,8000032,0.00437354,0.0039547,457.295,505.727,41.7305,yes
+sequential,uint32_scalar,1,2000000,8000000,8000032,0.00307476,0.00088177,650.457,2268.17,41.7305,yes
+sequential,bzt30_scalar,1,2000000,7500000,7500032,0.00416144,0.00442722,480.603,451.751,41.7305,yes
+sequential,delta_varint,1,2000000,2000000,2000032,0.00264189,0.00245038,757.034,816.2,41.7305,yes

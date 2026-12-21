@@ -212,6 +212,7 @@ cd hpc && make && make test && make check   # HPC paketi: qurish + testlar
 ./run_local.sh 10000000 5                   # barcha datasetlar + tahlil
 
 ./verify.sh                                   # hammasi: testlar + hisob + rasm + C++
+./experiments/run_experiment.sh <id> -- ./verify.sh   # muhit + log + hisobot
 cd glyph && python3 hisob.py 10123456789      # hisob-kitob jadvali (qo'lda tekshiruv)
 python3 hisob.py --batch                      # hajm jadvali (1e3 … 1e9)
 python3 ygoabt.py --out-dir img               # belgilar + legenda + sxema

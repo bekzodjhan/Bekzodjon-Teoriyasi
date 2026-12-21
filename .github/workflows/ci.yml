@@ -39,8 +39,14 @@ jobs:
               --csv "results/ci-$d.csv"
           done
 
-      - name: Natijalar
+      - name: Natijalar (logga)
         if: always()
+        run: cat hpc/results/*.csv 2>/dev/null || true
+
+      # GitHub artifact kvotasi to'lgan bo'lsa ham job yiqilmasin
+      - name: Natijalar (artifact)
+        if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: verify-log

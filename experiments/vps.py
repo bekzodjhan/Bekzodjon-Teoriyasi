@@ -64,6 +64,13 @@ def upload(client, local: str, remote: str) -> None:
     print(f"yuklandi: {local} -> {remote}")
 
 
+def download(client, remote: str, local: str) -> None:
+    sftp = client.open_sftp()
+    sftp.get(remote, local)
+    sftp.close()
+    print(f"olindi: {remote} -> {local}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", default=os.environ.get("VPS_HOST"))
@@ -71,6 +78,7 @@ def main() -> int:
     ap.add_argument("--port", type=int, default=int(os.environ.get("VPS_PORT", "22")))
     ap.add_argument("--key", default=os.environ.get("VPS_KEY"))
     ap.add_argument("--upload", action="append", default=[], metavar="LOCAL:REMOTE")
+    ap.add_argument("--download", action="append", default=[], metavar="REMOTE:LOCAL")
     ap.add_argument("cmd", nargs=argparse.REMAINDER)
     a = ap.parse_args()
 
@@ -88,6 +96,9 @@ def main() -> int:
             local, _, remote = spec.partition(":")
             upload(client, local, remote)
         rc = run(client, cmd)
+        for spec in a.download:
+            remote, _, local = spec.partition(":")
+            download(client, remote, local)
     finally:
         client.close()
     print(f"\n[exit {rc}]")

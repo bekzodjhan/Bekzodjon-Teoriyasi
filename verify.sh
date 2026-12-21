@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # YGÖABT + BZT-30 to'liq tekshiruv. Har qanday mashinada ishlaydi.
 set -u
+set -o pipefail
 cd "$(dirname "$0")"
 fail=0
 ok() { printf "  \033[32m✓\033[0m %s\n" "$1"; }
@@ -50,8 +51,12 @@ echo "== 5. Rasm generatsiyasi =="
 
 echo "== 6. C++ yadro (ixtiyoriy) =="
 if command -v g++ >/dev/null 2>&1; then
-  (cd hpc && make -s 2>/dev/null && make -s check 2>&1 | tail -2) \
-    && ok "C++ bayt-aniqligi" || bad "C++ tekshiruv yiqildi"
+  # har doim qayta qurish: boshqa mashinada qurilgan binary SIGILL beradi
+  if (cd hpc && make -s clean && make -s && make -s check); then
+    ok "C++ bayt-aniqligi (yangi build)"
+  else
+    bad "C++ tekshiruv yiqildi"
+  fi
 else
   echo "  — g++ yo'q, o'tkazib yuborildi"
 fi

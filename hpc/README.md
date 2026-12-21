@@ -60,6 +60,15 @@ python3 analyze.py results/*.csv --out results/summary.md
 5. **Cross-language check.** `--dump-dir` + `bzt_reference.py --check-dump`
    proves the C++ and Python bytes are identical.
 
+## Boshqa mashinada qurilgan binary
+
+`build/bzt_hpc` ni ko'chirib yubormang: `-march=native` binary boshqa CPU da
+`SIGILL` (Illegal instruction) beradi. Har yangi mashinada:
+
+```bash
+make clean && make          # yoki VM uchun: make ARCH=x86-64-v2
+```
+
 ## Honest limits
 
 - Payload-only microbenchmark; no file system, index or random-access cost.

@@ -640,6 +640,7 @@ int main(int argc, char** argv) {
     std::string dataset = "uniform";
     std::string csv_path;
     std::string dump_dir;
+    std::string dump_raw;
     uint64_t seed = 20261221;
 
     for (int i = 1; i < argc; ++i) {
@@ -658,6 +659,7 @@ int main(int argc, char** argv) {
         else if (a == "--seed") seed = std::stoull(next("--seed"));
         else if (a == "--csv") csv_path = next("--csv");
         else if (a == "--dump-dir") dump_dir = next("--dump-dir");
+        else if (a == "--dump-raw") dump_raw = next("--dump-raw");
         else {
             std::cerr << "unknown argument: " << a << "\n";
             return 2;
@@ -676,6 +678,13 @@ int main(int argc, char** argv) {
     }
 
     const std::vector<uint32_t> input = make_dataset(dataset, n, seed);
+
+    if (!dump_raw.empty()) {
+        std::ofstream f(dump_raw, std::ios::binary);
+        f.write(reinterpret_cast<const char*>(input.data()),
+                static_cast<std::streamsize>(n * 4));
+        std::cout << "raw dumped: " << dump_raw << " (" << n * 4 << " bayt)\n";
+    }
 
     // ── optional byte-exact dump for the Python cross-check ──────────────
     if (!dump_dir.empty()) {

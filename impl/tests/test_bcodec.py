@@ -229,6 +229,31 @@ def test_model_close_to_entropy_on_skewed():
     assert len(blob) <= entropy_bytes * 1.05 + 8
 
 
+def test_symbolic_roundtrip():
+    import symbolic
+    values = [10**15 + i for i in range(1000)]
+    table = symbolic.AnchorTable.learn(values, k=8)
+    blob = table.encode(values)
+    assert table.decode(blob) == values
+
+
+def test_symbolic_render():
+    import symbolic
+    table = symbolic.AnchorTable([10**15])
+    assert table.render(10**15) == "A"
+    assert table.render(10**15 + 5) == "A+5"
+    assert table.render(10**15 - 5) == "A-5"
+
+
+def test_symbolic_beats_text_on_clusters():
+    import symbolic
+    values = [10**15 + (i % 100) for i in range(5000)]
+    table = symbolic.AnchorTable.learn(values, k=16)
+    blob = table.encode(values)
+    text = sum(len(str(v)) for v in values)
+    assert len(blob) < text / 5
+
+
 def test_empty_inputs():
     assert decode(encode([])) == []
     assert decode_delta(encode_delta([])) == []

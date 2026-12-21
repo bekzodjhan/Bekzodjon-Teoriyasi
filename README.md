@@ -48,6 +48,17 @@ B-kodek eng kichik **va** eng tez o'qiydigan usul. Chegara: 5.40 bayt
 `100 000 000 000 .. 1 999 999 999 999` = 1.9·10¹² xil qiymat → **41 bit**.
 Bitta 64-bitli katak shunday **9.7 million oynani** manzillaydi.
 
+### Bekzodjon raqamlari: «A+1» yozuvi
+
+| Ma'lumot | Matn | bit-pack | **B-yozuv** | Tejash |
+|---|---|---|---|---|
+| 10¹⁵ atrofida to'plangan | 16.00 | 6.25 | **2.11** | **7.58x** |
+| Uch langar atrofida | 16.00 | 6.38 | **2.87** | **5.58x** |
+| Tasodifiy 16 xonali | 16.00 | 6.75 | 8.21 | 1.95x |
+
+`1 000 000 000 000 001` → `A+1` (A = 10¹⁵). Siljishlar ustida hisoblash
+**2.74x tez** (0.481 s → 0.176 s), natija aynan bir xil.
+
 ### M-model (o'rganiladigan kodek)
 
 | Ma'lumot | Model | Entropiya | Tejash |
@@ -94,6 +105,7 @@ docs/
   09-trillion.md           cheksiz uzunlik, trillion masshtab, xarajat
   10-oyna.md               1.9 trillion son -> bitta katak (41 bit)
   11-100tb.md              100 TB: nima qisqaradi, nima yo'q
+  12-bekzodjon-raqamlari.md «A+1» yozuvi, AI/GPU tahlili
 impl/
   bcodec.py                kodek (B-son, B-xona, B-token, S-son, I-son)
   bench.py                 asosiy benchmark
@@ -101,19 +113,21 @@ impl/
   scale.py                 trillion hisob-kitobi
   window.py                bitta oyna (100 mlrd .. 1.999 trln)
   model.py                 arifmetik koder + o'rganiladigan model
-  tests/                   50 test
+  symbolic.py              langar jadvali: «A+1» yozuvi
+  tests/                   53 test
 ```
 
 ## Ishga tushirish
 
 ```bash
 cd impl
-python3 -m pytest -q      # 50 test
+python3 -m pytest -q      # 53 test
 python3 bench.py          # asosiy o'lchov
 python3 compare.py        # gzip/xz/Elias/Golomb/Gorilla bilan
 python3 scale.py          # trillion hisobi
 python3 window.py         # bitta oyna: 41 bit
 python3 model.py          # o'rganiladigan model (entropiya)
+python3 symbolic.py       # «A+1» yozuvi + siljishlarda hisoblash
 ```
 
 ## Halol chegara

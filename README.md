@@ -61,7 +61,7 @@ Bitta 64-bitli katak shunday **9.7 million oynani** manzillaydi.
 
 ### YGÖABT — geometrik son belgisi
 
-![YGÖABT](glyph/img/ygoabt_10123456789.png)
+![YGÖABT poster](glyph/img/ygoabt_poster.png)
 
 **1 YGÖABT = 1 son = 1 dumaloq belgi.** Radius = daraja (10^k),
 burchak = raqam (36° × d). 10 halqa × 10 pozitsiya = **100 katak**;
@@ -72,8 +72,9 @@ burchak = raqam (36° × d). 10 halqa × 10 pozitsiya = **100 katak**;
 | 10 123 456 789 | 10 + 1 | 3.75 bayt |
 | 10¹⁵ + 1 | 10 + 6 | 5 nur |
 
-Kod: [`glyph/ygoabt.py`](glyph/ygoabt.py) · Spetsifikatsiya:
-[`docs/16`](docs/16-ygoabt.md) · 21 test.
+Kod: [`glyph/ygoabt.py`](glyph/ygoabt.py) · Poster:
+[`glyph/poster.py`](glyph/poster.py) · Spetsifikatsiya:
+[`docs/16`](docs/16-ygoabt.md) · 22 test.
 
 ### Mustaqil ekspertiza: BZT 1.0 paketi
 
@@ -211,6 +212,7 @@ cd hpc && make && make test && make check   # HPC paketi: qurish + testlar
 ./run_local.sh 10000000 5                   # barcha datasetlar + tahlil
 
 cd glyph && python3 ygoabt.py --out-dir img   # belgilar + legenda + sxema
+python3 poster.py                             # to'liq poster (1600x1200)
 python3 demo_bzt.py                           # YGÖABT + BZT-30 birgalikda
 ```
 

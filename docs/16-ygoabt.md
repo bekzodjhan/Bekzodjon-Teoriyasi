@@ -3,11 +3,34 @@
 **YGÖABT** = **Y**agona **G**eometrik **Ö**lchov **A**lgebra **A**lifmetika
 **A**lgoritm **A**stronomiya **AI** **A**vtomatik **B**ekzodjon **T**eoriyasi.
 
+![YGÖABT poster](../glyph/img/ygoabt_poster.png)
+
 **1 YGÖABT = 1 son = 1 to'liq geometrik belgi.**
 Son qanchalik katta bo'lsa, belgi shunchalik ko'p "daraja" qo'shadi —
 har bir yangi daraja belgiga **bitta aniq o'zgarish** kiritadi.
 
 ![YGÖABT belgisi](../glyph/img/ygoabt_10123456789.png)
+
+## 0. Poster — yagona ko'rinish
+
+![Poster](../glyph/img/ygoabt_poster.png)
+
+Poster to'rt qismdan iborat:
+
+| Qism | Nima ko'rsatadi |
+|---|---|
+| Markaz | 10 halqa, 0…9 burchak shkalasi, quyosh nurlari, BZT yadrosi |
+| Chap ustun | ichki darajalar (10…100), 100+ nurlar, 1000+ uzun chiziqlar |
+| O'ng ustun | asosiy prinsip, **o'lchangan** afzalliklar, ilmiy maqsad |
+| Past | hisob-kitob misoli, ramzlar, shior |
+
+Da'volar belgilangan: **✓ isbotlangan** (matematik/o'lchov) va
+**! gipoteza** (hali o'lchanmagan). Poster `glyph/poster.py` bilan
+qayta chiziladi:
+
+```bash
+cd glyph && python3 poster.py --out img/ygoabt_poster.png
+```
 
 ## 1. Qoida: radius = daraja, burchak = raqam
 

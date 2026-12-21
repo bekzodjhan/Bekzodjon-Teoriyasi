@@ -82,6 +82,13 @@ def test_style_changes_per_level():
     assert [m.ticks for m in rings] == list(range(1, 11))
 
 
+def test_poster_renders():
+    import poster
+    img = poster.build()
+    assert img.size == (poster.W, poster.H)
+    assert len(img.getcolors(maxcolors=200000)) > 1000
+
+
 def test_render_files():
     sp = y.spec(2026)
     with tempfile.TemporaryDirectory() as tmp:

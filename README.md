@@ -59,6 +59,20 @@ Bitta 64-bitli katak shunday **9.7 million oynani** manzillaydi.
 `1 000 000 000 000 001` → `A+1` (A = 10¹⁵). Siljishlar ustida hisoblash
 **2.74x tez** (0.481 s → 0.176 s), natija aynan bir xil.
 
+### BZT-30 benchmark (bir soatlik stress-test)
+
+Diapazon `10 000 000 000 .. 10 999 999 999`, 30-bit offset:
+
+| Usul | bayt/qiymat | Yozish | O'qish |
+|---|---|---|---|
+| `uint32` (struct) | 4.00 | 48.4M/s | 28.4M/s |
+| BZT-30 (Python) | 3.75 | 1.58M/s | 1.83M/s |
+| **BZT-30 (C yadro)** | **3.75** | **95.2M/s** | **84.6M/s** |
+
+Hajm `uint32` ga nisbatan **6.25%**, matn/JSON ga nisbatan **~3x**.
+Python prototipi 15x sekin — C yadro esa bazadan 2–3x tez.
+Batafsil: [`docs/14`](docs/14-bzt-30-benchmark.md).
+
 ### BST: yangi sanoq tizimi
 
 | Ma'lumot | Matn | bit-pack | **BST** | Tejash |
@@ -124,6 +138,8 @@ docs/
   11-100tb.md              100 TB: nima qisqaradi, nima yo'q
   12-bekzodjon-raqamlari.md «A+1» yozuvi, AI/GPU tahlili
   13-bst-sanoq-tizimi.md   yangi sanoq tizimi: grammatika, format, C, CP ID
+  14-bzt-30-benchmark.md   bir soatlik benchmark + C taqqoslash
+  Bekzodjon_Nazariyasi_BZT_1_0.pptx   taqdimot (13 slayd)
 impl/
   bcodec.py                kodek (B-son, B-xona, B-token, S-son, I-son)
   bench.py                 asosiy benchmark
@@ -135,6 +151,7 @@ impl/
   notation.py              BST: nomlar, ifodalar, binar format
   cp_ids.py                CryptoPrince ID: 12 -> 5 bayt
   bpack.c + fastbits.py    C bit-packer (2.5-4.5x)
+  bzt_benchmark.py         BZT-30 bir soatlik stress-test
   tests/                   58 test
 ```
 
@@ -151,6 +168,7 @@ python3 model.py          # o'rganiladigan model (entropiya)
 python3 symbolic.py       # «A+1» yozuvi + siljishlarda hisoblash
 python3 notation.py       # BST: A, A+1, A·1000+7
 python3 cp_ids.py         # CryptoPrince ID qadoqlash
+python3 bzt_benchmark.py --seconds 60   # BZT-30 tez tekshiruv
 ```
 
 ## Halol chegara

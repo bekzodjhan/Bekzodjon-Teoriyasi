@@ -45,6 +45,41 @@ Hisobotlar: `experiments/vps-verify-01/`, `experiments/vps-bench-20m/`,
 N = 20 mln (uniform): `bzt30_scalar` 249/216, `bzt30_omp(4)` 427/468,
 `uint32_memcpy` 679/859 (1) va 823/822 (4). Xulosa bir xil.
 
+
+## 3.1 Yangi packer (`bzt30_fast`) — 2026-12-21, kechqurun
+
+Eski `bzt30_scalar` har baytni o'qib-qayta yozardi (RMW). Yangi `pack8/unpack8`
+8 qiymatni 30 baytga 64-bit so'zlar bilan yig'adi, xotirani qayta o'qimaydi.
+Layout bayt-aniq (`make check` ichida `pack30` bilan solishtiriladi).
+
+N = 100 000 000, uniform, median (3 reps), VPS:
+
+| Usul | Thread | Yozish M/s | O‘qish M/s | memcpy ga nisbatan |
+|---|---:|---:|---:|---|
+| `uint32_memcpy` | 1 | 946 | 949 | 1.00 |
+| `uint32_memcpy` | 4 | 922 | 936 | 1.00 |
+| `bzt30_scalar` (eski) | 1 | 308 | 215 | 0.33 / 0.23 |
+| `bzt30_fast` | 1 | 595 | 375 | 0.63 / 0.40 |
+| `bzt30_fast_omp` | 2 | 871 | 615 | 0.92 / 0.65 |
+| `bzt30_fast_omp` | 4 | **895** | **747** | **0.97 / 0.80** |
+
+**Xulosa:** yozishda deyarli teng (0.97x), o‘qishda 0.80x. Eski variantdan
+**2.9x** (yozish) va **3.5x** (o‘qish) tezroq.
+
+### Masshtab tahlili
+
+- 1 yadro: BZT **hisoblashga bog‘liq** (0.63), memcpy esa allaqachon xotira
+  polosasi bilan chegaralangan (946 M/s).
+- 4 yadro: BZT polosaga yetib keladi (0.97), memcpy esa 1→4 yadroda **o‘smaydi**
+  (946 → 922). Ya’ni qo‘shimcha yadrolar memcpy ga foyda bermaydi.
+- **Fizik chegara: 6.25%.** 3.75 / 4.00 bayt nisbati 64 yadroda ham 6.25% dan
+  oshmaydi. Bu «10x» emas — bu aniq, o‘lchangan kichik yutuq.
+
+### O‘qishdagi 20% farq
+
+`unpack8` hali ham hisoblashga bog‘liq (8 ta siljish + mask). SIMD (AVX2) bilan
+bu farqni yopish mumkin; keyingi qadam shu.
+
 ## 4. Topilgan xatolar (VPS tufayli)
 
 ### 4.1 Boshqa mashinada qurilgan binary → SIGILL

@@ -38,6 +38,7 @@ mkdir -p "$dir"
   echo "buyruq: $*"
 } > "$dir/env.txt"
 
+rm -rf hpc/results
 echo "== $id =="
 start=$(date +%s)
 set +e
@@ -46,7 +47,10 @@ status=${PIPESTATUS[0]}
 set -e
 dur=$(( $(date +%s) - start ))
 
-[ -d hpc/results ] && cp -r hpc/results "$dir/results" 2>/dev/null
+if [ -d hpc/results ]; then
+  mkdir -p "$dir/results"
+  cp hpc/results/*.csv hpc/results/summary.md "$dir/results/" 2>/dev/null
+fi
 
 if [ "$status" -eq 0 ]; then verdict="PASS"; else verdict="FAIL"; fi
 fail_lines=$(grep -c -E "✗|FAIL|XATO|Traceback" "$dir/run.log" 2>/dev/null || true)

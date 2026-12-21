@@ -9,3 +9,5 @@ hpc/results/dump*/
 hpc/results/*.time
 *.o
 hpc/results/dump/
+*.bin
+experiments/*/results/dump/

@@ -62,6 +62,24 @@ python3 -m pip install --upgrade pillow pytest
 3. **Port** — 22 emas, boshqa port + `fail2ban`.
 4. **Hech qachon** asosiy akkaunt parolini chatga yozmang.
 
+## VPS ga ulanish (paramiko)
+
+Parol chatga yozilmaydi — OpenHands secrets bo'limida `VPS_HOST`, `VPS_USER`,
+`VPS_PASSWORD` (yoki `VPS_KEY`) ni ro'yxatdan o'tkazing.
+
+```bash
+# tekshirish
+python3 experiments/vps.py -- "uname -a && nproc && free -h | head -2"
+
+# repo + tekshiruv (bir yugurishda)
+python3 experiments/vps.py -- "git clone https://github.com/bekzodjhan/Bekzodjon-Teoriyasi.git bzt 2>/dev/null; cd bzt && ./verify.sh"
+
+# hisobotli eksperiment
+python3 experiments/vps.py -- "cd bzt && ./experiments/run_experiment.sh vps-50m -- ./hpc/run_local.sh 50000000 5"
+```
+
+`--upload fayl:/masofa` bilan lokal faylni yuborish mumkin.
+
 ## Ish tartibi (har safar)
 
 1. `./verify.sh` — hammasi o'tdimi? (PASS bo'lmasa, keyingi qadam yo'q)

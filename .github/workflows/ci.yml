@@ -33,8 +33,10 @@ jobs:
         run: |
           cd hpc
           make -s clean && make -s
+          mkdir -p results
           for d in uniform sequential categorical; do
-            ./build/bzt_hpc --n 2000000 --reps 1 --dataset "$d" --threads 2
+            ./build/bzt_hpc --n 2000000 --reps 1 --dataset "$d" --threads 2 \
+              --csv "results/ci-$d.csv"
           done
 
       - name: Natijalar

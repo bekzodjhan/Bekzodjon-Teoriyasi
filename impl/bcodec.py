@@ -140,6 +140,49 @@ def from_symbol(s: str, alphabet: str = B62) -> int:
 
 
 # ── bit darajasidagi jamlash (nazariy chegaraga eng yaqin) ──────────────
+def _pack_width(values: Iterable[int], width: int) -> bytes:
+    out = bytearray()
+    acc = nbits = 0
+    for v in values:
+        acc = (acc << width) | v
+        nbits += width
+        while nbits >= 8:
+            nbits -= 8
+            out.append((acc >> nbits) & 0xFF)
+            acc &= (1 << nbits) - 1
+    if nbits:
+        out.append((acc << (8 - nbits)) & 0xFF)
+    return bytes(out)
+
+
+def encode_bits_fixed(values: Iterable[int], width: int) -> bytes:
+    """Sarlavhasiz variant: `width` bit har bir son uchun (sxema tashqarida ma'lum).
+
+    Bu ishlab chiqarish rejimi: baza va uzunlik saqlanmaydi, shuning uchun
+    bitta son uchun ham ortiqcha bayt ketmaydi.
+    """
+    if width < 1:
+        raise ValueError("width >= 1")
+    vals = list(values)
+    for v in vals:
+        if v < 0 or v >= (1 << width):
+            raise ValueError(f"{v} soni {width} bitga sig'maydi")
+    return _pack_width(vals, width)
+
+
+def decode_bits_fixed(blob: bytes, count: int, width: int) -> list[int]:
+    out = []
+    acc = nbits = 0
+    for byte in blob:
+        acc = (acc << 8) | byte
+        nbits += 8
+        while nbits >= width and len(out) < count:
+            nbits -= width
+            out.append((acc >> nbits) & ((1 << width) - 1))
+            acc &= (1 << nbits) - 1
+    return out
+
+
 def encode_bits(values: Iterable[int], base: int | None = None) -> bytes:
     """Har bir sonni `ceil(log2(base))` bit bilan ketma-ket yozish.
 
@@ -150,20 +193,10 @@ def encode_bits(values: Iterable[int], base: int | None = None) -> bytes:
     if base is None:
         base = max(vals) + 1 if vals else 1
     width = max(1, (base - 1).bit_length())
-    out = bytearray()
-    acc = nbits = 0
     for v in vals:
         if v < 0 or v >= base:
             raise ValueError(f"{v} soni 0..{base - 1} oralig'ida emas")
-        acc = (acc << width) | v
-        nbits += width
-        while nbits >= 8:
-            nbits -= 8
-            out.append((acc >> nbits) & 0xFF)
-            acc &= (1 << nbits) - 1
-    if nbits:
-        out.append((acc << (8 - nbits)) & 0xFF)
-    return varint(len(vals)) + varint(base) + bytes(out)
+    return varint(len(vals)) + varint(base) + _pack_width(vals, width)
 
 
 def decode_bits(blob: bytes) -> list[int]:

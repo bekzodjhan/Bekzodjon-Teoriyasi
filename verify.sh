@@ -14,8 +14,13 @@ python3 -c "import PIL" 2>/dev/null || missing="$missing pillow"
 python3 -c "import pytest" 2>/dev/null || missing="$missing pytest"
 if [ -n "$missing" ]; then
   echo "  o'rnatilmoqda:$missing"
-  python3 -m pip install --quiet --upgrade $missing && ok "o'rnatildi:$missing" \
-    || bad "o'rnatib bo'lmadi:$missing"
+  if python3 -m pip install --quiet --upgrade $missing 2>/dev/null \
+     || python3 -m pip install --quiet --upgrade --break-system-packages $missing 2>/dev/null \
+     || python3 -m pip install --quiet --user $missing 2>/dev/null; then
+    ok "o'rnatildi:$missing"
+  else
+    bad "o'rnatib bo'lmadi:$missing (qo'lda: pip install $missing)"
+  fi
 fi
 python3 -c "import PIL; print('  Pillow', PIL.__version__)" 2>/dev/null && ok "Pillow tayyor"
 python3 -c "import pytest; print('  pytest', pytest.__version__)" 2>/dev/null && ok "pytest tayyor"

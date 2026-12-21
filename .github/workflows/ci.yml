@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tizim paketlari
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential
+
+      - name: Python paketlari
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pillow pytest
+
+      - name: Tekshiruv (testlar + belgi + C++ + bayt)
+        run: ./verify.sh
+
+      - name: Kodek smoke-test
+        run: |
+          cd hpc
+          make -s clean && make -s
+          for d in uniform sequential categorical; do
+            ./build/bzt_hpc --n 2000000 --reps 1 --dataset "$d" --threads 2
+          done
+
+      - name: Natijalar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-log
+          path: hpc/results/
+          if-no-files-found: ignore

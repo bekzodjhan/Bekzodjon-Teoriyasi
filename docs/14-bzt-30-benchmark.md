@@ -25,6 +25,29 @@ ROUND-TRIP: barcha partiyalar OK
 **Muhim:** hajm 6.25% kamaydi, lekin tezlik **12–15x sekin**. Sabab —
 Python sikli har bir sonni alohida qayta ishlaydi, `struct` esa C ichida.
 
+## 2b. To'liq bir soatlik yugurish (3600 s)
+
+```
+Elapsed seconds: 3600.03
+Batches: 101 097
+
+UINT32
+  total values:        2 021 940 000
+  total encoded bytes: 8 087 760 000   (4.00 bayt/qiymat)
+  encode: 19.22M/s   decode: 21.24M/s
+
+BZT-30
+  total values:        2 021 940 000
+  total encoded bytes: 7 582 275 000   (3.75 bayt/qiymat)
+  encode:  1.53M/s   decode:  1.48M/s
+
+SIZE REDUCTION vs UINT32: 6.25 %
+All batches passed exact round-trip validation.
+```
+
+Bir soatda **2.02 mlrd** qiymat qayta ishlandi, barchasi aynan tiklandi.
+Tezlik: yozish **12.6x sekin**, o'qish **14.4x sekin** (Python sikli).
+
 ## 3. C yadro bilan taqqoslash (1 000 000 son)
 
 `impl/bpack.c` — xuddi shu 30-bit format, `ctypes` orqali:

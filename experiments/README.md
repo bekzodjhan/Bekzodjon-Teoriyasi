@@ -62,6 +62,15 @@ python3 -m pip install --upgrade pillow pytest
 3. **Port** — 22 emas, boshqa port + `fail2ban`.
 4. **Hech qachon** asosiy akkaunt parolini chatga yozmang.
 
+## VPS tayyorlash (bir marta)
+
+```bash
+sudo bash vps_setup.sh "ssh-ed25519 AAAA... openhands-bzt"
+```
+
+Skript: `bzt` foydalanuvchisi, faqat apt uchun sudo, SSH kalit, build-essential,
+python3-venv, venv ichida pillow/pytest/paramiko, repo kloni va `./verify.sh`.
+
 ## VPS ga ulanish (paramiko)
 
 Parol chatga yozilmaydi — OpenHands secrets bo'limida `VPS_HOST`, `VPS_USER`,

@@ -37,6 +37,28 @@ B-kodek eng kichik **va** eng tez o'qiydigan usul. Chegara: 5.40 bayt
 | 200k yozuv, 1000 xil qiymat | 10.88 | **1.25** | **8.71x** |
 | 10 son → 1 B-son | 108 | **42** | **2.57x** |
 
+### Bitta oyna (1.9 trillion son)
+
+| Ko'rinish | 1 son | 1 TB dagi sonlar |
+|---|---|---|
+| matn | 13 bayt | 76.9 mlrd |
+| bitta katak (8 bayt) | 8 bayt | 125 mlrd |
+| **bit-pack (5.125 bayt)** | **5.125 bayt** | **195.1 mlrd** |
+
+`100 000 000 000 .. 1 999 999 999 999` = 1.9·10¹² xil qiymat → **41 bit**.
+Bitta 64-bitli katak shunday **9.7 million oynani** manzillaydi.
+
+### M-model (o'rganiladigan kodek)
+
+| Ma'lumot | Model | Entropiya | Tejash |
+|---|---|---|---|
+| 90% nol baytlar | 1.23 bit | 1.26 bit | 6.49x |
+| Zipf (1000 simvol) | 2.71 bit | 2.44 bit | 5.91x |
+| Tekis tasodifiy | 8.03 bit | 7.99 bit | 1.00x |
+
+Model entropiyaga 1–3% aniqlikda yetadi — «kompyuterni o'rgatish» ning
+o'lchangan isboti.
+
 ### Cheksiz uzunlik
 
 | Xona | Matn | B-kodek | Tejash |
@@ -70,22 +92,28 @@ docs/
   07-yol-xaritasi.md       v0.2 → v0.5
   08-mavjud-algoritmlar.md 14 ta algoritm bitta formulada
   09-trillion.md           cheksiz uzunlik, trillion masshtab, xarajat
+  10-oyna.md               1.9 trillion son -> bitta katak (41 bit)
+  11-100tb.md              100 TB: nima qisqaradi, nima yo'q
 impl/
   bcodec.py                kodek (B-son, B-xona, B-token, S-son, I-son)
   bench.py                 asosiy benchmark
   compare.py               mavjud algoritmlar bilan taqqoslash
   scale.py                 trillion hisob-kitobi
-  tests/                   45 test
+  window.py                bitta oyna (100 mlrd .. 1.999 trln)
+  model.py                 arifmetik koder + o'rganiladigan model
+  tests/                   50 test
 ```
 
 ## Ishga tushirish
 
 ```bash
 cd impl
-python3 -m pytest -q      # 45 test
+python3 -m pytest -q      # 50 test
 python3 bench.py          # asosiy o'lchov
 python3 compare.py        # gzip/xz/Elias/Golomb/Gorilla bilan
 python3 scale.py          # trillion hisobi
+python3 window.py         # bitta oyna: 41 bit
+python3 model.py          # o'rganiladigan model (entropiya)
 ```
 
 ## Halol chegara

@@ -263,6 +263,41 @@ def decode_dict(blob: bytes) -> list[int]:
     return out
 
 
+# ── oyna: bitta katak ichidagi oraliq ───────────────────────────────────
+def window_bits(lo: int, hi: int) -> int:
+    """[lo, hi] oraliqdagi istalgan sonni saqlash uchun kerakli bit."""
+    if hi < lo:
+        raise ValueError("hi < lo")
+    return max(1, (hi - lo).bit_length())
+
+
+def window_pack(n: int, lo: int, hi: int) -> int:
+    """Oynadagi sonni siljish (offset) ga aylantirish."""
+    if not lo <= n <= hi:
+        raise ValueError(f"{n} soni [{lo}, {hi}] oralig'ida emas")
+    return n - lo
+
+
+def window_unpack(x: int, lo: int) -> int:
+    return lo + x
+
+
+def window_cell(n: int, lo: int, hi: int) -> bytes:
+    """Bitta oyna: sonni 8 baytli katakka joylash."""
+    return window_pack(n, lo, hi).to_bytes(8, "little")
+
+
+def window_from_cell(cell: bytes, lo: int) -> int:
+    if len(cell) != 8:
+        raise ValueError("katak aynan 8 bayt bo'lishi kerak")
+    return lo + int.from_bytes(cell, "little")
+
+
+def windows_per_cell(lo: int, hi: int) -> int:
+    """Bitta 64-bitli katak nechta shunday oynani manzillashi mumkin."""
+    return MAX_U64 // (hi - lo + 1)
+
+
 # ── o'lchov ─────────────────────────────────────────────────────────────
 def entropy_bits(values: Sequence[int]) -> float:
     """Empirik entropiya (taqsimot o'rganilganda erishish mumkin bo'lgan chegara)."""

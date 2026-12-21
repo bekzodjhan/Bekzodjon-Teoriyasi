@@ -24,6 +24,11 @@ from bcodec import (
     floor_bits,
     from_cell,
     from_symbol,
+    window_bits,
+    window_cell,
+    window_from_cell,
+    window_pack,
+    windows_per_cell,
     pack,
     to_cell,
     to_symbol,
@@ -186,6 +191,42 @@ def test_bits_fixed_rejects_overflow():
 def test_bits_small_alphabet():
     values = [0, 1, 1, 0, 1, 1, 1, 0] * 10
     assert decode_bits(encode_bits(values)) == values
+
+
+def test_window_13_digits_in_one_cell():
+    lo, hi = 100_000_000_000, 1_999_999_999_999
+    assert window_bits(lo, hi) == 41
+    for n in (lo, 1_000_000_000_000, hi):
+        cell = window_cell(n, lo, hi)
+        assert len(cell) == 8
+        assert window_from_cell(cell, lo) == n
+
+
+def test_window_rejects_outside():
+    with pytest.raises(ValueError):
+        window_pack(99_999_999_999, 100_000_000_000, 1_999_999_999_999)
+
+
+def test_windows_per_cell_is_positive():
+    assert windows_per_cell(100_000_000_000, 1_999_999_999_999) > 1_000_000
+
+
+def test_model_roundtrip_random():
+    import random as _r
+    import model
+    rnd = _r.Random(7)
+    symbols = [rnd.randrange(256) for _ in range(2000)]
+    blob = model.encode(symbols, model.AdaptiveModel())
+    back = model.decode(blob, model.AdaptiveModel(), len(symbols))
+    assert back == symbols
+
+
+def test_model_close_to_entropy_on_skewed():
+    import model
+    symbols = [0] * 45_000 + [1] * 5_000
+    blob = model.encode(symbols, model.AdaptiveModel(size=2))
+    entropy_bytes = model.entropy(symbols)
+    assert len(blob) <= entropy_bytes * 1.05 + 8
 
 
 def test_empty_inputs():

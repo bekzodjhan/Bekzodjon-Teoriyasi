@@ -59,6 +59,22 @@ Bitta 64-bitli katak shunday **9.7 million oynani** manzillaydi.
 `1 000 000 000 000 001` → `A+1` (A = 10¹⁵). Siljishlar ustida hisoblash
 **2.74x tez** (0.481 s → 0.176 s), natija aynan bir xil.
 
+### Mustaqil ekspertiza: BZT 1.0 paketi
+
+`BZT_Complete_Research_HPC_AI_Package.zip` tekshirildi. Asosiy topilmalar:
+
+| Topilma | Holat |
+|---|---|
+| Matematika (30 bit, offset, 6.25%, Δ/2) | ✅ to'g'ri |
+| `pack30` da guruh chegarasidan chiqish (data race) | ⚠️ topildi va tuzatildi |
+| Baseline — vektor nusxalash, `uint32_scalar` avtovektorizatsiya | ⚠️ nomuvofiq |
+| 6.25% hajm / 1.5–1.9x sekinlik | ✅ o'lchandi |
+| Strukturali ma'lumotda `delta_varint` 3.7–4x yutadi | ✅ o'lchandi |
+| 10x / 1000x da'volar | ❌ isbotlanmagan |
+
+To'liq hisobot: [`docs/15`](docs/15-mustaqil-ekspertiza.md).
+Tuzatilgan, ishga tushiriladigan kod: [`hpc/`](hpc/README.md).
+
 ### BZT-30 benchmark (bir soatlik stress-test)
 
 Diapazon `10 000 000 000 .. 10 999 999 999`, 30-bit offset:
@@ -139,6 +155,7 @@ docs/
   12-bekzodjon-raqamlari.md «A+1» yozuvi, AI/GPU tahlili
   13-bst-sanoq-tizimi.md   yangi sanoq tizimi: grammatika, format, C, CP ID
   14-bzt-30-benchmark.md   bir soatlik benchmark + C taqqoslash
+  15-mustaqil-ekspertiza.md  paket auditi: matematika, kod, HPC rejasi
   Bekzodjon_Nazariyasi_BZT_1_0.pptx   taqdimot (13 slayd)
 impl/
   bcodec.py                kodek (B-son, B-xona, B-token, S-son, I-son)
@@ -152,6 +169,8 @@ impl/
   cp_ids.py                CryptoPrince ID: 12 -> 5 bayt
   bpack.c + fastbits.py    C bit-packer (2.5-4.5x)
   bzt_benchmark.py         BZT-30 bir soatlik stress-test
+hpc/                       tuzatilgan HPC paketi (C++/OpenMP + Python etalon)
+expert/race_demo.cpp       data race ning deterministik isboti
   tests/                   58 test
 ```
 
@@ -169,6 +188,9 @@ python3 symbolic.py       # «A+1» yozuvi + siljishlarda hisoblash
 python3 notation.py       # BST: A, A+1, A·1000+7
 python3 cp_ids.py         # CryptoPrince ID qadoqlash
 python3 bzt_benchmark.py --seconds 60   # BZT-30 tez tekshiruv
+
+cd hpc && make && make test && make check   # HPC paketi: qurish + testlar
+./run_local.sh 10000000 5                   # barcha datasetlar + tahlil
 ```
 
 ## Halol chegara

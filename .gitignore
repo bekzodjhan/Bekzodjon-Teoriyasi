@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 libbpack.so
+hpc/build/
+hpc/bzt_hpc
+hpc/results/*.csv
+hpc/results/dump*/
+hpc/results/*.time

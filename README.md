@@ -176,6 +176,7 @@ docs/
   16-ygoabt.md             YGÖABT geometrik son belgisi
   17-vps-tajriba.md        birinchi tashqi mashina: natijalar + topilgan xatolar
   18-tezlik-va-hajm.md     hajm↔tezlik bog'lanishi, 10x qayerda mumkin
+  19-gpu.md                4+ GPU: nima o'zgaradi, nima o'zgarmaydi
   Bekzodjon_Nazariyasi_BZT_1_0.pptx   taqdimot (13 slayd)
 impl/
   bcodec.py                kodek (B-son, B-xona, B-token, S-son, I-son)

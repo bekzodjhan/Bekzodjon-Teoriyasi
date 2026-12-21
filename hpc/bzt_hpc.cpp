@@ -24,6 +24,7 @@
 #include <iostream>
 #include <random>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include <sys/resource.h>
@@ -173,6 +174,303 @@ std::vector<uint32_t> unpack30_fast(const std::vector<uint8_t>& in, size_t n, in
     return out;
 }
 
+
+// ── adaptiv blok kodek: const / FOR / delta / BZT-30 / raw32 ─────────────
+constexpr size_t ABLOCK = 256;
+constexpr size_t AHDR = 18;   // blen u32, mode u8, bits u8, base u32, min_d u64
+
+static inline unsigned bitlen64(uint64_t x) {
+    return x ? 64u - static_cast<unsigned>(__builtin_clzll(x)) : 0u;
+}
+static inline uint64_t zigzag(int64_t v) {
+    return (static_cast<uint64_t>(v) << 1) ^ static_cast<uint64_t>(v >> 63);
+}
+static inline int64_t unzigzag(uint64_t v) {
+    return static_cast<int64_t>(v >> 1) ^ -static_cast<int64_t>(v & 1);
+}
+
+struct BitOut {
+    uint8_t* p;
+    size_t o = 0;
+    unsigned __int128 acc = 0;
+    unsigned bits = 0;
+    void put(uint64_t v, unsigned n) {
+        if (n == 0) return;
+        acc |= static_cast<unsigned __int128>(v) << bits;
+        bits += n;
+        while (bits >= 64) {
+            const uint64_t w = static_cast<uint64_t>(acc);
+            std::memcpy(p + o, &w, 8);
+            o += 8;
+            acc >>= 64;
+            bits -= 64;
+        }
+    }
+    void flush() {
+        if (bits == 0) return;
+        const uint64_t w = static_cast<uint64_t>(acc);
+        const size_t nb = (bits + 7) / 8;
+        std::memcpy(p + o, &w, nb);
+        o += nb;
+        bits = 0;
+        acc = 0;
+    }
+};
+
+struct BitIn {
+    const uint8_t* p;
+    size_t size;
+    size_t o = 0;
+    unsigned __int128 acc = 0;
+    unsigned bits = 0;
+    uint64_t get(unsigned n) {
+        if (n == 0) return 0;
+        while (bits < n) {
+            uint64_t w = 0;
+            const size_t take = o < size ? std::min<size_t>(8, size - o) : 0;
+            std::memcpy(&w, p + o, take);
+            o += 8;
+            acc |= static_cast<unsigned __int128>(w) << bits;
+            bits += 64;
+        }
+        const uint64_t mask = (n >= 64) ? ~0ULL : ((1ULL << n) - 1);
+        const uint64_t v = static_cast<uint64_t>(acc) & mask;
+        acc >>= n;
+        bits -= n;
+        return v;
+    }
+};
+
+// Blokni kodlaydi, umumiy uzunlikni (18 bayt sarlavha bilan) qaytaradi.
+static size_t encode_block(const uint32_t* v, size_t cnt, uint8_t* dst) {
+    uint32_t mn = v[0], mx = v[0];
+    for (size_t i = 1; i < cnt; ++i) {
+        mn = std::min(mn, v[i]);
+        mx = std::max(mx, v[i]);
+    }
+
+    size_t best = AHDR + 4 * cnt;      // raw32
+    uint8_t mode = 4, bits = 0;
+    uint32_t base = 0;
+    uint64_t min_d = 0;
+
+    if (mn == mx) {
+        best = AHDR; mode = 0; base = mn;
+    } else {
+        const unsigned fb = bitlen64(static_cast<uint64_t>(mx - mn));
+        const size_t for_len = AHDR + (static_cast<size_t>(fb) * cnt + 7) / 8;
+        if (for_len < best) { best = for_len; mode = 1; bits = static_cast<uint8_t>(fb); base = mn; }
+
+        if (cnt >= 2) {
+            uint64_t dmn = zigzag(static_cast<int64_t>(v[1]) - static_cast<int64_t>(v[0]));
+            uint64_t dmx = dmn;
+            for (size_t i = 2; i < cnt; ++i) {
+                const uint64_t d = zigzag(static_cast<int64_t>(v[i]) - static_cast<int64_t>(v[i - 1]));
+                dmn = std::min(dmn, d);
+                dmx = std::max(dmx, d);
+            }
+            const unsigned db = bitlen64(dmx - dmn);
+            const size_t dl = AHDR + (static_cast<size_t>(db) * (cnt - 1) + 7) / 8;
+            if (dl < best) { best = dl; mode = 2; bits = static_cast<uint8_t>(db); base = v[0]; min_d = dmn; }
+        }
+
+        if (mx < (1u << 30)) {
+            const size_t bl = AHDR + (30 * cnt + 7) / 8;
+            if (bl < best) { best = bl; mode = 3; bits = 30; base = 0; }
+        }
+    }
+
+    const uint32_t len32 = static_cast<uint32_t>(best);
+    std::memcpy(dst, &len32, 4);
+    dst[4] = mode;
+    dst[5] = bits;
+    std::memcpy(dst + 6, &base, 4);
+    std::memcpy(dst + 10, &min_d, 8);
+
+    uint8_t* payload = dst + AHDR;
+    switch (mode) {
+        case 0:
+            break;
+        case 1: {
+            BitOut bw{payload};
+            for (size_t i = 0; i < cnt; ++i) bw.put(v[i] - base, bits);
+            bw.flush();
+            break;
+        }
+        case 2: {
+            BitOut bw{payload};
+            for (size_t i = 1; i < cnt; ++i) {
+                const uint64_t d = zigzag(static_cast<int64_t>(v[i]) - static_cast<int64_t>(v[i - 1]));
+                bw.put(d - min_d, bits);
+            }
+            bw.flush();
+            break;
+        }
+        case 3: {
+            BitOut bw{payload};
+            for (size_t i = 0; i < cnt; ++i) bw.put(v[i], 30);
+            bw.flush();
+            break;
+        }
+        default:
+            std::memcpy(payload, v, cnt * 4);
+            break;
+    }
+    return best;
+}
+
+// Blokni ochadi; `avail` — shu blokdan boshlab mavjud baytlar soni.
+static void decode_block(const uint8_t* src, size_t avail, size_t cnt, uint32_t* out) {
+    uint32_t blen = 0, base = 0;
+    uint64_t min_d = 0;
+    std::memcpy(&blen, src, 4);
+    const uint8_t mode = src[4];
+    const uint8_t bits = src[5];
+    std::memcpy(&base, src + 6, 4);
+    std::memcpy(&min_d, src + 10, 8);
+    const size_t plen = blen > AHDR ? std::min(blen - AHDR, avail > AHDR ? avail - AHDR : 0) : 0;
+    BitIn br{src + AHDR, plen};
+    switch (mode) {
+        case 0:
+            for (size_t i = 0; i < cnt; ++i) out[i] = base;
+            break;
+        case 1:
+            for (size_t i = 0; i < cnt; ++i) out[i] = base + static_cast<uint32_t>(br.get(bits));
+            break;
+        case 2: {
+            uint32_t prev = base;
+            out[0] = prev;
+            for (size_t i = 1; i < cnt; ++i) {
+                prev = static_cast<uint32_t>(static_cast<int64_t>(prev) +
+                                             unzigzag(min_d + br.get(bits)));
+                out[i] = prev;
+            }
+            break;
+        }
+        case 3:
+            for (size_t i = 0; i < cnt; ++i) out[i] = static_cast<uint32_t>(br.get(30));
+            break;
+        default:
+            std::memcpy(out, src + AHDR, cnt * 4);
+            break;
+    }
+}
+
+std::vector<uint8_t> pack_adaptive(const std::vector<uint32_t>& in, int threads) {
+    const size_t n = in.size();
+    const size_t blocks = (n + ABLOCK - 1) / ABLOCK;
+    std::vector<size_t> lens(blocks, 0);
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static) num_threads(threads)
+#endif
+    for (long long b = 0; b < static_cast<long long>(blocks); ++b) {
+        const size_t i = static_cast<size_t>(b) * ABLOCK;
+        const size_t cnt = std::min(ABLOCK, n - i);
+        uint8_t tmp[AHDR + ABLOCK * 8 + 16];
+        lens[static_cast<size_t>(b)] = encode_block(&in[i], cnt, tmp);
+    }
+    std::vector<size_t> off(blocks + 1, 0);
+    for (size_t b = 0; b < blocks; ++b) off[b + 1] = off[b] + lens[b];
+    std::vector<uint8_t> out(off[blocks]);
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static) num_threads(threads)
+#endif
+    for (long long b = 0; b < static_cast<long long>(blocks); ++b) {
+        const size_t i = static_cast<size_t>(b) * ABLOCK;
+        const size_t cnt = std::min(ABLOCK, n - i);
+        uint8_t tmp[AHDR + ABLOCK * 8 + 16];
+        const size_t len = encode_block(&in[i], cnt, tmp);
+        std::memcpy(&out[off[static_cast<size_t>(b)]], tmp, len);
+    }
+    return out;
+}
+
+std::vector<uint32_t> unpack_adaptive(const std::vector<uint8_t>& in, size_t n, int threads) {
+    std::vector<uint32_t> out(n);
+    const size_t blocks = (n + ABLOCK - 1) / ABLOCK;
+    std::vector<size_t> off(blocks + 1, 0);
+    for (size_t b = 0; b < blocks; ++b) {
+        uint32_t blen = 0;
+        std::memcpy(&blen, &in[off[b]], 4);
+        off[b + 1] = off[b] + blen;
+    }
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static) num_threads(threads)
+#endif
+    for (long long b = 0; b < static_cast<long long>(blocks); ++b) {
+        const size_t i = static_cast<size_t>(b) * ABLOCK;
+        const size_t cnt = std::min(ABLOCK, n - i);
+        const size_t o = off[static_cast<size_t>(b)];
+        decode_block(&in[o], in.size() - o, cnt, &out[i]);
+    }
+    return out;
+}
+
+
+// ── global lug'at kodegi: qiymatlar kam bo'lsa, indekslar bit bilan ─────
+std::vector<uint8_t> pack_dict(const std::vector<uint32_t>& in, int threads) {
+    (void)threads;
+    const size_t n = in.size();
+    std::unordered_map<uint32_t, uint32_t> pos;
+    std::vector<uint32_t> dict;
+    pos.reserve(4096);
+    bool overflow = false;
+    for (uint32_t v : in) {
+        auto it = pos.find(v);
+        if (it == pos.end()) {
+            if (dict.size() >= 65536) { overflow = true; break; }
+            pos.emplace(v, static_cast<uint32_t>(dict.size()));
+            dict.push_back(v);
+        }
+    }
+    if (overflow || (dict.empty() && n > 0)) {
+        std::vector<uint8_t> out(4 + 4 * n + 8, 0);
+        const uint32_t raw = 0xFFFFFFFFu;
+        std::memcpy(out.data(), &raw, 4);
+        std::memcpy(out.data() + 4, in.data(), 4 * n);
+        out.resize(4 + 4 * n);
+        return out;
+    }
+    const unsigned bits = bitlen64(dict.size() > 1 ? dict.size() - 1 : 0);
+    const size_t payload = (static_cast<size_t>(bits) * n + 7) / 8;
+    std::vector<uint8_t> out(5 + dict.size() * 4 + payload + 8, 0);
+    const uint32_t dsz = static_cast<uint32_t>(dict.size());
+    std::memcpy(out.data(), &dsz, 4);
+    out[4] = static_cast<uint8_t>(bits);
+    std::memcpy(out.data() + 5, dict.data(), dict.size() * 4);
+    BitOut bw{out.data() + 5 + dict.size() * 4};
+    for (uint32_t v : in) bw.put(pos[v], bits);
+    bw.flush();
+    out.resize(5 + dict.size() * 4 + payload);
+    return out;
+}
+
+std::vector<uint32_t> unpack_dict(const std::vector<uint8_t>& in, size_t n, int threads) {
+    uint32_t dsz = 0;
+    std::memcpy(&dsz, in.data(), 4);
+    if (dsz == 0xFFFFFFFFu) {
+        std::vector<uint32_t> out(n);
+        std::memcpy(out.data(), in.data() + 4, 4 * n);
+        return out;
+    }
+    const unsigned bits = in[4];
+    std::vector<uint32_t> dict(dsz);
+    std::memcpy(dict.data(), in.data() + 5, static_cast<size_t>(dsz) * 4);
+    const size_t payload = in.size() - 5 - static_cast<size_t>(dsz) * 4;
+    std::vector<uint32_t> out(n);
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static) num_threads(threads)
+#endif
+    for (long long b = 0; b < static_cast<long long>(n); b += 4096) {
+        const size_t i = static_cast<size_t>(b);
+        const size_t cnt = std::min<size_t>(4096, n - i);
+        BitIn br{in.data() + 5 + static_cast<size_t>(dsz) * 4 + (i / 4096) * 4096 * bits / 8,
+                 payload - (i / 4096) * 4096 * bits / 8};
+        for (size_t j = 0; j < cnt; ++j) out[i + j] = dict[static_cast<size_t>(br.get(bits))];
+    }
+    return out;
+}
+
 void put_varint(std::vector<uint8_t>& out, uint64_t v) {
     while (v >= 0x80) {
         out.push_back(static_cast<uint8_t>((v & 0x7F) | 0x80));
@@ -293,6 +591,13 @@ std::vector<uint32_t> make_dataset(const std::string& name, size_t n, uint64_t s
     } else if (name == "lowcard") {
         std::uniform_int_distribution<uint32_t> d(0, 999);
         for (auto& x : v) x = d(rng) * 1000000u;
+    } else if (name == "timestamps") {
+        for (size_t i = 0; i < n; ++i)
+            v[i] = 1000000000u + static_cast<uint32_t>((i * 60) % 3000000000u);
+    } else if (name == "ids") {
+        for (size_t i = 0; i < n; ++i) v[i] = static_cast<uint32_t>(i);
+    } else if (name == "categorical") {
+        for (size_t i = 0; i < n; ++i) v[i] = static_cast<uint32_t>(i % 8);
     } else if (name == "sparse") {
         std::uniform_int_distribution<uint32_t> d(0, MAX_OFFSET);
         for (auto& x : v) x = (rng() % 100 == 0) ? d(rng) : 0;
@@ -425,6 +730,18 @@ int main(int argc, char** argv) {
     if (threads > 1) run("bzt30_omp", threads, pack30, unpack30, payload_bzt);
     run("bzt30_fast", 1, pack30_fast, unpack30_fast, payload_bzt);
     if (threads > 1) run("bzt30_fast_omp", threads, pack30_fast, unpack30_fast, payload_bzt);
+
+    // Global lug'at: kam qiymatli ustunlar uchun.
+    {
+        const size_t payload_dict = pack_dict(input, threads).size();
+        run("dict", threads, pack_dict, unpack_dict, payload_dict);
+    }
+
+    // Adaptiv kodek: har blok uchun eng kichik formatni tanlaydi.
+    {
+        const size_t payload_ad = pack_adaptive(input, threads).size();
+        run("adaptive", threads, pack_adaptive, unpack_adaptive, payload_ad);
+    }
 
     // Delta + varint: strong baseline for structured data.
     {

@@ -254,6 +254,42 @@ def test_symbolic_beats_text_on_clusters():
     assert len(blob) < text / 5
 
 
+def test_notation_write_parse():
+    import notation
+    nt = notation.Notation([10**15, 10**15 + 500])
+    for n in (10**15, 10**15 + 1, 10**15 + 500, 10**15 + 497):
+        expr = nt.write(n)
+        assert nt.parse(expr) == n
+
+
+def test_notation_roundtrip():
+    import notation
+    values = [10**15 + i for i in range(2000)]
+    nt = notation.Notation.learn(values, k=8)
+    assert nt.decode(nt.encode(values)) == values
+
+
+def test_notation_composite_form():
+    import notation
+    nt = notation.Notation([10**18])
+    assert nt.parse("A*1000+7") == 10**21 + 7
+
+
+def test_cp_ids_roundtrip():
+    import cp_ids
+    for body in ("FAFEGSXN", "00000000", "ZZZZZZZZ", "7Z3K9M2Q"):
+        order_id = f"ORD_{body}"
+        assert cp_ids.unpack_id(cp_ids.pack_id(order_id)) == order_id
+
+
+def test_fastbits_matches_python():
+    import fastbits
+    values = [1234567890123, 0, 10**13 - 1] * 100
+    blob = fastbits.encode(values, 44)
+    assert blob == encode_bits_fixed(values, 44)
+    assert fastbits.decode(blob, len(values), 44) == values
+
+
 def test_empty_inputs():
     assert decode(encode([])) == []
     assert decode_delta(encode_delta([])) == []

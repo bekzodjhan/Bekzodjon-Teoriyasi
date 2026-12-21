@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620">
+<rect width="1400" height="620" fill="#07080F"/>
+<text x="50" y="60" fill="#E8EAF6" font-size="32" font-weight="bold" font-family="DejaVu Sans, sans-serif">YGÖABT ↔ Bekzodjon Teoriyasi: yaxlit sxema</text>
+<text x="50" y="100" fill="#8A8FA8" font-size="17" font-family="DejaVu Sans, sans-serif">son → geometriya → bit → saqlash, va teskari</text>
+<rect x="50" y="190" width="280" height="220" rx="18" fill="#141726" stroke="#6D5EFC" stroke-width="2"/>
+<text x="190.0" y="242" fill="#6D5EFC" font-size="24" font-weight="bold" font-family="DejaVu Sans, sans-serif" text-anchor="middle">SON N</text>
+<text x="190.0" y="310" fill="#E8EAF6" font-size="16" font-family="DejaVu Sans, sans-serif" text-anchor="middle">10 123 456 789</text>
+<rect x="390" y="190" width="280" height="220" rx="18" fill="#141726" stroke="#22D3EE" stroke-width="2"/>
+<text x="530.0" y="242" fill="#22D3EE" font-size="24" font-weight="bold" font-family="DejaVu Sans, sans-serif" text-anchor="middle">YGÖABT</text>
+<text x="530.0" y="310" fill="#E8EAF6" font-size="16" font-family="DejaVu Sans, sans-serif" text-anchor="middle">halqa = daraja</text>
+<text x="530.0" y="336" fill="#E8EAF6" font-size="16" font-family="DejaVu Sans, sans-serif" text-anchor="middle">burchak = raqam</text>
+<rect x="730" y="190" width="280" height="220" rx="18" fill="#141726" stroke="#34D399" stroke-width="2"/>
+<text x="870.0" y="242" fill="#34D399" font-size="24" font-weight="bold" font-family="DejaVu Sans, sans-serif" text-anchor="middle">BZT-30</text>
+<text x="870.0" y="310" fill="#E8EAF6" font-size="16" font-family="DejaVu Sans, sans-serif" text-anchor="middle">offset + 30 bit</text>
+<text x="870.0" y="336" fill="#E8EAF6" font-size="16" font-family="DejaVu Sans, sans-serif" text-anchor="middle">3.75 bayt</text>
+<rect x="1070" y="190" width="280" height="220" rx="18" fill="#141726" stroke="#FBBF24" stroke-width="2"/>
+<text x="1210.0" y="242" fill="#FBBF24" font-size="24" font-weight="bold" font-family="DejaVu Sans, sans-serif" text-anchor="middle">SAQLASH</text>
+<text x="1210.0" y="310" fill="#E8EAF6" font-size="16" font-family="DejaVu Sans, sans-serif" text-anchor="middle">fayl / tarmoq</text>
+<text x="1210.0" y="336" fill="#E8EAF6" font-size="16" font-family="DejaVu Sans, sans-serif" text-anchor="middle">2.4x matnga</text>
+<line x1="342" y1="300.0" x2="368" y2="300.0" stroke="#8A8FA8" stroke-width="3"/>
+<polygon points="378,300.0 364,292.0 364,308.0" fill="#8A8FA8"/>
+<line x1="682" y1="300.0" x2="708" y2="300.0" stroke="#8A8FA8" stroke-width="3"/>
+<polygon points="718,300.0 704,292.0 704,308.0" fill="#8A8FA8"/>
+<line x1="1022" y1="300.0" x2="1048" y2="300.0" stroke="#8A8FA8" stroke-width="3"/>
+<polygon points="1058,300.0 1044,292.0 1044,308.0" fill="#8A8FA8"/>
+<line x1="1210.0" y1="434" x2="190.0" y2="434" stroke="#8A8FA8" stroke-width="2"/>
+<polygon points="190.0,434 204.0,426 204.0,442" fill="#8A8FA8"/>
+<text x="700.0" y="464" fill="#8A8FA8" font-size="15" font-family="DejaVu Sans, sans-serif" text-anchor="middle">o'qish (decode)</text>
+<text x="50" y="544" fill="#E8EAF6" font-size="17" font-family="DejaVu Sans, sans-serif">1 YGÖABT = 1 son · 10 halqa × 10 pozitsiya = 100 katak · keyin quyosh nurlari</text>
+</svg>

@@ -59,6 +59,22 @@ Bitta 64-bitli katak shunday **9.7 million oynani** manzillaydi.
 `1 000 000 000 000 001` → `A+1` (A = 10¹⁵). Siljishlar ustida hisoblash
 **2.74x tez** (0.481 s → 0.176 s), natija aynan bir xil.
 
+### YGÖABT — geometrik son belgisi
+
+![YGÖABT](glyph/img/ygoabt_10123456789.png)
+
+**1 YGÖABT = 1 son = 1 dumaloq belgi.** Radius = daraja (10^k),
+burchak = raqam (36° × d). 10 halqa × 10 pozitsiya = **100 katak**;
+100 katakdan keyin **quyosh nurlari** qo'shiladi (har daraja — bitta nur).
+
+| Son | Halqa + nur | BZT-30 |
+|---|---|---|
+| 10 123 456 789 | 10 + 1 | 3.75 bayt |
+| 10¹⁵ + 1 | 10 + 6 | 5 nur |
+
+Kod: [`glyph/ygoabt.py`](glyph/ygoabt.py) · Spetsifikatsiya:
+[`docs/16`](docs/16-ygoabt.md) · 21 test.
+
 ### Mustaqil ekspertiza: BZT 1.0 paketi
 
 `BZT_Complete_Research_HPC_AI_Package.zip` tekshirildi. Asosiy topilmalar:
@@ -156,6 +172,7 @@ docs/
   13-bst-sanoq-tizimi.md   yangi sanoq tizimi: grammatika, format, C, CP ID
   14-bzt-30-benchmark.md   bir soatlik benchmark + C taqqoslash
   15-mustaqil-ekspertiza.md  paket auditi: matematika, kod, HPC rejasi
+  16-ygoabt.md             YGÖABT geometrik son belgisi
   Bekzodjon_Nazariyasi_BZT_1_0.pptx   taqdimot (13 slayd)
 impl/
   bcodec.py                kodek (B-son, B-xona, B-token, S-son, I-son)
@@ -170,6 +187,7 @@ impl/
   bpack.c + fastbits.py    C bit-packer (2.5-4.5x)
   bzt_benchmark.py         BZT-30 bir soatlik stress-test
 hpc/                       tuzatilgan HPC paketi (C++/OpenMP + Python etalon)
+glyph/                     YGÖABT: son → geometrik belgi (SVG/PNG) + testlar
 expert/race_demo.cpp       data race ning deterministik isboti
   tests/                   58 test
 ```
@@ -191,6 +209,9 @@ python3 bzt_benchmark.py --seconds 60   # BZT-30 tez tekshiruv
 
 cd hpc && make && make test && make check   # HPC paketi: qurish + testlar
 ./run_local.sh 10000000 5                   # barcha datasetlar + tahlil
+
+cd glyph && python3 ygoabt.py --out-dir img   # belgilar + legenda + sxema
+python3 demo_bzt.py                           # YGÖABT + BZT-30 birgalikda
 ```
 
 ## Halol chegara

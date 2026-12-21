@@ -12,10 +12,12 @@ from bcodec import (
     bits_needed,
     decode,
     decode_bits,
+    decode_bits_fixed,
     decode_delta,
     decode_dict,
     encode,
     encode_bits,
+    encode_bits_fixed,
     encode_delta,
     encode_dict,
     entropy_bits,
@@ -167,6 +169,18 @@ def test_bits_is_close_to_floor_for_14_digits():
     blob = encode_bits(values)
     per_value = len(blob) / len(values)
     assert 5.5 <= per_value <= 6.0  # 44 bit = 5.5 bayt, matnda 14 bayt
+
+
+def test_bits_fixed_no_header():
+    values = [1234567890123, 1, 0, 10**13 - 1]
+    blob = encode_bits_fixed(values, 44)
+    assert len(blob) == 22  # 4 * 44 bit = 22 bayt, sarlavhasiz
+    assert decode_bits_fixed(blob, len(values), 44) == values
+
+
+def test_bits_fixed_rejects_overflow():
+    with pytest.raises(ValueError):
+        encode_bits_fixed([1 << 44], 44)
 
 
 def test_bits_small_alphabet():

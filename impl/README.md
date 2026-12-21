@@ -3,8 +3,10 @@
 Sof Python 3.10+ (Termux/Android da ham ishlaydi). Tashqi bog'liqlik yo'q.
 
 ```bash
-python3 -m pytest -q     # 43 test
-python3 bench.py         # o'lchov jadvali
+python3 -m pytest -q     # 45 test
+python3 bench.py         # asosiy o'lchov
+python3 compare.py       # gzip/xz/Elias/Golomb/Gorilla bilan
+python3 scale.py         # trillion hisobi
 ```
 
 ## API
@@ -53,6 +55,7 @@ bc.floor_bits(len(v), M)  # nazariy chegara (bit)
 | `pack` / `unpack` | sonlar ro'yxati | butun son | aralash asos, biektiv |
 | `encode` / `decode` | sonlar | baytlar | sarlavha: count, base |
 | `encode_bits` / `decode_bits` | sonlar | baytlar | 44 bit/yozuv (14 xona) |
+| `encode_bits_fixed` / `decode_bits_fixed` | sonlar, width | baytlar | sarlavhasiz (sxema tashqarida) |
 | `to_cell` / `from_cell` | son | 8 bayt | 0..2⁶⁴−1 |
 | `to_symbol` / `from_symbol` | son | satr | base62 / base94 |
 | `encode_delta` / `decode_delta` | sonlar | baytlar | siljish (zigzag varint) |
@@ -70,8 +73,10 @@ bc.floor_bits(len(v), M)  # nazariy chegara (bit)
 ## Fayllar
 
 ```
-bcodec.py            kodek (yagona modul, ~230 qator)
+bcodec.py            kodek (yagona modul, ~280 qator)
 bench.py             benchmark (5 stsenariy)
+compare.py           mavjud algoritmlar bilan taqqoslash
+scale.py             trillion hisob-kitobi
 tests/conftest.py    import yo'li
-tests/test_bcodec.py 43 test
+tests/test_bcodec.py 45 test
 ```

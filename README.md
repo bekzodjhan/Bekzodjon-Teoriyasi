@@ -1,60 +1,102 @@
 # Bekzodjon Teoriyasi
 
-**Ko'p xonali sonlarni bitta xonaga jamlash nazariyasi va uning ishlaydigan realizatsiyasi.**
+**Ko'p xonali sonlarni bitta xonaga jamlash nazariyasi va uning ishlaydigan
+realizatsiyasi.**
 
-> G'oya: 10 ta raqamni, 100 tasini, milliardlab raqamni bitta «xona» — bitta
+> G'oya: 10 ta raqamni, 100 tasini, trillionlab raqamni bitta «xona» — bitta
 > katak, bitta token, bitta indeks — ko'rinishida saqlash. Natijada ma'lumot
-> hajmi kamayadi, o'qish va yozish tezlashadi.
+> hajmi kamayadi, o'qish va javob berish tezligi oshadi.
 
-Bu repozitoriy nazariyani **o'lchov bilan** tasdiqlaydi: nima 2.5x, nima 10x,
-qayerda fizik chegara bor — hammasi testlar va benchmark bilan.
+Nazariya **o'lchov bilan** tasdiqlangan: nima 2.5x, nima 10x, qayerda fizik
+chegara bor — hammasi testlar va benchmark bilan.
 
-## Natija (50 000 yozuv, hammasi yo'qotishsiz)
+## Natijalar
+
+### Mavjud algoritmlar bilan taqqoslash (14 xonali tasodifiy son)
+
+| Usul | bayt/yozuv | Tejash | O'qish |
+|---|---|---|---|
+| text / json | 13.89 | 1.00x | — |
+| gzip | 6.72 | 2.07x | — |
+| xz | 6.25 | 2.22x | — |
+| varint | 6.56 | 2.12x | 893k/s |
+| Elias delta | 6.53 | 2.13x | 85k/s |
+| Golomb-Rice | 5.62 | 2.47x | 97k/s |
+| **B-kodek (bit-pack)** | **5.50** | **2.53x** | **1 394k/s** |
+
+B-kodek eng kichik **va** eng tez o'qiydigan usul. Chegara: 5.40 bayt
+(43.2 bit) — biz 44 bitdamiz.
+
+### Struktura bo'lsa — 10x
 
 | Ma'lumot | Matnda | B-kodek | Tejash |
 |---|---|---|---|
-| 14 xonali tasodifiy son (0..10¹³) | 13.89 bayt | **5.50 bayt** | **2.53x** |
-| Ketma-ket ID | 11.00 bayt | **1.00 bayt** | **11.0x** |
-| 1 milliard oraliqdan ID | 9.89 bayt | **3.75 bayt** | **2.64x** |
-| 200 000 yozuv, 1000 xil qiymat | 10.88 bayt | **1.25 bayt** | **8.71x** |
-| 10 son → 1 B-son | 108 bayt | **42 bayt** | **2.57x** |
+| Ketma-ket ID | 11.00 | **1.00** | **11.0x** |
+| Vaqt belgilari (60 s) | 11.00 | **1.00** | **11.0x** |
+| Narxlar (2 xona) | 6.00 | **1.75** | **3.43x** |
+| 200k yozuv, 1000 xil qiymat | 10.88 | **1.25** | **8.71x** |
+| 10 son → 1 B-son | 108 | **42** | **2.57x** |
 
-Bitta 14 xonali son: `9876543210123` (13 belgi) → `8b82d98ffb080000` (8 bayt)
-yoki `/>gsvm@` (7 belgi).
+### Cheksiz uzunlik
+
+| Xona | Matn | B-kodek | Tejash |
+|---|---|---|---|
+| 14 | 14.00 | 5.89 | 2.38x |
+| 100 | 100.00 | 41.73 | 2.40x |
+| 1 000 | 1 000.00 | 416.20 | 2.40x |
+| 5 000 | 5 000.00 | 2 081.00 | 2.40x |
+
+Uzunlik oshsa ham tejash **2.41x** (nazariy chegara) da qoladi — algoritm
+uzunlikka bog'liq emas.
+
+### Trillion yozuv (10¹²)
+
+| Usul | Jami | Tejash | Uzatish (1 Gbps) |
+|---|---|---|---|
+| text (JSON) | 13.89 TB | 1.00x | 30.87 h |
+| **B-kodek** | **5.50 TB** | **2.53x** | **12.22 h** |
+| S-son (ketma-ket) | 1.00 TB | 13.89x | 2.22 h |
 
 ## Nima bor
 
 ```
-docs/                     nazariya
-  01-tushuncha.md         g'oya qanday ishlaydi
-  02-maqsad.md            o'lchanadigan maqsadlar
-  03-matematik-asos.md    entropiya, aralash asos, chegaralar
-  04-yangi-sonlar.md      yangi sonlarning nomlari va ta'riflari
-  05-korinish.md          birlashgan ko'rinishlar (misollar)
-  06-realligi-isboti.md   teoremalar + o'lchov natijalari
-  07-yol-xaritasi.md      keyingi qadamlar
-impl/                     ishlaydigan kod
-  bcodec.py               kodek (pack, bits, delta, dict, cell, token)
-  bench.py                benchmark
-  tests/                  43 test
+docs/
+  01-tushuncha.md          g'oya: son = koordinata, B-son = manzil
+  02-maqsad.md             M1–M7 o'lchanadigan maqsadlar
+  03-matematik-asos.md     entropiya, aralash asos, 4 teorema
+  04-yangi-sonlar.md       yangi sonlarning nomlari va ta'riflari
+  05-korinish.md           birlashgan ko'rinishlar (ASCII sxemalar)
+  06-realligi-isboti.md    teoremalar + o'lchov natijalari
+  07-yol-xaritasi.md       v0.2 → v0.5
+  08-mavjud-algoritmlar.md 14 ta algoritm bitta formulada
+  09-trillion.md           cheksiz uzunlik, trillion masshtab, xarajat
+impl/
+  bcodec.py                kodek (B-son, B-xona, B-token, S-son, I-son)
+  bench.py                 asosiy benchmark
+  compare.py               mavjud algoritmlar bilan taqqoslash
+  scale.py                 trillion hisob-kitobi
+  tests/                   45 test
 ```
 
 ## Ishga tushirish
 
 ```bash
 cd impl
-python3 -m pytest -q      # 43 test
-python3 bench.py          # o'lchov jadvali
+python3 -m pytest -q      # 45 test
+python3 bench.py          # asosiy o'lchov
+python3 compare.py        # gzip/xz/Elias/Golomb/Gorilla bilan
+python3 scale.py          # trillion hisobi
 ```
 
 ## Halol chegara
 
 Tasodifiy 14 xonali sonning eng kichik yo'qotishsiz hajmi — **44 bit = 5.5
-bayt** (Shennon). Undan kichraytirish mumkin emas. Shuning uchun:
+bayt** (Shennon). Undan kichraytirish mumkin emas:
 
 - tasodifiy sonlar uchun **2.5x** — maksimum;
 - **10x** faqat struktura bo'lganda (ketma-ketlik, takrorlanish, format) —
-  va u yerda 8–11x haqiqatan erishiladi.
+  va u yerda 8–13.9x haqiqatan erishiladi.
 
-Batafsil: [`docs/03-matematik-asos.md`](docs/03-matematik-asos.md) va
-[`docs/06-realligi-isboti.md`](docs/06-realligi-isboti.md).
+Batafsil: [`docs/03-matematik-asos.md`](docs/03-matematik-asos.md),
+[`docs/08-mavjud-algoritmlar.md`](docs/08-mavjud-algoritmlar.md),
+[`docs/09-trillion.md`](docs/09-trillion.md).

@@ -1,0 +1,24 @@
+Subject: Re: [Ticket#2026122110000022] — BZT-30 benchmark package and request for guidance
+
+Dear Center for Scientific Computing Team,
+
+Thank you for acknowledging my support request.
+
+I am an independent developer preparing an experimental research prototype called Bekzodjon Theory (BZT). I have assembled a reproducible C++17/OpenMP benchmark package for a narrowly defined lossless integer-packing demonstrator (BZT-30), together with a mathematical note and an experimental protocol.
+
+I understand that the current demonstrator is based on range-offset encoding and 30-bit packing, and that this alone does not establish a novel compression algorithm. My goal is to obtain independent technical feedback and, if appropriate, identify an eligible university research group or academic supervisor who could assess the idea and potentially sponsor an HPC test.
+
+Could you please advise:
+1. whether the attached benchmark package is suitable for an initial technical review;
+2. whether there is a relevant research group or contact for data compression, computer architecture, or HPC benchmarking;
+3. what collaboration or eligibility route would apply to an independent developer without university affiliation?
+
+I will not describe the project as HPC-tested unless an authorized cluster run has actually been completed.
+
+Thank you for your time.
+
+Kind regards,
+[Your name]
+[Your contact details]
+
+Please retain ticket reference: Ticket#2026122110000022

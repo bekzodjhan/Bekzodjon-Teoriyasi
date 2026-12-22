@@ -5,6 +5,18 @@
 **Ko'p xonali sonlarni bitta xonaga jamlash nazariyasi va uning ishlaydigan
 realizatsiyasi.**
 
+> ### 🆕 v5 — «Yadro va halqa», beshinchi nashr (2026-12-22)
+>
+> To‘rtinchi nashr auditdan o‘tdi: 10 da’vo rad etildi, 3 hisoblash xatosi tuzatildi.
+> Yozuv **ikki tomonlama** bo‘ldi — qoldiq `d = min(x, 1 − x)`, qo‘shimcha bit kerak emas.
+> Optimal chegara **0.5** deb isbotlandi.
+>
+> - 📕 [Kitob, 42 sahifa (PDF)](v5-yadro-halqa/out/Bekzodjon_Theory_5_nashr.pdf)
+> - 💻 [Kod, o‘lchov, testlar](v5-yadro-halqa/README.md) — `core/ring.py`, 13 test, 8 rasm
+> - 📊 [Audit](v5-yadro-halqa/docs/AUDIT_5_UZ.md) · [11 savol-javob](v5-yadro-halqa/docs/OCHIQ_SAVOLLAR_UZ.md) · [Protokol](v5-yadro-halqa/docs/PROTOKOL_5_UZ.md)
+> - Raqamlar: 10⁻⁷ da **3 481×** aniqlik yutug‘i, pack **≈3.0 Gqiymat/s** (≈19× tez),
+>   BZT-F blokli rejimda 3.75 → **1.26 MB**
+
 > ### 🆕 v2 — «Yadro va halqalar» (2026)
 >
 > Yangi nashr: son = **yadro + halqa**. Markazda `0`, atrofida `0.99 → 0.999 → 0.9999`;

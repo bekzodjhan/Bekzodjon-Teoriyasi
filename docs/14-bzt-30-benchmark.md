@@ -92,7 +92,7 @@ esa **~3x**.
 | 1000x xotira | ❌ imkonsiz (Shennon) |
 | Har qanday sonni 1 belgi | ❌ faqat langar/siljish bilan, 2.5–7.5x |
 
-Slaydlarning o'zi «ilmiy halollik» bo'limida 10x/1000x ni **isbotlanmagan**
+Slaydlarning o'zi «ilmiy ochiqlik» bo'limida 10x/1000x ni **isbotlanmagan**
 deb belgilagan — bu to'g'ri pozitsiya.
 
 ## 6. Tavsiyalar

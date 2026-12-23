@@ -138,7 +138,7 @@ komissiyasi 20 bp = 0.20 pp. Ya'ni format xatosi komissiyaning **1/5000** qismi.
 
 **Qayerda farq yo'q:** savdo natijasida. Format strategiya yaratmaydi.
 
-## 8. Risklar va halol cheklovlar
+## 8. Risklar va ochiq cheklovlar
 
 - **Bitta juftlik, bitta davr.** BTC va ETH — ikkisi ham bir xil bozor rejimida. Boshqa davrda
   natija boshqacha bo'ladi.
@@ -159,7 +159,7 @@ bu normal, chunki ma'lumot tirik.
 
 ## 10. Xulosa
 
-1. **10 sxema, 20 test, 0 tasdiqlangan ustunlik.** Halol natija shu.
+1. **10 sxema, 20 test, 0 tasdiqlangan ustunlik.** Ochiq natija shu.
 2. **1 soatlik savdoni komissiya yeydi** — 367…1607 bitimda 88…386 % xarajat.
 3. **Kunlik trend filtri eng yaxshi g'oya**, lekin out-of-sample da foydasi yo'qoladi.
 4. **BZT formati savdo natijasini o'zgartirmaydi** (1/5000 komissiya), lekin o'lchov aniqligini

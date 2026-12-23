@@ -26,7 +26,7 @@ o'lchash mumkinligini ajratish kerak:
 | Hisob-kitob yig'indisi (komissiya, PnL) | Ha, o'lchash mumkin. |
 | Yutuq foizi | Faqat **strategiya** uchun o'lchanadi, format uchun emas. |
 
-Shuning uchun quyida "yutuq foizi" emas, **xato va chegara** o'lchandi. Bu — halol o'lchov.
+Shuning uchun quyida "yutuq foizi" emas, **xato va chegara** o'lchandi. Bu — ochiq o'lchov.
 
 ## 2. Metodika
 
@@ -135,7 +135,7 @@ targetlarda (0.5 %) talab 70 % ga chiqadi. Komissiya — eng katta raqib, format
 **Integratsiya qilsa bo'ladigan joy:** o'lchov va hisobot qatlami (aniq masofa, qayta
 takrorlanadigan backtest, buyurtma narxini tekshirish). **Bekor qilinadigan joy:** savdo signali.
 
-## 9. Halol chegara
+## 9. Ochiq chegara
 
 Bu — bitta kunning 1000 ta trade'i, uchta juftlik, bitta skript. Bu ilmiy tadqiqot emas,
 muhandislik o'lchovi. Strategiya sinovi o'tkazilmadi, chunki hujjatda aniq strategiya yo'q;

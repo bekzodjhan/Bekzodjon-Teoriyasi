@@ -16,7 +16,7 @@
 
 ---
 
-## 1. Qamrov — halol chegara
+## 1. Qamrov — ochiq chegara
 
 | Nima | Qiymat |
 |---|---|

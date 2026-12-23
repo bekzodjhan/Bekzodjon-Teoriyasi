@@ -8,6 +8,9 @@
  * API:    bzt2l_encode(x, n, bits, block, planes, residual, rel_tol, out, cap)
  *         bzt2l_decode(blob, len, out, n_out) -> 0 ok, <0 error
  */
+#ifdef _OPENMP
+#include <omp.h>
+#endif
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -96,6 +99,93 @@ static double dec_d(int64_t code, int mbits) {
     return ldexp(1.0, -k) * (1.0 + (double)q / (double)((int64_t)1 << mbits));
 }
 
+
+/* ---------------------------------------------------------------- bit planes */
+/* Byte-oriented: 8 codes -> 1 byte per plane. Bit (7-k) of the byte is bit p of
+   code[i+k], which is exactly the order the reference uses, so the stream stays
+   identical. Planes are independent when n is a multiple of 8, so they run in
+   parallel without touching the same byte. */
+static void pack_planes(const int64_t *code, long n, int width, uint8_t *out) {
+    if (n % 8 == 0) {
+        long per = n / 8;
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
+        for (int p = 0; p < width; p++) {
+            uint8_t *dst = out + (long)p * per;
+            for (long i = 0; i < n; i += 8) {
+                uint8_t byte = 0;
+                for (int k = 0; k < 8; k++)
+                    byte = (uint8_t)((byte << 1) | (uint8_t)((code[i + k] >> p) & 1));
+                dst[i >> 3] = byte;
+            }
+        }
+    } else {
+        long bitpos = 0;
+        for (int p = 0; p < width; p++) {
+            for (long i = 0; i < n; i++) {
+                if ((code[i] >> p) & 1) out[bitpos >> 3] |= (uint8_t)(1u << (7 - (bitpos & 7)));
+                bitpos++;
+            }
+        }
+    }
+}
+
+static void unpack_planes(const uint8_t *in, long n, int width, int64_t *code) {
+    if (n % 8 == 0) {
+        long per = n / 8;
+        /* Parallel over value ranges, not over planes: every plane ORs into the
+           same code[i], so planes in parallel would race (that bug showed up as
+           a 600x error the first time this loop was threaded). */
+        const long chunk = 32768;
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
+        for (long i0 = 0; i0 < n; i0 += chunk) {
+            long i1 = i0 + chunk < n ? i0 + chunk : n;
+            for (int p = 0; p < width; p++) {
+                const uint8_t *src = in + (long)p * per;
+                for (long i = i0; i < i1; i += 8) {
+                    uint8_t byte = src[i >> 3];
+                    for (int k = 0; k < 8; k++)
+                        code[i + k] |= (int64_t)((byte >> (7 - k)) & 1) << p;
+                }
+            }
+        }
+    } else {
+        long bitpos = 0;
+        for (int p = 0; p < width; p++) {
+            for (long i = 0; i < n; i++) {
+                int bit = (in[bitpos >> 3] >> (7 - (bitpos & 7))) & 1;
+                if (bit) code[i] |= ((int64_t)1 << p);
+                bitpos++;
+            }
+        }
+    }
+}
+
+/* threads: 0 restores the default the process started with */
+static int g_default_threads = 0;
+
+int bzt2l_threads(int nthreads) {
+#ifdef _OPENMP
+    if (g_default_threads == 0) g_default_threads = omp_get_max_threads();
+    omp_set_num_threads(nthreads > 0 ? nthreads : g_default_threads);
+    return nthreads > 0 ? nthreads : g_default_threads;
+#else
+    (void)nthreads;
+    return 1;
+#endif
+}
+
+int bzt2l_max_threads(void) {
+#ifdef _OPENMP
+    return g_default_threads ? g_default_threads : omp_get_max_threads();
+#else
+    return 1;
+#endif
+}
+
 /* ---------------------------------------------------------------- encode */
 /* Returns bytes written, or -1 on error. */
 long bzt2l_encode(const double *x, long n, int bits, long block, int planes,
@@ -120,6 +210,9 @@ long bzt2l_encode(const double *x, long n, int bits, long block, int planes,
     if (!lo || !hi) { free(code); free(flag); free(lo); free(hi); return -1; }
 
     long nres = 0;
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static) reduction(+ : nres)
+#endif
     for (long b = 0; b < nblocks; b++) {
         long i0 = b * block;
         long i1 = i0 + block;
@@ -167,17 +260,7 @@ long bzt2l_encode(const double *x, long n, int bits, long block, int planes,
     uint8_t *base = out + head + 4;
     uint8_t *res = base + nbase;
 
-    /* bit-plane packing, MSB-first inside each byte, planes in bit order */
-    long bitpos = 0;
-    for (int p = 0; p < width; p++) {
-        for (long i = 0; i < n; i++) {
-            int bit = (int)((code[i] >> p) & 1);
-            long bidx = bitpos >> 3;
-            int shift = 7 - (int)(bitpos & 7);
-            if (bit) base[bidx] |= (uint8_t)(1u << shift);
-            bitpos++;
-        }
-    }
+    pack_planes(code, n, width, base);
 
     if (nres) {
         uint8_t *rp = res;
@@ -244,16 +327,10 @@ long bzt2l_decode(const uint8_t *blob, long len, double *out, long n_out) {
 
     int64_t *code = (int64_t *)calloc((size_t)n, sizeof(int64_t));
     if (!code) return -8;
-    long bitpos = 0;
-    for (int p = 0; p < width; p++) {
-        for (long i = 0; i < n; i++) {
-            long bidx = bitpos >> 3;
-            int shift = 7 - (int)(bitpos & 7);
-            int bit = (base[bidx] >> shift) & 1;
-            if (bit) code[i] |= ((int64_t)1 << p);
-            bitpos++;
-        }
-    }
+    unpack_planes(base, n, width, code);
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static)
+#endif
     for (long i = 0; i < n; i++) {
         int side = (int)(code[i] & 1);
         double rec = dec_d(code[i] >> 1, mbits);

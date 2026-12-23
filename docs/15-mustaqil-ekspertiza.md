@@ -13,10 +13,10 @@
 | Kod ishlaydimi? | ⚠️ Ha, lekin **bitta jiddiy xato** bor (data race) |
 | Yangi algoritm bormi? | ❌ Yo'q — bu offset + bit-packing |
 | 10x / 1000x bormi? | ❌ Yo'q — o'lchov 6.25% hajm, 1.5–1.9x **sekinlik** |
-| Paket halolmi? | ✅ Ha — o'zi ham «isbotlanmagan» deb yozgan |
+| Paket ochiqmi? | ✅ Ha — o'zi ham «isbotlanmagan» deb yozgan |
 | HPC tajribaga tayyormi? | ✅ Ha, tuzatilgandan keyin (`hpc/`) |
 
-Paket **ilmiy jihatdan halol** yozilgan: README, `AI_CONTEXT.md` va
+Paket **ilmiy jihatdan ochiq** yozilgan: README, `AI_CONTEXT.md` va
 `BZT_THEORY.md` da da'volar to'g'ri chegaralangan. Muammo da'volarda emas —
 **kodda** va **taqqoslash metodologiyasida**.
 
@@ -157,7 +157,7 @@ yaqin), lekin **strukturali** ma'lumotda (ketma-ket, klaster, sparse)
 `delta + varint` **3.7–4x** yutadi. Har qanday ilmiy taqqoslashda bu
 baseline bo'lishi shart — `hpc/` versiyasida bor.
 
-## 5. Lokal o'lchov natijalari (halol)
+## 5. Lokal o'lchov natijalari (ochiq)
 
 Muhit: 4 vCPU, 15 GB RAM, g++ 14.2, `-O3 -march=native`, OpenMP.
 
@@ -301,7 +301,7 @@ python3 analyze.py results/*.csv --out results/summary.md
 
 ## 10. Yakuniy baho
 
-BZT 1.0 — **halol muhandislik prototipi**, yangi nazariya emas.
+BZT 1.0 — **ochiq muhandislik prototipi**, yangi nazariya emas.
 Uning qiymati: (a) intizomli o'lchov madaniyati, (b) aniq spetsifikatsiya,
 (c) HPC ga tayyor tajriba. Uning chegarasi: **6.25% hajm, 1.5–1.9x sekinlik**,
 strukturali ma'lumotda delta+varint dan yutqazish.

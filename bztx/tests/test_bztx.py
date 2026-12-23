@@ -190,3 +190,16 @@ def test_native_rejects_corruption():
     bad[len(bad) // 2] ^= 0xFF
     with pytest.raises(ValueError):
         native.decode(bytes(bad))
+
+
+def test_native_threads_do_not_change_the_stream():
+    native = _native()
+    from bztx.twolayer import encode as py_encode
+    x = 7000 + 300 * np.sin(np.linspace(0, 40, 40_000))
+    native.set_threads(1)
+    serial = native.encode(x, bits=14)
+    native.set_threads(0)
+    for _ in range(3):
+        assert native.encode(x, bits=14) == serial
+    assert serial == py_encode(x, bits=14)
+    native.set_threads(1)

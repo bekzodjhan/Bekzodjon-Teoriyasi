@@ -348,10 +348,19 @@ On real spacecraft data the residual error is 6.9x (Bz) and 16.6x (flow speed) s
 float32.
 
 **Native kernel** (`bztx/native/bzt2l.c`, byte-identical to the Python reference, enforced by
-tests): 127 MB/s encode, 223 MB/s decode versus 31.7 / 21.4 for NumPy and 296 / 243 for ZFP.
-End-to-end at 0.1 % target error on 1M values: telemetry 25.96x (ZFP 5.33x), counter-like 5797x
-(ZFP 6.42x), random 6.80x (ZFP 4.66x). Decode is now competitive; encode is 5-20x slower because
-of the LZMA wrapper, not the kernel.
+tests), 1M values, median of 5: 224 MB/s encode, 347 MB/s decode on 4 threads (NumPy 32 / 22,
+ZFP 294 / 242).
+
+Two shipping modes, same target error (0.1 % of range), 4 threads:
+
+| data | fast (zstd-3) | ratio (lzma-6) | ZFP |
+|---|---|---|---|
+| telemetry | **19.53x** 366/671 MB/s | 25.96x 18/395 | 5.33x 420/432 |
+| counter-like | **1349x** 624/911 MB/s | 5797x 97/828 | 6.42x 480/541 |
+| random | **6.62x** 341/671 MB/s | 6.80x 22/333 | 4.66x 372/297 |
+
+Decode beats ZFP in every case; encode is within 8-13 % on two of three sets and faster on the
+third.
 
 What did **not** survive: the `10^9x` accumulation claim (≈3x in a realistic pipeline, and
 stochastic rounding reaches the same order), the drift claim (bit-identical to float32 below ½),

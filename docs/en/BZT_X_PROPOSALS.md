@@ -44,8 +44,9 @@ for Bz and 16.6× smaller for flow speed (5.4e-8 versus 3.8e-7 and 9.3e-7). Wher
 below the mid-point of its range, BZT-R32 is bit-identical to float32 — the format never loses,
 it only gains near the boundary.
 
-Honest limits: BZT-2L is NumPy and ~50× slower than ZFP; flow pressure is a channel ZFP wins;
-only 60 days of one year were measured.
+Open limits: flow pressure is a channel ZFP wins; only 60 days of one year were measured. The
+table above uses the ratio mode (LZMA); the fast mode (zstd-3) trades about 25 % of the ratio for
+20× the encode speed (19.53× at 366 MB/s versus 25.96× at 18 MB/s on synthetic telemetry).
 
 **Benchmark to run next (not done).** Real housekeeping data (SatNOGS public API, NASA SPICE
 kernels for orbital position), with the limit-crossing events annotated. Until that exists, no

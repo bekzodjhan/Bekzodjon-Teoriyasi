@@ -284,29 +284,54 @@ loss.
 ### 6.5 Native kernel (`bztx/native/bzt2l.c`)
 
 400 lines of C, no dependencies, same stream format as the Python reference. The unit tests
-require **byte-identical output** between the two implementations; that is the contract, and it
-caught two real defects while it was being written.
+require **byte-identical output** between the two implementations, and that contract caught two
+real defects (§6.7).
 
-| Implementation | encode MB/s | decode MB/s | note |
+Kernel speed, 1 000 000 values, `bits=14`, median of 5 runs, 4 vCPU AMD EPYC 9B14:
+
+| Implementation | encode MB/s | decode MB/s |
+|---|---|---|
+| NumPy (reference) | 32 | 22 |
+| C, 1 thread | 164 | 280 |
+| **C, 4 threads (OpenMP)** | **224** | **347** |
+| ZFP (C, SIMD) | 294 | 242 |
+
+Decode is now ahead of ZFP; encode is 24 % behind. Packing is threaded over planes, which is safe
+because plane `p` owns bits `[p·n, (p+1)·n)` and `n` is a multiple of 8; unpacking is threaded over
+value chunks instead. The first version threaded unpacking over planes as well, and since every
+plane ORs into the same `code[i]`, it raced — the decoded error jumped to 600× and the benchmark
+showed it on the first run.
+
+### 6.6 Wrapper: fast mode and ratio mode
+
+The bit-plane stream is not the last step; a general compressor runs on top of it. Same data, same
+target error, 4 threads, median of 3:
+
+| Data | wrapper | ratio | enc MB/s | dec MB/s |
+|---|---|---|---|---|
+| telemetry | none | 4.76× | 472 | 743 |
+| telemetry | **zstd-3** | **19.53×** | 366 | 671 |
+| telemetry | lzma-6 | 25.96× | 18 | 395 |
+| counter-like | none | 7.01× | 648 | 926 |
+| counter-like | **zstd-3** | **1349×** | 624 | 911 |
+| counter-like | lzma-6 | 5797× | 97 | 828 |
+| random | **zstd-3** | **6.62×** | 341 | 671 |
+| random | lzma-6 | 6.80× | 22 | 333 |
+
+Against ZFP at the same target error:
+
+| Data | BZT-2L zstd-3 | ZFP | BZT-2L lzma-6 |
 |---|---|---|---|
-| Python / NumPy | 31.7 | 21.4 | reference |
-| **C kernel** | **126.9** | **222.6** | 4.1× / 10.5× faster |
-| ZFP (C, SIMD) | 296.7 | 241.5 | different codec |
+| telemetry | **19.53×** — 366 / 671 MB/s | 5.33× — 420 / 432 MB/s | 25.96× — 18 / 395 MB/s |
+| counter-like | **1349×** — 624 / 911 MB/s | 6.42× — 480 / 541 MB/s | 5797× — 97 / 828 MB/s |
+| random | **6.62×** — 341 / 671 MB/s | 4.66× — 372 / 297 MB/s | 6.80× — 22 / 333 MB/s |
 
-End-to-end at a target error of 0.1 % of range, 1 000 000 values:
+The v1.2 statement that BZT-2L encodes 5–20× slower than ZFP was true of the **LZMA mode only**.
+With zstd-3 the gap is 13 % on telemetry, −30 % (BZT faster) on counter-like and 8 % on random,
+while the ratio stays 1.4–210× better. Two modes are shipped, not one: `fast` (zstd-3) and
+`ratio` (lzma-6).
 
-| Data | BZT-2L config | ratio | enc MB/s | dec MB/s | ZFP ratio | ZFP enc/dec |
-|---|---|---|---|---|---|---|
-| telemetry | 13 bit + residual + lzma | **25.96×** | 18 | 348 | 5.33× | 419 / 427 |
-| counter-like | 9 bit, no residual + lzma | **5797×** | 76 | 439 | 6.42× | 494 / 497 |
-| random | 13 bit + residual + lzma | **6.80×** | 21 | 148 | 4.66× | 352 / 269 |
-
-Reading, without spin: **decode is now competitive** (348–439 MB/s versus ZFP's 427–497 MB/s).
-**Encode is 5–20× slower**, and the reason is not the kernel (127–271 MB/s) but LZMA (5–18 MB/s) —
-a ratio-first choice. With zstd the encode speed rises and the ratio falls; the knob is the
-wrapper, not the format.
-
-### 6.6 Bit-exactness across implementations, and what broke it
+### 6.7 Bit-exactness across implementations, and what broke it
 
 The first C build decoded the same bytes into *different* values than NumPy — in the last bit.
 Cause: `gcc -march=native` contracts `u*rng + lo` into a single FMA instruction, which is not the
@@ -315,9 +340,10 @@ same as separate multiply and add in binary64. The kernel is therefore built wit
 values** against the reference on every run. Anyone porting this format must do the same; a
 "bit-exact" claim is worthless without disabling FP contraction.
 
-### 6.7 What is still missing
+### 6.8 What is still missing
 
-* No SIMD intrinsics, no multi-threading, no GPU. The kernel is scalar C.
+* No SIMD intrinsics and no GPU. Threading is OpenMP only, and it scales 1.4× on 4 cores because
+  the packing loop is memory-bound.
 * Block size and base width are chosen by a linear sweep, not analysed.
 * LZMA is a ratio-first wrapper; a zstd-level-3 mode is measured but not tuned.
 
@@ -417,7 +443,7 @@ reruns the P0 set in ~11 s, the full set in ~31 s on 4 cores. No RNG without a f
 | BZT-Vector | **partial** | §7 | RaBitQ, GPU kernel |
 | BZT-Memory | **partial** | §7 | real model, softmax in reduced format |
 | BZT-AI (training) | **blocked** | — | no GPU, no model, no budget |
-| **BZT-Compute (C kernel)** | **partial** | §6.5, byte-identical to Python | SIMD, threads, GPU |
+| **BZT-Compute (C kernel + OpenMP)** | **partial** | §6.5–6.6, byte-identical, 4 threads | SIMD, GPU |
 | BZT-Nav | **blocked** | — | SPICE/SatNOGS data not yet wired |
 | BZT-Security | **completed** | §9 | — |
 | BZT-Quantum | **blocked** | — | no device, no simulator budget |
@@ -517,8 +543,22 @@ measured comparison against posit32, linear/linear-log takum32 and float32/16/8.
   o'zgartirardi. Shuning uchun `-ffp-contract=off -fno-fast-math`; bayt-aniqlik testi shu bilan
   ushlab turiladi. "Bit-exact" da'vosi bu bayroqsiz ma'nosiz.
 
-**Keyingi qadam (P3):** SIMD/ko'p oqimli yadro; SPICE orbital ma'lumot + SatNOGS; qoldiq
-chegarasini blok bo'yicha tanlash (ZFP yutgan hollarda).
+**P3 (yadro tezligi va o'ram) bajarildi:**
+
+- **Bayt-darajali bit qadoqlash:** har bit uchun xotirani o'qish-yozish o'rniga 8 kod → 1 bayt.
+  Natija: 1 oqimda 127 → 164 MB/s.
+- **OpenMP:** qadoqlash samolyotlar (planes) bo'yicha, ochish qiymat bo'laklari bo'yicha
+  parallellashtirildi. 4 oqimda yadro **224/347 MB/s**. Birinchi urinishda ochishni ham
+  samolyotlar bo'yicha parallellashtirdim va u **poyga** berdi — xato 600× ga sakradi, benchmark
+  darhol ko'rsatdi.
+- **Ikki rejim:** `fast` (zstd-3) va `ratio` (lzma-6). 0.1 % xatoda, 1 mln qiymat:
+  telemetriya **19.53× @ 366/671 MB/s** (ZFP 5.33× @ 420/432), counter **1349× @ 624/911**
+  (ZFP 6.42×), random **6.62× @ 341/671** (ZFP 4.66×).
+- **Tuzatilgan da'vo:** v1.2 dagi "5–20× sekin kodlaydi" faqat LZMA rejimiga tegishli edi.
+  zstd-3 bilan farq 8–13 % (ikki to'plamda), uchinchisida esa biz tezroqmiz.
+
+**Keyingi qadam (P4):** SIMD intrinsics (qadoqlash xotiraga bog'liq, shuning uchun foyda cheklangan);
+SPICE orbital ma'lumot + SatNOGS; qoldiq chegarasini blok bo'yicha tanlash.
 
 ---
 

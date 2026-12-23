@@ -71,7 +71,7 @@ ring.to_string((0, 1, 3, 3000000))  # '0.9997'
 ring.max_abs_error(0, 3, p=6)  # 5e-11 — xato oldindan maʼlum
 ```
 
-## Oldingi ishlar (halol)
+## Oldingi ishlar (ochiq)
 
 «Chegara yaqinida aniqlikni oshirish» gʻoyasi yangi emas:
 

@@ -32,7 +32,7 @@ implementation audited below).
 | posit `bench/formats.py` | Posit Standard 2022, es=2 | present | earlier 15 tests | tapered only | keep |
 | **BZT-2L** `bztx/twolayer.py` | tapered hull base + sparse residual, bit-plane shuffle | present | 4 tests, CRC32 | no native kernel (~50× slower than ZFP) | C/C++ kernel |
 | **BZT-RealData** `bztx/realdat.py` | NASA OMNI2 hourly, official word numbers | present | 4 channels, 1 440 h | only 60 days committed | full year + SPICE/SatNOGS |
-| **BZT-2L native** `bztx/native/bzt2l.c` | same stream as the Python reference | present | 3 tests, byte-identical | scalar only, no SIMD/threads | SIMD + threads |
+| **BZT-2L native** `bztx/native/bzt2l.c` | same stream, byte packing, OpenMP | present | 4 tests, byte-identical at 1/2/4 threads | no SIMD, no GPU | SIMD |
 | HPC / GPU / quantum | conceptual in the v2 book | partial/absent | not run | no CUDA, no MPI, no device | blocked with a plan |
 
 ## 3. Severity registry
@@ -64,6 +64,8 @@ implementation audited below).
 | M5 | BZT-2L loses to ZFP at 1e-5 on Bz and on flow pressure | §6.4 | tune the residual threshold per block instead of per file |
 | M6 | BZT-2L encode is 5–20× slower than ZFP end-to-end | §6.5 | the wrapper (LZMA) dominates; use zstd or a fast entropy stage |
 | M7 | FP contraction broke bit-exactness between C and Python | last-bit mismatch, found by the byte comparison | build with `-ffp-contract=off -fno-fast-math` (now enforced) |
+| M8 | Threaded unpacking raced on `code[i]` | decoded error 600× at 2 threads, caught by the bench | parallelise over value chunks, not planes |
+| M9 | v1.2 quoted encode speed as "5–20× slower than ZFP" | true only for the LZMA mode | two modes measured: zstd-3 is 8–13 % behind, and ahead on counter-like |
 
 ### Low
 | # | Issue | Evidence | Proposed fix |

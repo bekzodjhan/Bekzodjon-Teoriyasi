@@ -63,7 +63,7 @@ denn hier sollte eine Begutachtung beginnen.
 
 | Klasse | Beispiel | Status |
 |---|---|---|
-| **Bewiesen** | 44-Bit-Untergrenze für eine zufällige 14-stellige Zahl (Shannon); BZT-R32-Garantie `|d̂ − d| ≤ 2⁻²⁴·d`; Schnittpunkt von fixed32 und BZT-R32 bei `d ≈ 0,002` | mit Beweisen im Buch |
+| **Bewiesen** | 44-Bit-Untergrenze für eine zufällige 14-stellige Zahl (Shannon); BZT-R32-Garantie `\|d̂ − d\| ≤ 2⁻²⁴·d`; Schnittpunkt von fixed32 und BZT-R32 bei `d ≈ 0,002` | mit Beweisen im Buch |
 | **Hier gemessen** | 13,89 → 5,50 B (2,53×); fortlaufende IDs 11,0×; niedrige Kardinalität 8,71×; BZT-30 3,75 B/Wert; C-Kern 95,2 M Schreib-/84,6 M Lesezugriffe pro Sekunde | Protokolle in `experiments/` |
 | **Hypothese** | „10× auf beliebigen Daten“; Genauigkeitsgewinne von Neuro-BZT für neuronale Gewichte | **nicht als Ergebnis behauptet** |
 | **Widerlegt** | die 10×/1000×-Behauptungen des früheren „BZT-1.0-Pakets“ | widerlegt in `docs/15` |

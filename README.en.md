@@ -6,6 +6,10 @@
 
 **Languages:** [O'zbekcha](README.md) · **English** · [Русский](README.ru.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Türkçe](README.tr.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md)
 
+> **For reviewers:** [one-page summary (PDF)](docs/en/SUMMARY_FOR_PROFESSORS.pdf) ·
+> [mathematical core, 12 theorems in English](docs/en/MATH_CORE_en.md) ·
+> [where to send and ready-to-use emails](docs/en/OUTREACH.md)
+
 ---
 
 ## A letter to the reader
@@ -63,7 +67,7 @@ page, because it is where a reviewer should start.
 
 | Class | Example | Status |
 |---|---|---|
-| **Proved** | 44-bit lower bound for a random 14-digit number (Shannon); BZT-R32 guarantee `|d̂ − d| ≤ 2⁻²⁴·d`; fixed32 and BZT-R32 cross at `d ≈ 0.002` | written out with proofs in the book |
+| **Proved** | 44-bit lower bound for a random 14-digit number (Shannon); BZT-R32 guarantee `\|d̂ − d\| ≤ 2⁻²⁴·d`; fixed32 and BZT-R32 cross at `d ≈ 0.002` | written out with proofs in the book |
 | **Measured here** | 13.89 → 5.50 B (2.53×); sequential IDs 11.0×; low-cardinality 8.71×; BZT-30 3.75 B/value; C kernel 95.2 M writes/s, 84.6 M reads/s | logs in `experiments/` |
 | **Hypothesis** | "10× on arbitrary data"; Neuro-BZT accuracy gains for neural weights | **not claimed as a result** |
 | **Rejected** | the 10×/1000× claims of the earlier "BZT 1.0 package" | refuted in `docs/15` |

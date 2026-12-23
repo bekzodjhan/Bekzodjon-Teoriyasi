@@ -10,6 +10,10 @@ realizatsiyasi.**
 > Chet ellik professorlar uchun: yuqoridagi havolalar — bir xil mazmun, bir xil raqamlar.
 > Kitobning o'zi o'zbek tilida.
 
+> **Taqrizchilar uchun:** [bir betlik xulosa (PDF)](docs/en/SUMMARY_FOR_PROFESSORS.pdf) ·
+> [matematik yadro, ingliz tilida, 12 teorema](docs/en/MATH_CORE_en.md) ·
+> [qayerga yuborish va tayyor xatlar](docs/en/OUTREACH.md)
+
 > ### 🆕 6-nashr — «Yagona jild» (2026)
 >
 > Oltinchi nashr: 1–5 nashrlarning to'liq jamlanmasi bitta kitobda — 181 sahifa,

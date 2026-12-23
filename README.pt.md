@@ -63,7 +63,7 @@ onde uma revisão deve começar.
 
 | Classe | Exemplo | Estado |
 |---|---|---|
-| **Provado** | limite inferior de 44 bits para um número aleatório de 14 dígitos (Shannon); garantia do BZT-R32 `|d̂ − d| ≤ 2⁻²⁴·d`; cruzamento de fixed32 e BZT-R32 em `d ≈ 0,002` | com demonstrações no livro |
+| **Provado** | limite inferior de 44 bits para um número aleatório de 14 dígitos (Shannon); garantia do BZT-R32 `\|d̂ − d\| ≤ 2⁻²⁴·d`; cruzamento de fixed32 e BZT-R32 em `d ≈ 0,002` | com demonstrações no livro |
 | **Medido aqui** | 13,89 → 5,50 B (2,53×); IDs sequenciais 11,0×; baixa cardinalidade 8,71×; BZT-30 3,75 B/valor; núcleo C 95,2 M escritas/s, 84,6 M leituras/s | registros em `experiments/` |
 | **Hipótese** | «10× em dados arbitrários»; ganhos de precisão do Neuro-BZT para pesos neurais | **não é afirmado como resultado** |
 | **Refutado** | as afirmações de 10×/1000× do antigo «pacote BZT 1.0» | refutado em `docs/15` |

@@ -1,6 +1,6 @@
 # BZT-X
 
-**Universal Adaptive Numerical Computing — verification report (v1.5)**
+**Universal Adaptive Numerical Computing — verification report (v1.6)**
 
 Xudoyberdiyev Bekzodjon Xamroqul o'g'li · 2026-12-23 · MIT
 
@@ -368,78 +368,54 @@ values** against the reference on every run. Anyone porting this format must do 
 ### 6.9 Block size is the encoder's biggest lever
 
 The block is the unit that shares one `lo`/`hi` pair, so it decides how much range
-each value has to be coded against and how many 16-byte block headers are paid. Until
-v1.3 the encoder fixed it at 1024 and searched only `bits`. Searching the block as
-well (`encode_best` in `bztx/twolayer.py`) changes the result by more than any other
-knob — up to a factor of two.
+each value is coded against and how many 16-byte block headers are paid. Until v1.3
+the encoder fixed it at 1024 and searched only `bits`. Searching the block as well
+(`encode_best`) changes the result by more than any other knob.
 
 Target error 1 % of range, ratio mode (lzma-6), 100 000 values unless stated:
 
 | Data | 512 | 1024 | 2048 | 4096 | 8192 | 16384 | chosen | gain vs 1024 |
 |---|---|---|---|---|---|---|---|---|
-| telemetry | 15.20 | 18.91 | 22.73 | 26.76 | 31.39 | 31.89 | **16384** | +69 % |
-| random | 7.67 | 7.90 | 8.04 | 8.17 | 8.22 | 8.27 | **16384** | +5 % |
-| weights | 8.23 | 8.55 | 8.75 | 9.00 | 9.15 | 9.24 | **16384** | +8 % |
-| sparse | 19.69 | 20.60 | 19.64 | 21.26 | 26.83 | 26.11 | **8192** | +30 % |
-| gps | 13.30 | 15.34 | 18.06 | 21.24 | 25.80 | 32.39 | **16384** | +111 % |
-| counter | 719.42 | 781.25 | 412.37 | 448.43 | 420.17 | 409.00 | **1024** | +0 % |
-| Bz_GSM | 7.85 | 7.74 | — | — | — | — | **512** | +1 % |
-| N_p | 7.61 | 7.55 | — | — | — | — | **512** | +1 % |
-| P_dyn | 7.76 | 7.76 | — | — | — | — | **512** | +0 % |
+| telemetry | 28.71 | 38.28 | 36.68 | 44.42 | 52.44 | 55.04 | **16384** | +44 % |
+| random | 9.52 | 9.95 | 10.30 | 10.53 | 10.75 | 10.96 | **16384** | +10 % |
+| weights | 9.63 | 9.96 | 10.28 | 10.53 | 10.74 | 10.97 | **16384** | +10 % |
+| sparse | 25.65 | 28.52 | 30.50 | 32.42 | 33.43 | 33.93 | **16384** | +19 % |
+| gps | 14.35 | 16.58 | 19.51 | 22.90 | 28.05 | 35.61 | **16384** | +115 % |
+| counter | 716.85 | 784.31 | 751.88 | 833.33 | 869.57 | 847.46 | **8192** | +11 % |
+| Bz_GSM | 8.86 | 9.03 | — | — | — | — | **1024** | +0 % |
+| N_p | 8.94 | 9.29 | — | — | — | — | **1024** | +0 % |
+| P_dyn | 10.11 | 10.32 | — | — | — | — | **1024** | +0 % |
 
 Same at 0.01 % of range:
 
 | Data | 512 | 1024 | 2048 | 4096 | 8192 | 16384 | chosen | gain vs 1024 |
 |---|---|---|---|---|---|---|---|---|
-| telemetry | 7.01 | 8.11 | 9.12 | 9.99 | 10.79 | 10.90 | **16384** | +34 % |
-| random | 4.68 | 4.79 | 4.88 | 4.95 | 5.01 | 5.05 | **16384** | +6 % |
-| weights | 4.70 | 4.80 | 4.88 | 4.95 | 5.01 | 5.07 | **16384** | +6 % |
-| sparse | 14.12 | 14.97 | 15.77 | 16.25 | 16.68 | 16.92 | **16384** | +13 % |
-| gps | 13.30 | 15.21 | 17.26 | 18.62 | 20.25 | 22.90 | **16384** | +51 % |
-| counter | 355.24 | 366.97 | 383.88 | 414.94 | 402.41 | 409.00 | **4096** | +13 % |
-| Bz_GSM | 4.50 | 4.56 | — | — | — | — | **1024** | +0 % |
-| N_p | 4.48 | 4.53 | — | — | — | — | **1024** | +0 % |
-| P_dyn | 4.34 | 4.33 | — | — | — | — | **512** | +0 % |
+| telemetry | 9.03 | 10.66 | 10.55 | 10.01 | 10.84 | 10.94 | **16384** | +3 % |
+| random | 4.69 | 4.80 | 4.89 | 4.96 | 5.01 | 5.06 | **16384** | +5 % |
+| weights | 4.71 | 4.80 | 4.88 | 4.95 | 5.01 | 5.07 | **16384** | +6 % |
+| sparse | 14.18 | 14.98 | 15.79 | 16.34 | 16.68 | 16.93 | **16384** | +13 % |
+| gps | 14.35 | 16.58 | 19.51 | 22.90 | 28.05 | 35.61 | **16384** | +115 % |
+| counter | 716.85 | 711.74 | 595.24 | 573.07 | 531.91 | 476.19 | **512** | +1 % |
+| Bz_GSM | 4.51 | 4.56 | — | — | — | — | **1024** | +0 % |
+| N_p | 4.47 | 4.53 | — | — | — | — | **1024** | +0 % |
+| P_dyn | 5.62 | 5.70 | — | — | — | — | **1024** | +0 % |
 
 Three readings:
 
-* Long smooth series want **large** blocks (telemetry and gps peak at 16384, sparse at
-  8192). The per-block header was the cost, not the range: at 16384 there are six
-  headers for 100 000 values.
-* A counter-like ramp wants **small** blocks (1024) because its per-block range grows
-  with the block and the codes stop repeating.
+* Long smooth series want **large** blocks: telemetry reaches 55.04× at 16384 against
+  38.28× at 1024, gps 35.61× against 16.58× (+115 %), sparse 33.93× against 28.52×.
+* A counter-like ramp wants the **largest** block it can survive (8192, 869.57×) or a
+  small one at tight tolerance (512, 716.85×) - its per-block range grows with the block
+  and the codes stop repeating.
 * The short OMNI2 channels (1440 values) only admit 512 or 1024, so the search buys
-  1–2 % there. They are too short to profit from any of this.
+  almost nothing there. They are too short to profit.
 
-The search costs time: 2–15 s for 100 000 values (it decodes every candidate, see
-below), which is offline encoder work and changes nothing in the decoder — `block` was
-always in the header.
-
-#### Two hypotheses that did not survive measurement
-
-*Per-block bit width (format v2).* The obvious next step is to give every block its
-own `bits`, the way ZFP gives every block its own exponent. Measured as an upper bound
-by splitting the series into segments and coding each one independently, it is **worse**
-on the channel it was meant to fix: flow pressure 6.04× (4 segments) and 8 segments
-fail the tolerance outright, against 7.76× for one stream. The header and per-segment
-normalisation cost more than the adaptivity gains. Not implemented.
-
-*An 8-bit base.* Lowering the floor from 9 to 8 bits makes flow pressure worse, not
-better — 4.05× versus 7.76× — because the residual layer has to carry everything the
-base drops, and residuals cost 5–7 bytes each.
-
-#### Where ZFP still wins
-
-Flow pressure at 1 % error: ZFP 9.11×, BZT-2L 7.76× (−17 %). At 0.01 % the two are
-level (ZFP 4.33×, BZT-2L 4.34×). This is the one channel where a per-block exponent,
-not a per-block bit width, would help; we do not have it and the measurements above
-say the cheap approximation of it does not work.
+The search costs 2-15 s per 100 000 values: it decodes every candidate (see §6.11), and
+the decoder is untouched because `block` was always in the header.
 
 ### 6.10 Real spacecraft ephemerides (JPL Horizons + SatNOGS/SGP4)
 
-Everything above this point is either synthetic or a single heliophysics channel. This
-section codes the actual state vectors of five objects, in three orbital regimes, from
-two public sources.
+Five objects, three orbital regimes, two public sources.
 
 | Source | Points | Where it comes from | Sampling | SHA-256 (first 16) |
 |---|---|---|---|---|
@@ -449,65 +425,135 @@ two public sources.
 | Moon | 1489 | JPL Horizons | geocentric, 30 min | `b9039b906796060a` |
 | Voyager1 | 1461 | JPL Horizons | heliocentric, 6 h | `943c237b3f602b07` |
 
-Requests are reproducible: `python3 -m bztx.orbital` re-fetches and prints the same
-hashes; the raw responses are stored under `data/horizons/`. Frames are as delivered
-by the source - ICRF heliocentric for Parker and Voyager 1, ICRF geocentric for the
-Moon, TEME for the TLE-propagated satellites.
+`python3 -m bztx.orbital` re-fetches and prints the same hashes; raw responses live in
+`data/horizons/`. Frames as delivered: ICRF heliocentric for Parker and Voyager 1, ICRF
+geocentric for the Moon, TEME for the TLE-propagated satellites.
 
-One data-integrity note, because it changed the dataset: the JPL small-body id `25544`
-is the asteroid *Renerogers*, not the ISS, and coding it as "ISS" produced a
-heliocentric-looking arc with a 2×10⁸ km span. Horizons does not carry routine Earth
-satellites, so the LEO and GEO rows come from real TLEs pulled from SatNOGS and
-propagated with SGP4 instead. The orbit radii were checked before use: ISS 6 785–6 803
-km at 7.66 km/s, GOES-16 42 150 km at 3.08 km/s, Moon 3.62–4.06×10⁵ km, Parker
-2.6×10⁷–1.1×10⁸ km, Voyager 1 2.4×10¹⁰ km.
+A data-integrity note that changed the dataset: JPL small-body id `25544` is the asteroid
+*Renerogers*, not the ISS. Coding it as "ISS" produced a 2×10⁸ km arc, which the
+orbit-radius check caught. Horizons does not carry routine Earth satellites, so LEO and
+GEO come from real TLEs pulled from SatNOGS and propagated with SGP4. Radii were checked
+before use: ISS 6 785-6 803 km at 7.66 km/s, GOES-16 42 150 km at 3.08 km/s, Moon
+3.62-4.06×10⁵ km, Parker 2.6×10⁷-1.1×10⁸ km, Voyager 1 2.4×10¹⁰ km.
 
-Six channels per object (X, Y, Z, VX, VY, VZ), 30 channels in total, each coded on its
-own the way a mission would code them. Ratio mode (lzma-6) with the block search of
-§6.9, tolerance taken as a fraction of that channel's span, median over the 30 channels:
+Six channels per object, 30 in total, each coded on its own. Ratio mode with the block
+search, tolerance as a fraction of the channel span, median over the 30 channels:
 
 | Allowed error | BZT-2L | ZFP | BZT-2L / ZFP |
 |---|---|---|---|
-| 1e-02 | 13.07 | 7.31 | **1.79×** |
-| 1e-03 | 10.09 | 5.78 | **1.75×** |
-| 1e-04 | 6.47 | 4.67 | **1.38×** |
-| 1e-05 | 2.82 | 3.78 | **0.75×** |
-| 1e-06 | 1.68 | 3.16 | **0.53×** |
+| 1e-02 | 19.37 | 7.31 | **2.65×** |
+| 1e-03 | 10.77 | 5.78 | **1.86×** |
+| 1e-04 | 6.50 | 4.67 | **1.39×** |
+| 1e-05 | 2.85 | 3.78 | **0.76×** |
+| 1e-06 | 1.71 | 3.16 | **0.54×** |
 | 1e-07 | 1.69 | 2.72 | **0.62×** |
 
-That is the operating envelope, and it has a crossover: **BZT-2L wins for allowed
-errors of 10⁻⁴ and looser, ZFP wins below 10⁻⁵.** The reason is structural. Our base
-layer spends bits uniformly over the block range, so at 10⁻⁵ and tighter it needs
-about 20+ bits per value and the residual and entropy layers cost more than they save;
-ZFP shares one exponent per 4-value block and degrades gracefully.
+That is the operating envelope, and it has a crossover: **BZT-2L wins for allowed errors
+of 10⁻⁴ and looser; ZFP wins below 10⁻⁵.** The reason is structural. Our base layer
+spends bits uniformly over the block range, so at 10⁻⁵ and tighter it needs 20+ bits per
+value and the residual layer - which stores float32 corrections - costs more than it
+saves; ZFP shares one exponent per 4-value block and degrades gracefully.
 
-#### Equal allowed error and equal achieved error are not the same comparison
+#### Equal allowed error is not equal achieved error
 
-At a 0.1 % budget on ISS.X (8.7 km), BZT-2L stores 10.3× and lands at 8.5 km of error,
-ZFP stores 5.9× and lands at 3.5 km - well inside the budget it was given. So:
-
-* at **equal allowed error** (the spec's tolerance), BZT-2L is 1.4-1.8× smaller;
-* at **equal achieved error**, BZT-2L is 0.67× of ZFP (i.e. ZFP is 1.5× better), because
-  ZFP under-spends its tolerance on smooth arcs while we use the budget.
-
-Both numbers are in `bztx/results/orbital.json`. Which one matters depends on whether
-the tolerance is a contractual limit or a target.
+At a 0.1 % budget on ISS.X (8.7 km), BZT-2L stores 10.3× and lands at 8.5 km of error;
+ZFP stores 5.9× and lands at 3.5 km, well inside the budget it was given. So at **equal
+allowed error** BZT-2L is 1.4-1.9× smaller, and at **equal achieved error** BZT-2L is
+0.69× of ZFP. Both numbers are published; which matters depends on whether the tolerance
+is a contractual limit or a target.
 
 #### Against float32
 
-At float32's own error (median 2.4×10⁻⁴ km on ISS, 4 km on Parker), BZT-2L needs
-**0.88×** of float32's bytes and 1.5× of ZFP's. So BZT-2L is not a drop-in float32
-replacement: it is a codec for lossy budgets of 10⁻⁴ and looser, where it beats ZFP by
-1.4-1.8× and float32 by 5-6×.
+At float32's own error BZT-2L needs **0.86×** of float32's bytes and 0.69× of ZFP's. So
+BZT-2L is not a drop-in float32 replacement: it is a codec for lossy budgets of 10⁻⁴ and
+looser, where it beats ZFP by 1.4-2.7× and float32 by 5-6×.
+
+#### OMNI2, one channel at a time
+
+| Channel | 1 % | 0.1 % | 0.01 % | 0.001 % |
+|---|---|---|---|---|
+| Bz_GSM | 9.03 (zfp 6.08) | 6.43 (zfp 4.72) | 4.56 (zfp 3.65) | 2.42 (zfp 3.12) |
+| V_sw | 9.44 (zfp 6.00) | 6.52 (zfp 4.36) | 4.62 (zfp 3.62) | 2.70 (zfp 3.10) |
+| N_p | 9.29 (zfp 5.98) | 6.36 (zfp 4.67) | 4.53 (zfp 3.84) | 2.68 (zfp 3.10) |
+| P_dyn | 10.32 (zfp 9.11) | 8.89 (zfp 6.40) | 5.70 (zfp 4.91) | 4.49 (zfp 4.00) |
+
+Flow pressure (P_dyn) used to be the channel ZFP won at 1 % (9.11× against 7.76×). After
+the hull fix in §6.11 BZT-2L codes it at 10.32× residual-free, and it now wins at every
+tolerance measured here.
 
 #### What this does not cover
 
-* One sampling rate per object; nothing here says how the codec behaves when a ground
-  station's cadence varies.
+* One sampling rate per object; nothing here covers a varying ground-station cadence.
 * No attitude, no quaternions, no time-tagged event records - only state vectors.
-* TLE orbits are SGP4 output, so their smoothness is partly the model's, not the
-  vehicle's. The two Horizons rows are the same situation in reverse: they are the
-  agency's own smooth fit.
+* TLE orbits are SGP4 output, so their smoothness is partly the model's; the Horizons
+  rows are the agency's own smooth fit. Either way this measures how well the codec
+  follows a smooth arc, not the vehicle.
+
+### 6.11 Two bugs the bit accounting found
+
+Section 6.10 left an open question: why does the codec lose below 10⁻⁵? Guessing was not
+good enough, so the stream was split into its four sections (header with lo/hi, base
+planes, residual indices, residual values) and each was compressed separately
+(`bztx/bitacct.py`). The answer was immediate:
+
+| Channel, tolerance | total | base | residual | header |
+|---|---|---|---|---|
+| ISS.X, 1 % | 14.10× | 73 % | 27 % | 4 % |
+| ISS.X, 0.01 % | 6.47× | 98 % | 1 % | 2 % |
+| ISS.X, 10⁻⁵ | 2.89× | 50 % | 51 % | 1 % |
+| ISS.X, 10⁻⁷ | 1.77× | 8 % | **101 %** | 0 % |
+
+At 10⁻⁷ the base layer carries almost nothing and the residual layer carries everything:
+five to seven bytes per sample, which bounds the ratio near 1.2-1.8 no matter what. That
+sent the search to the base layer, and two defects fell out of it.
+
+**1. Block extremes were wrong by half the range.** `enc_d` took the exponent from
+`frexp`, and `frexp(0)` is `(0.0, 0)`, so `d = 0` - the block minimum and the block
+maximum, present in every block - encoded as `k = 1, q = 0` and decoded to 0.5, i.e. the
+middle of the block. The residual layer patched those samples, which is why every test
+passed: the error bound `2⁻⁽ᵐᵇⁱᵗˢ⁺¹⁾` was simply violated on the two extreme values of
+every block and nobody looked there. `d = 0` now codes at the top of the taper and
+decodes to `2⁻³²` of the range.
+
+**2. Carry went the wrong way.** When rounding the mantissa overflowed (`f` rounds to
+1.0), the code moved to `k + 1` - the *smaller* octave - instead of `k - 1`. `d = 0.4995`
+with three mantissa bits decoded to 0.125, a quarter-range error on a value in the middle
+of the block. Both sides now step down.
+
+Both are fixed in Python and in the C kernel, and the kernel is still byte-identical to
+the reference (5 576 611 bytes on the standard suite). New tests: block extremes exact,
+carry direction, and a 240-case property test that the residual-free error never exceeds
+`2⁻⁽ᵐᵇⁱᵗˢ⁺¹⁾`.
+
+Measured effect, median over the 30 spacecraft channels:
+
+| Allowed error | before | after | change |
+|---|---|---|---|
+| 1 % | 13.07× | **19.37×** | +48 % |
+| 0.1 % | 10.09× | **10.77×** | +7 % |
+| 0.01 % | 6.47× | **6.50×** | +0.5 % |
+| 10⁻⁵ | 2.82× | 2.85× | +1 % |
+| 10⁻⁶ | 1.68× | 1.71× | +2 % |
+
+and the synthetic ladder moved with it: telemetry 18.91× → 38.28× at block 1024, 31.89×
+→ 55.04× at 16384; flow pressure 7.76× → 10.32×, which is how ZFP lost its last 1 %
+channel on OMNI2.
+
+Two earlier hypotheses are re-measured on the fixed codec and still fail, so they stay
+unimplemented:
+
+* *Per-block bit width (format v2)*: segmenting flow pressure as an upper bound gives
+  6.71× with 4 segments (against 10.32× for one stream) and 8
+  segments cannot meet the tolerance at all. Header and per-segment renormalisation cost
+  more than the adaptivity wins.
+* *An 8-bit base*: 5.15× against 7.16× at 9 bits and 10.32×
+  residual-free at 9 bits.
+
+What the accounting does point to, and what is **not** implemented: at 10⁻⁵ and tighter
+the residual layer should stop storing float32 corrections and instead add a second,
+dense refinement of the base - the exponent stream is nearly constant there and could be
+run-length coded away. That is a format v2 with its own tests; until it exists, the
+envelope in §6.10 is what we claim.
 
 ## 7. Vectors and memory
 
@@ -745,19 +791,39 @@ measured comparison against posit32, linear/linear-log takum32 and float32/16/8.
 - **Ma'lumot xatosi topildi:** JPL'da `25544` — bu **asteroid Renerogers**, ISS emas. "ISS" deb
   kodlaganimda 2×10⁸ km li yoy chiqdi. Orbital radiuslar tekshirilgandan keyingina ishlatildi
   (ISS 6 785–6 803 km @ 7.66 km/s, GOES-16 42 150 km @ 3.08 km/s).
-- **Ish diapazoni o'lchandi** (30 kanal medianasi): ruxsat etilgan 10⁻² da BZT/ZFP **1.79×**,
-  10⁻³ da **1.75×**, 10⁻⁴ da **1.38×**, 10⁻⁵ da **0.75×**, 10⁻⁶ da **0.53×**.
-  Ya'ni **kesishish 10⁻⁴ va 10⁻⁵ orasida**: undan yumshoqroq talabda biz yutamiz, qattiqroqda
-  ZFP yutadi. Sabab strukturaviy: bizning baza bitni blok oralig'i bo'ylab bir tekis sarflaydi.
+- **Ish diapazoni o'lchandi** (30 kanal medianasi, §6.11 tuzatishlaridan keyin): ruxsat etilgan
+  10⁻² da BZT/ZFP **2.65×**, 10⁻³ da **1.86×**, 10⁻⁴ da **1.39×**, 10⁻⁵ da **0.76×**,
+  10⁻⁶ da **0.54×**. Ya'ni **kesishish 10⁻⁴ va 10⁻⁵ orasida**: undan yumshoqroq talabda biz
+  yutamiz, qattiqroqda ZFP yutadi. Sabab strukturaviy: bizning baza bitni blok oralig'i bo'ylab
+  bir tekis sarflaydi.
 - **Ikki xil taqqoslash ajratildi:** bir xil *ruxsat etilgan* xatoda 1.4–1.8× kichikroqmiz;
   bir xil *erishilgan* xatoda esa ZFP 1.5× yaxshi (u o'z byudjetini to'liq sarflamaydi).
   Ikkalasi ham JSONda — qaysi biri muhimligi talabning shartnoma yoki maqsad ekaniga bog'liq.
 - **float32 ga nisbatan:** uning o'z xatosida biz 0.88× (ya'ni float32 o'rnini bosa olmaymiz).
   BZT-2L — 10⁻⁴ va undan yumshoq byudjetlar uchun kodek, float32 almashtiruvchisi emas.
 
-**Keyingi qadam (P6):** o'zgaruvchan kadens (ground station uzilishlari); attitude/kvaternion
-kanallari; 10⁻⁵ dan qattiqroq talab uchun blok-eksponent eksperimenti (P_dyn ham shu yerga
-bog'liq).
+**P6 (bit hisobi va ikkita chuqur xato) bajarildi:**
+
+- **Bit hisobi** (`bitacct.py`) oqimni 4 bo'lakka ajratib o'lchadi: 10⁻⁷ da baza 8 %, **qoldiq
+  101 %**. Ya'ni qattiq talabda hamma baytni qoldiq yeydi — besh-olti bayt har bir nuqtaga.
+- **1-xato:** `frexp(0) = (0.0, 0)` tufayli `d = 0` (har bir blokning **min va maks** qiymati)
+  0.5 bo'lib dekodlanardi — ya'ni oraliqning yarmi xato. Qoldiq qatlami buni yashirgan, shuning
+  uchun 28 test o'tib ketgan. Endi `d = 0` taxirlikning eng yuqorisida kodlanadi (xato 2⁻³²).
+- **2-xato:** yaxlitlash toshib ketganda (`k + 1`) **noto'g'ri tomonga** siljirdi; `d = 0.4995`
+  0.125 bo'lib dekodlanardi. Endi `k - 1`.
+- **Ikkalasi Python va C da tuzatildi**, kernel hali ham **bayt-bayt mos** (5 576 611 bayt).
+  Yangi testlar: ekstremallar aniqligi, carry yo'nalishi, 240 holatli chegara testi.
+- **Ta'siri:** 1 % da 13.07 → **19.37×** (+48 %); telemetriya 18.91 → **38.28×** (blok 1024),
+  **55.04×** (16384); oqim bosimi 7.76 → **10.32×** — ZFP ning OMNI2 dagi oxirgi 1 % ustunligi
+  ham yopildi (u 9.11×).
+- **Rad etilganlar qayta o'lchandi:** 4 segment 6.71× (bitta oqim 10.32×), 8 segment chegaraga
+  sig'maydi; 8-bitli baza 5.15× (9 bit 7.16×). Ikkalasi ham qilinmadi.
+- **Ochiq qolgan:** 10⁻⁵ dan qattiqroq talab uchun qoldiqni float32 o'rniga **ikkinchi zich
+  qatlam** bilan almashtirish kerak (format v2, hali yozilmagan). Shu sababli 10⁻⁵ dan pastda
+  da'vo qilmaymiz.
+
+**Keyingi qadam (P7):** format v2 (ikkinchi zich qatlam + eksponent oqimi); o'zgaruvchan kadens
+(ground station uzilishlari); attitude/kvaternion kanallari.
 
 ---
 
@@ -851,6 +917,9 @@ implementation audited below).
 | M9 | v1.2 quoted encode speed as "5–20× slower than ZFP" | true only for the LZMA mode | two modes measured: zstd-3 is 8–13 % behind, and ahead on counter-like |
 | M10 | "ISS" data was actually asteroid 25544 (2×10⁸ km arc) | orbit radius check before use | LEO/GEO rows rebuilt from SatNOGS TLE + SGP4 |
 | M11 | ratio quoted at equal *allowed* error flatters BZT | ZFP's achieved error is below its tolerance | both the allowed-error and achieved-error numbers are published |
+| M12 | block min/max decoded to half the block range (`frexp(0)`) | bit accounting at 10⁻⁷ | extremes coded at the top of the taper, property test added |
+| M13 | mantissa carry moved to the smaller octave (0.4995 → 0.125) | property test over 240 cases | carry steps down in Python and C |
+| M14 | two benchmark paths disagreed on P_dyn (8.89× vs 10.32×) | cross-check of block_search against realdat | both now call `encode_best`, lzma-6 |
 
 ### Low
 | # | Issue | Evidence | Proposed fix |

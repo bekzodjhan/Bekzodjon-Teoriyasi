@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import lzma
+import statistics as s
 import pathlib
 import time
 
@@ -80,9 +81,25 @@ def run():
             zline = " ".join(f"{r['zfp']['ratio']:6.2f}" if r["zfp"] else "   -  " for r in rows)
             print(f"{name}.{ch:<3} n={x.size:<5} BZT {line} | ZFP {zline}  (1e-2 ... 1e-7)")
     res["matched_float32"] = matched_to_float32()
+    res["summary"] = summarise(res)
     OUT.mkdir(exist_ok=True)
     (OUT / "orbital.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     return res
+
+
+def summarise(res: dict) -> dict:
+    """Median ratio per tolerance across every channel - the envelope table."""
+    chans = list(res["channels"].values())
+    per = []
+    for i, tol in enumerate(r["target_rel"] for r in chans[0]["rows"]):
+        b = [c["rows"][i]["bzt2l"]["ratio"] for c in chans]
+        z = [c["rows"][i]["zfp"]["ratio"] for c in chans if c["rows"][i]["zfp"]]
+        per.append({"tol": tol, "bzt_median": s.median(b), "zfp_median": s.median(z),
+                    "bzt_over_zfp": s.median(b) / s.median(z)})
+    m = res["matched_float32"].values()
+    return {"per_tolerance": per, "channels": len(chans),
+            "matched_float32_median_vs_f32": s.median([r["vs_float32"] for r in m]),
+            "matched_float32_median_vs_zfp": s.median([r["vs_zfp"] for r in m])}
 
 
 def matched_to_float32(verbose: bool = True):

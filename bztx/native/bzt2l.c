@@ -75,7 +75,9 @@ static int put_varint(uint8_t *p, uint64_t v) {
 
 /* tapered hull code of d in (0, 0.5]: (k-1) << mbits | q */
 static int64_t enc_d(double d, int mbits) {
-    if (!(d > 0.0)) return 0;
+    /* d == 0 is the block minimum or maximum; code it at the top of the taper so it
+       decodes to 2^-(MAX_K+1) instead of 0.5. */
+    if (!(d > 0.0)) return ((int64_t)MAX_K << mbits);
     /* k = ceil(-log2(d)) is exactly 1 - E for d = f * 2^E, f in [0.5, 1).
        frexp avoids log2 so the stream matches the NumPy reference on any libm. */
     int E = 0;
@@ -89,7 +91,8 @@ static int64_t enc_d(double d, int mbits) {
     if (f >= 1.0) f = nextafter(1.0, 0.0);
     double qd = f * (double)((int64_t)1 << mbits);
     int64_t q = (int64_t)floor(qd + 0.5);
-    if (q >= ((int64_t)1 << mbits)) { q = 0; k += 1; if (k > MAX_K + 1) k = MAX_K + 1; }
+    /* carry: f rounded up to 1.0 -> next representable d is q = 0 at k - 1. */
+    if (q >= ((int64_t)1 << mbits)) { q = 0; k -= 1; if (k < 1) k = 1; }
     return ((int64_t)(k - 1) << mbits) | q;
 }
 

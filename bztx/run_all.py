@@ -32,9 +32,11 @@ def main():
     mods = ["bztx.audit", "bztx.mathcheck", "bztx.thresholds", "bztx.countertests",
             "bztx.security"]
     if not a.quick:
-        mods += ["bztx.compression", "bztx.vector", "bztx.memory", "bztx.adaptive"]
+        mods += ["bztx.compression", "bztx.vector", "bztx.memory", "bztx.adaptive",
+                 "bztx.orbital"]
     if not a.quick and not a.no_slow:
-        mods += ["bztx.rate_distortion", "bztx.realdat", "bztx.native"]
+        mods += ["bztx.rate_distortion", "bztx.realdat", "bztx.block_search",
+                 "bztx.orbital_rd", "bztx.bitacct", "bztx.native"]
     runs = [_run(m) for m in mods]
     files = sorted(p.name for p in OUT.glob("*.json"))
     summary = {"quick": a.quick, "runs": runs, "result_files": files}

@@ -79,10 +79,12 @@ else
 fi
 
 echo "== 6c. BZT-X (bztx/) =="
-if (python3 -m pytest bztx/tests -q 2>&1 | tail -1 | tee /tmp/bztx_t.txt | grep -q "passed"); then
-  ok "$(cat /tmp/bztx_t.txt)"
+python3 -m pytest bztx/tests -q > /tmp/bztx_full.txt 2>&1
+if tail -1 /tmp/bztx_full.txt | grep -q "passed"; then
+  ok "$(tail -1 /tmp/bztx_full.txt)"
 else
   bad "bztx testlari yiqildi"
+  tail -40 /tmp/bztx_full.txt
 fi
 if python3 -m bztx.run_all --quick >/dev/null 2>&1; then
   ok "bztx P0 run -> bztx/results/*.json"

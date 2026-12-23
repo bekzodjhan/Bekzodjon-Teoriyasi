@@ -1,0 +1,83 @@
+[
+ {
+  "target": "ISS",
+  "source": "SatNOGS TLE + SGP4",
+  "spec": {
+   "norad": 25544,
+   "hours": 24,
+   "step_s": 10,
+   "note": "LEO, TLE+SGP4, 10 s"
+  },
+  "tle": [
+   "1 25544U 98067A   26357.51045748  .00004187  00000-0  81399-4 0  9991",
+   "2 25544  51.6328  83.0428 0006747 159.0065 201.1202 15.49964450601105"
+  ],
+  "points": 8641,
+  "retrieved": "2026-12-23T22:38:57Z",
+  "sha256": "1705a50aecd792c048e8f5f52f335f37491a31954f42bf57adb47a16eb1480c4",
+  "bytes": 312
+ },
+ {
+  "target": "GOES16",
+  "source": "SatNOGS TLE + SGP4",
+  "spec": {
+   "norad": 41866,
+   "hours": 24,
+   "step_s": 60,
+   "note": "GEO, TLE+SGP4, 60 s"
+  },
+  "tle": [
+   "1 41866U 16071A   26357.47689972 -.00000077  00000-0  00000+0 0  9999",
+   "2 41866   0.7927  83.4729 0003012 192.1932 243.3666  1.00270255 37000"
+  ],
+  "points": 1441,
+  "retrieved": "2026-12-23T22:38:58Z",
+  "sha256": "b1731ef544094fbfb09bb9eb4b7a103dba08f451bd4b7d46c3fa5350d9de79fa",
+  "bytes": 308
+ },
+ {
+  "target": "Parker",
+  "spec": {
+   "command": "-96",
+   "center": "500@10",
+   "start": "2024-01-01",
+   "stop": "2024-03-01",
+   "step": "30 m",
+   "note": "heliocentric, 30 min"
+  },
+  "points": 2881,
+  "retrieved": "2026-12-23T22:37:32Z",
+  "sha256": "5ba201553ab2804352b8548b706661580f97329e5803fabbd46f353981c053c1",
+  "bytes": 570451
+ },
+ {
+  "target": "Moon",
+  "spec": {
+   "command": "301",
+   "center": "500@399",
+   "start": "2024-01-01",
+   "stop": "2024-02-01",
+   "step": "30 m",
+   "note": "geocentric, 30 min"
+  },
+  "points": 1489,
+  "retrieved": "2026-12-23T22:37:50Z",
+  "sha256": "b9039b906796060a372f68893782e00e5a4e9154e600c4f32cc3a9d8f8f184a8",
+  "bytes": 296805
+ },
+ {
+  "target": "Voyager1",
+  "spec": {
+   "command": "-31",
+   "center": "500@10",
+   "start": "2023-01-01",
+   "stop": "2024-01-01",
+   "step": "6 h",
+   "note": "heliocentric, 6 h"
+  },
+  "points": 1461,
+  "retrieved": "2026-12-23T22:37:32Z",
+  "sha256": "943c237b3f602b07ddd81fc8f4c73880e3023d288e5d371d17216e7ff4db19e9",
+  "bytes": 292424
+ }
+]

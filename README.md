@@ -367,6 +367,12 @@ lever: at 1 % error telemetry goes 18.91x -> 31.89x (+69 %), gps 15.34x -> 32.39
 sparse 20.60x -> 26.83x (+30 %); long smooth series pick 16384, a counter-like ramp picks 1024.
 Per-block bit width was measured and rejected: on the channel it targets it is 22 % worse.
 
+**Real spacecraft** (JPL Horizons for Parker/Voyager 1/Moon, SatNOGS TLE + SGP4 for ISS and
+GOES-16), 30 channels, median ratio against ZFP: 1.79x at 1 % allowed error, 1.75x at 0.1 %,
+1.38x at 0.01 %, then 0.75x at 0.001 % - the crossover is between 1e-4 and 1e-5, and below it
+ZFP wins. At float32's own error we are 0.88x of float32, so BZT-2L is a codec for lossy
+budgets of 1e-4 and looser, not a float32 replacement.
+
 What did **not** survive: the `10^9x` accumulation claim (≈3x in a realistic pipeline, and
 stochastic rounding reaches the same order), the drift claim (bit-identical to float32 below ½),
 and BZT-FY does not beat ZFP or int8 where the boundary is irrelevant. Three defects were found

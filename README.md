@@ -5,20 +5,20 @@
 **Ko'p xonali sonlarni bitta xonaga jamlash nazariyasi va uning ishlaydigan
 realizatsiyasi.**
 
-> ### 🆕 6-nashr — jamlangan kitob (2026)
+> ### 🆕 6-nashr — «Yagona jild» (2026)
 >
-> Oltinchi nashr: 1–5 nashrlarning to'liq jamlanmasi bitta kitobda, yonida
-> tekshiruvlar to'plami.
+> Oltinchi nashr: 1–5 nashrlarning to'liq jamlanmasi bitta kitobda — 181 sahifa,
+> yonida kod va test arxivlari (27 test PASS).
 >
-> - 📕 Kitob (PDF): [`v6-kitob/kitob/`](v6-kitob/kitob/)
-> - 🧪 Tekshiruvlar (ZIP): [`v6-kitob/tekshiruvlar/`](v6-kitob/tekshiruvlar/)
-> - 📦 Barcha nashrlar: [Releases](https://github.com/bekzodjhan/Bekzodjon-Teoriyasi/releases)
+> - 📕 [Kitob, 181 sahifa (PDF)](v6-kitob/kitob/Bekzodjon_Theory_6_Nashr_Yagona_Kitob.pdf)
+> - 🧪 [To'liq paket (ZIP, 9.4 MB)](v6-kitob/tekshiruvlar/Bekzodjon_Theory_6_Nashr_TOliq_Paket.zip)
+> - 📦 [Release v6.0](https://github.com/bekzodjhan/Bekzodjon-Teoriyasi/releases/tag/v6.0) · [barcha nashrlar](https://github.com/bekzodjhan/Bekzodjon-Teoriyasi/releases)
 
 ## Nashrlar
 
 | Nashr | Yil | Nima | Qayerda |
 |---|---|---|---|
-| **6** | 2026 | 1–5 nashr bir kitobda + tekshiruvlar to'plami | [`v6-kitob/`](v6-kitob/) |
+| **6** | 2026 | «Yagona jild» — 181 sahifa: 1–5 nashr bir kitobda + to'liq paket | [PDF](v6-kitob/kitob/Bekzodjon_Theory_6_Nashr_Yagona_Kitob.pdf) · [ZIP](v6-kitob/tekshiruvlar/Bekzodjon_Theory_6_Nashr_TOliq_Paket.zip) |
 | 5 | 2026 | «Yadro va halqa» — 42 sahifa | [Release v5.0](https://github.com/bekzodjhan/Bekzodjon-Teoriyasi/releases/tag/v5.0) |
 | 2 | 2026 | «Yadro va halqalar» (BZT-R) — 49 sahifa | [PDF](v2-yadro-halqa/book/BEKZODJON_THEORY_YADRO.pdf) |
 | 1 | 2026 | birinchi nashr: B-son, B-xona, B-token | [`docs/`](docs/) |

@@ -341,14 +341,14 @@ Headline, measured (4-byte formats, residual `d = 1-x`):
 | synthetic orbit | 1 % | 2.49 | **46.61** |
 | OMNI2 Bz GSM (real, 2024) | 1 % | 6.08 | **7.74** |
 | OMNI2 flow speed (real) | 1 % | 6.00 | **8.15** |
-| OMNI2 flow pressure (real) | 1 % | **9.11** | 8.16 |
+| OMNI2 flow pressure (real) | 1 % | **9.11** | 7.76 |
 | sparse, 1e-6 | 1e-6 | **7.10** | 6.02 |
 
 On real spacecraft data the residual error is 6.9x (Bz) and 16.6x (flow speed) smaller than
 float32.
 
 **Native kernel** (`bztx/native/bzt2l.c`, byte-identical to the Python reference, enforced by
-tests): 127 MB/s encode, 225 MB/s decode versus 31.7 / 21.4 for NumPy and 296 / 243 for ZFP.
+tests): 127 MB/s encode, 223 MB/s decode versus 31.7 / 21.4 for NumPy and 296 / 243 for ZFP.
 End-to-end at 0.1 % target error on 1M values: telemetry 25.96x (ZFP 5.33x), counter-like 5797x
 (ZFP 6.42x), random 6.80x (ZFP 4.66x). Decode is now competitive; encode is 5-20x slower because
 of the LZMA wrapper, not the kernel.

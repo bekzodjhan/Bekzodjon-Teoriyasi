@@ -283,8 +283,8 @@ pressure (29).
 | flow speed | 1e-4 | 3.62 | **4.63** | BZT |
 | proton density | 1e-2 | 5.98 | **7.55** | BZT |
 | proton density | 1e-4 | 3.84 | **4.53** | BZT |
-| flow pressure (nPa) | 1e-2 | **9.11** | 8.16 | ZFP |
-| flow pressure | 1e-4 | **4.91** | 4.47 | ZFP |
+| flow pressure (nPa) | 1e-2 | **9.11** | 7.76 | ZFP |
+| flow pressure | 1e-4 | **4.91** | 4.33 | ZFP |
 
 Boundary behaviour on the same real values, float32 versus BZT-R32:
 
@@ -308,8 +308,8 @@ caught two real defects while it was being written.
 | Implementation | encode MB/s | decode MB/s | note |
 |---|---|---|---|
 | Python / NumPy | 31.7 | 21.4 | reference |
-| **C kernel** | **127.1** | **224.8** | 4.0× / 10.5× faster |
-| ZFP (C, SIMD) | 296 | 243 | different codec |
+| **C kernel** | **126.9** | **222.6** | 4.1× / 10.5× faster |
+| ZFP (C, SIMD) | 296.7 | 241.5 | different codec |
 
 End-to-end at a target error of 0.1 % of range, 1 000 000 values:
 
@@ -792,7 +792,7 @@ compared with ZFP at the same target error:
 | Bz GSM | 0.01 % | 3.65 | **4.56** |
 | flow speed | 1 % | 6.00 | **8.15** |
 | proton density | 1 % | 5.98 | **7.55** |
-| flow pressure | 1 % | **9.11** | 8.16 |
+| flow pressure | 1 % | **9.11** | 7.76 |
 
 On the same real values, the relative error of the residual `1−x` is 6.9× smaller than float32
 for Bz and 16.6× smaller for flow speed (5.4e-8 versus 3.8e-7 and 9.3e-7). Where the channel sits

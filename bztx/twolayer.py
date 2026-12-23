@@ -40,9 +40,13 @@ def enc_d(d: np.ndarray, mbits: int) -> np.ndarray:
     d = np.asarray(d, dtype=np.float64)
     pos = d > 0
     safe = np.where(pos, d, 1.0)
-    k = np.where(pos, np.ceil(-np.log2(safe)), 1.0).astype(np.int64)
+    # k = ceil(-log2(d)) is exactly 1 - E for d = f * 2^E with f in [0.5, 1).
+    # Deriving it from the exponent instead of log2 keeps the stream identical
+    # across libm implementations (glibc log2 and NumPy log2 differ by an ulp).
+    _, expo = np.frexp(safe)
+    k = np.where(pos, 1 - expo.astype(np.int64), 1)
     k = np.clip(k, 1, MAX_K + 1)
-    f = d * np.exp2(k) - 1.0                 # in [0,1)
+    f = np.ldexp(d, k.astype(np.int32)) - 1.0   # in [0,1)
     f = np.clip(f, 0.0, np.nextafter(1.0, 0.0))
     q = f * (1 << mbits)
     qi = np.floor(q + 0.5).astype(np.int64)
@@ -57,7 +61,7 @@ def enc_d(d: np.ndarray, mbits: int) -> np.ndarray:
 def dec_d(code: np.ndarray, mbits: int) -> np.ndarray:
     k = ((code >> mbits) & MAX_K).astype(np.float64) + 1.0
     q = (code & ((1 << mbits) - 1)).astype(np.float64)
-    return np.exp2(-k) * (1.0 + q / (1 << mbits))
+    return np.ldexp(1.0, (-k).astype(np.int32)) * (1.0 + q / (1 << mbits))
 
 
 def _pack_bits(vals: np.ndarray, width: int, planes: bool) -> bytes:

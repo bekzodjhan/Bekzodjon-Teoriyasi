@@ -37,7 +37,7 @@ compared with ZFP at the same target error:
 | Bz GSM | 0.01 % | 3.65 | **4.56** |
 | flow speed | 1 % | 6.00 | **8.15** |
 | proton density | 1 % | 5.98 | **7.55** |
-| flow pressure | 1 % | **9.11** | 8.16 |
+| flow pressure | 1 % | **9.11** | 7.76 |
 
 On the same real values, the relative error of the residual `1−x` is 6.9× smaller than float32
 for Bz and 16.6× smaller for flow speed (5.4e-8 versus 3.8e-7 and 9.3e-7). Where the channel sits

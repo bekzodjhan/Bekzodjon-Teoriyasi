@@ -73,7 +73,11 @@ static int put_varint(uint8_t *p, uint64_t v) {
 /* tapered hull code of d in (0, 0.5]: (k-1) << mbits | q */
 static int64_t enc_d(double d, int mbits) {
     if (!(d > 0.0)) return 0;
-    int k = (int)ceil(-log2(d));
+    /* k = ceil(-log2(d)) is exactly 1 - E for d = f * 2^E, f in [0.5, 1).
+       frexp avoids log2 so the stream matches the NumPy reference on any libm. */
+    int E = 0;
+    frexp(d, &E);
+    int k = 1 - E;
     if (k < 1) k = 1;
     if (k > MAX_K + 1) k = MAX_K + 1;
     double scale = ldexp(1.0, k);

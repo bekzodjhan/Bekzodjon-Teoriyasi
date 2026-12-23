@@ -30,6 +30,8 @@ implementation audited below).
 | BZT-Float `bztx/bzt_float.py` | Gorilla XOR (lossless) / block range + hull (lossy) | present | 12 tests; fuzz 0/6000 accepted | fixed rate (~2×) in lossy mode | two-layer mode |
 | takum `bztx/formats.py` | Hunhold arXiv:2408.10594 Def. 1–2 | present | roundtrip 2^-23 (32b) / 2^-48 (64b), monotone | no arithmetic, no hardware path | keep as reference |
 | posit `bench/formats.py` | Posit Standard 2022, es=2 | present | earlier 15 tests | tapered only | keep |
+| **BZT-2L** `bztx/twolayer.py` | tapered hull base + sparse residual, bit-plane shuffle | present | 4 tests, CRC32 | no native kernel (~50× slower than ZFP) | C/C++ kernel |
+| **BZT-RealData** `bztx/realdat.py` | NASA OMNI2 hourly, official word numbers | present | 4 channels, 1 440 h | only 60 days committed | full year + SPICE/SatNOGS |
 | HPC / GPU / quantum | conceptual in the v2 book | partial/absent | not run | no CUDA, no MPI, no device | blocked with a plan |
 
 ## 3. Severity registry
@@ -58,6 +60,8 @@ implementation audited below).
 | M2 | "A BZT-R code is 49 bits" ignores the nucleus width | M7 | state `\|n\| < 2^24` |
 | M3 | BZT-FY is fixed-rate; no tolerance knob | §6 | add a target-error mode (block size is the only knob today) |
 | M4 | Adaptive rules lose 47 % on integer-like blocks | `adaptive.json`, `steps` gap 0.526 | add a distinct-ratio / integer test to the rule table |
+| M5 | BZT-2L loses to ZFP at 1e-5 on Bz and on flow pressure | §6.4 | tune the residual threshold per block instead of per file |
+| M6 | BZT-2L speed is ~50× slower than ZFP | NumPy vs C | native kernel |
 
 ### Low
 | # | Issue | Evidence | Proposed fix |

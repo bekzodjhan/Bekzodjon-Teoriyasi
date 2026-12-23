@@ -28,9 +28,24 @@ channel → features (entropy, autocorr, sparsity) → codec choice (logged)
 ground  → crc check → decode → residual check against limit
 ```
 
-**Measurable gain (synthetic).** Lossless 1.40× on smooth telemetry; bounded lossy 1.99× at
-`9.5e-8` absolute error; margin channels keep `2^-24` relative accuracy at any proximity to the
-limit.
+**Measurable gain, real data.** NASA/GSFC OMNI2 hourly values for 2024 (60 days, 1 440 samples),
+compared with ZFP at the same target error:
+
+| channel | target | ZFP | BZT-2L |
+|---|---|---|---|
+| Bz GSM | 1 % | 6.08 | **7.74** |
+| Bz GSM | 0.01 % | 3.65 | **4.56** |
+| flow speed | 1 % | 6.00 | **8.15** |
+| proton density | 1 % | 5.98 | **7.55** |
+| flow pressure | 1 % | **9.11** | 8.16 |
+
+On the same real values, the relative error of the residual `1−x` is 6.9× smaller than float32
+for Bz and 16.6× smaller for flow speed (5.4e-8 versus 3.8e-7 and 9.3e-7). Where the channel sits
+below the mid-point of its range, BZT-R32 is bit-identical to float32 — the format never loses,
+it only gains near the boundary.
+
+Honest limits: BZT-2L is NumPy and ~50× slower than ZFP; flow pressure is a channel ZFP wins;
+only 60 days of one year were measured.
 
 **Benchmark to run next (not done).** Real housekeeping data (SatNOGS public API, NASA SPICE
 kernels for orbital position), with the limit-crossing events annotated. Until that exists, no

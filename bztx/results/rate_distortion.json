@@ -1,0 +1,422 @@
+{
+  "telemetry": {
+    "values": 50000,
+    "range": 174.36687597530272,
+    "rows": [
+      {
+        "target_rel": 0.01,
+        "zfp": {
+          "ratio": 4.00320256204964,
+          "max_err": 0.0032558375414737384
+        },
+        "bzt2l": {
+          "ratio": 18.925056775170326,
+          "zfp_at_same_err": {
+            "ratio": 4.662004662004662,
+            "max_err": 0.025888397475682723
+          },
+          "bits": 10,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 0.07117093214128545
+        }
+      },
+      {
+        "target_rel": 0.0001,
+        "zfp": {
+          "ratio": 2.9831155658970228,
+          "max_err": 3.0031107598915696e-05
+        },
+        "bzt2l": {
+          "ratio": 8.438818565400844,
+          "zfp_at_same_err": {
+            "ratio": 4.00320256204964,
+            "max_err": 0.0032558375414737384
+          },
+          "bits": 17,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 0.01460490546833171
+        }
+      },
+      {
+        "target_rel": 1e-06,
+        "zfp": {
+          "ratio": 2.328505565128301,
+          "max_err": 4.620724212145433e-07
+        },
+        "bzt2l": {
+          "ratio": 6.767273465520741,
+          "zfp_at_same_err": {
+            "ratio": 3.1187624750499,
+            "max_err": 5.898701874684775e-05
+          },
+          "bits": 19,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 0.0001393645916323294
+        }
+      }
+    ]
+  },
+  "orbit": {
+    "values": 150000,
+    "range": 7000.0,
+    "rows": [
+      {
+        "target_rel": 0.01,
+        "zfp": {
+          "ratio": 2.493433957245919,
+          "max_err": 0.004663694719056366
+        },
+        "bzt2l": {
+          "ratio": 46.60556159701724,
+          "zfp_at_same_err": {
+            "ratio": 4.682670995535854,
+            "max_err": 17.47244718588115
+          },
+          "bits": 9,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 39.51938292099601
+        }
+      },
+      {
+        "target_rel": 0.0001,
+        "zfp": {
+          "ratio": 1.9591452902147224,
+          "max_err": 3.683776934337857e-05
+        },
+        "bzt2l": {
+          "ratio": 20.521239482864765,
+          "zfp_at_same_err": {
+            "ratio": 3.2540784449843803,
+            "max_err": 0.30434102061304724
+          },
+          "bits": 11,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 0.6728192667699773
+        }
+      },
+      {
+        "target_rel": 1e-06,
+        "zfp": {
+          "ratio": 1.6551358866562944,
+          "max_err": 5.620449314847065e-07
+        },
+        "bzt2l": {
+          "ratio": 7.527097551184263,
+          "zfp_at_same_err": {
+            "ratio": 2.399923202457521,
+            "max_err": 0.002341256442150552
+          },
+          "bits": 18,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 0.0064145477325610045
+        }
+      }
+    ]
+  },
+  "random": {
+    "values": 50000,
+    "range": 8.205855741771636,
+    "rows": [
+      {
+        "target_rel": 0.01,
+        "zfp": {
+          "ratio": 4.655493482309125,
+          "max_err": 0.004837210332457764
+        },
+        "bzt2l": {
+          "ratio": 7.788161993769471,
+          "zfp_at_same_err": {
+            "ratio": 5.447809980387884,
+            "max_err": 0.018786670067493683
+          },
+          "bits": 10,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 0.06083708828058376
+        }
+      },
+      {
+        "target_rel": 0.0001,
+        "zfp": {
+          "ratio": 3.084706027515578,
+          "max_err": 3.726664680270275e-05
+        },
+        "bzt2l": {
+          "ratio": 4.7782874617737,
+          "zfp_at_same_err": {
+            "ratio": 3.413668327985253,
+            "max_err": 0.00013977110218910127
+          },
+          "bits": 17,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 0.00047549073484964843
+        }
+      },
+      {
+        "target_rel": 1e-06,
+        "zfp": {
+          "ratio": 2.39268794563813,
+          "max_err": 5.558069288147394e-07
+        },
+        "bzt2l": {
+          "ratio": 1.689503117133251,
+          "zfp_at_same_err": {
+            "ratio": 2.586117720078618,
+            "max_err": 2.3107809923872402e-06
+          },
+          "bits": 9,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 6.711548177829041e-06
+        }
+      }
+    ]
+  },
+  "weights": {
+    "values": 50000,
+    "range": 0.1738,
+    "rows": [
+      {
+        "target_rel": 0.01,
+        "zfp": {
+          "ratio": 7.900142202559646,
+          "max_err": 0.004475
+        },
+        "bzt2l": {
+          "ratio": 8.346548702111678,
+          "zfp_at_same_err": {
+            "ratio": 5.7650178715554015,
+            "max_err": 0.0005670898437500002
+          },
+          "bits": 10,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 0.0012906250000000036
+        }
+      },
+      {
+        "target_rel": 0.0001,
+        "zfp": {
+          "ratio": 4.238006441769792,
+          "max_err": 3.649902343749994e-05
+        },
+        "bzt2l": {
+          "ratio": 4.779886238707519,
+          "zfp_at_same_err": {
+            "ratio": 3.5355678121906378,
+            "max_err": 4.613494873045854e-06
+          },
+          "bits": 17,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 1.0083007812498185e-05
+        }
+      },
+      {
+        "target_rel": 1e-06,
+        "zfp": {
+          "ratio": 3.0330603579011224,
+          "max_err": 5.563735961909566e-07
+        },
+        "bzt2l": {
+          "ratio": 2.3114973880079517,
+          "zfp_at_same_err": {
+            "ratio": 2.6554782516331192,
+            "max_err": 6.704330444322684e-08
+          },
+          "bits": 9,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 1.220703125109912e-07
+        }
+      }
+    ]
+  },
+  "sparse": {
+    "values": 50000,
+    "range": 6.667466316877807,
+    "rows": [
+      {
+        "target_rel": 0.01,
+        "zfp": {
+          "ratio": 14.310246136233543,
+          "max_err": 0.00439453125
+        },
+        "bzt2l": {
+          "ratio": 21.677866897897246,
+          "zfp_at_same_err": {
+            "ratio": 15.523129462899721,
+            "max_err": 0.0087890625
+          },
+          "bits": 11,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 0.022773107026778955
+        }
+      },
+      {
+        "target_rel": 0.0001,
+        "zfp": {
+          "ratio": 9.25240562546262,
+          "max_err": 3.4332275390625e-05
+        },
+        "bzt2l": {
+          "ratio": 14.316392269148174,
+          "zfp_at_same_err": {
+            "ratio": 10.29230135858378,
+            "max_err": 0.00014376916714908816
+          },
+          "bits": 17,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 0.0003557087651314683
+        }
+      },
+      {
+        "target_rel": 1e-06,
+        "zfp": {
+          "ratio": 7.101264024996449,
+          "max_err": 5.364418029785156e-07
+        },
+        "bzt2l": {
+          "ratio": 6.019020103527145,
+          "zfp_at_same_err": {
+            "ratio": 7.698229407236336,
+            "max_err": 2.1457672119140625e-06
+          },
+          "bits": 9,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 4.4829798717671565e-06
+        }
+      }
+    ]
+  },
+  "gps": {
+    "values": 100000,
+    "range": 28.044868120977767,
+    "rows": [
+      {
+        "target_rel": 0.01,
+        "zfp": {
+          "ratio": 3.2818089330839157,
+          "max_err": 0.0035092552420650236
+        },
+        "bzt2l": {
+          "ratio": 15.404760070861895,
+          "zfp_at_same_err": {
+            "ratio": 3.121780663690569,
+            "max_err": 0.0017825496689027887
+          },
+          "bits": 9,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 0.005114327202960567
+        }
+      },
+      {
+        "target_rel": 0.0001,
+        "zfp": {
+          "ratio": 2.4149922720247297,
+          "max_err": 3.615418226843303e-05
+        },
+        "bzt2l": {
+          "ratio": 15.377518068583731,
+          "zfp_at_same_err": {
+            "ratio": 2.976544826765091,
+            "max_err": 0.0009277174573298907
+          },
+          "bits": 9,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 0.00256565673669229
+        }
+      },
+      {
+        "target_rel": 1e-06,
+        "zfp": {
+          "ratio": 1.969162908847449,
+          "max_err": 5.75293427118595e-07
+        },
+        "bzt2l": {
+          "ratio": 8.875083203905037,
+          "zfp_at_same_err": {
+            "ratio": 2.2455257898636964,
+            "max_err": 9.01394945174161e-06
+          },
+          "bits": 12,
+          "residual": true,
+          "wrap": "lzma",
+          "max_err": 2.796404528737639e-05
+        }
+      }
+    ]
+  },
+  "counter": {
+    "values": 50000,
+    "range": 1000000.0,
+    "rows": [
+      {
+        "target_rel": 0.01,
+        "zfp": {
+          "ratio": 2.923463719815237,
+          "max_err": 0.0
+        },
+        "bzt2l": {
+          "ratio": 267.379679144385,
+          "zfp_at_same_err": {
+            "ratio": 4.2268999915462,
+            "max_err": 1.0
+          },
+          "bits": 15,
+          "residual": true,
+          "wrap": "zstd",
+          "max_err": 4.9912109375
+        }
+      },
+      {
+        "target_rel": 0.0001,
+        "zfp": {
+          "ratio": 2.358045651763818,
+          "max_err": 0.0
+        },
+        "bzt2l": {
+          "ratio": 267.379679144385,
+          "zfp_at_same_err": {
+            "ratio": 4.2268999915462,
+            "max_err": 1.0
+          },
+          "bits": 15,
+          "residual": true,
+          "wrap": "zstd",
+          "max_err": 4.9912109375
+        }
+      },
+      {
+        "target_rel": 1e-06,
+        "zfp": {
+          "ratio": 2.0226537216828477,
+          "max_err": 0.0
+        },
+        "bzt2l": {
+          "ratio": 183.8235294117647,
+          "zfp_at_same_err": {
+            "ratio": 3.679988224037683,
+            "max_err": 0.09375
+          },
+          "bits": 18,
+          "residual": true,
+          "wrap": "zstd",
+          "max_err": 0.62255859375
+        }
+      }
+    ]
+  }
+}

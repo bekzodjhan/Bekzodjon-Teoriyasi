@@ -333,6 +333,20 @@ Headline, measured (4-byte formats, residual `d = 1-x`):
 | takum32 (arXiv:2408.10594) | 7.7e-08 | 1.7e-08 | 1.7e-09 |
 | float32 | 2.1e-06 | 1.6e-07 | 2.9e-08 |
 
+**BZT-2L (two-layer codec), measured against ZFP at the same target error:**
+
+| data | target | ZFP | BZT-2L |
+|---|---|---|---|
+| synthetic telemetry | 1 % | 4.00 | **18.93** |
+| synthetic orbit | 1 % | 2.49 | **46.61** |
+| OMNI2 Bz GSM (real, 2024) | 1 % | 6.08 | **7.74** |
+| OMNI2 flow speed (real) | 1 % | 6.00 | **8.15** |
+| OMNI2 flow pressure (real) | 1 % | **9.11** | 8.16 |
+| sparse, 1e-6 | 1e-6 | **7.10** | 6.02 |
+
+On real spacecraft data the residual error is 6.9x (Bz) and 16.6x (flow speed) smaller than
+float32. BZT-2L is NumPy and ~50x slower than ZFP; no speed claim.
+
 What did **not** survive: the `10^9x` accumulation claim (≈3x in a realistic pipeline, and
 stochastic rounding reaches the same order), the drift claim (bit-identical to float32 below ½),
 and BZT-FY does not beat ZFP or int8 where the boundary is irrelevant. Three defects were found

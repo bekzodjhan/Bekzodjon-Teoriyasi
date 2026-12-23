@@ -100,3 +100,46 @@ def test_mathcheck_has_no_unexpected_failures():
     verdicts = {r["id"]: r["verdict"] for r in (fn() for fn in CHECKS)}
     fails = [k for k, v in verdicts.items() if v == "FAIL"]
     assert fails in ([], ["M6"]), fails     # M6 (NaN/Inf in BZT-R) is documented
+
+
+# ------------------------------------------------------------------ BZT-2L
+
+def test_twolayer_roundtrip_and_bound():
+    from bztx.twolayer import decode, encode
+    x = 7000 + 300 * np.sin(np.linspace(0, 40, 30000)) + 4 * np.sin(np.linspace(0, 900, 30000))
+    for bits in (10, 14, 18):
+        blob = encode(x, bits=bits)
+        rec, info = decode(blob)
+        assert rec.shape == x.shape
+        assert np.max(np.abs(rec - x)) <= info["analytic_bound"] * 1.0000001
+
+
+def test_twolayer_residual_meets_target():
+    from bztx.twolayer import decode, encode
+    x = np.linspace(0, 20, 8192)
+    blob = encode(x, bits=10, rel_tol=1e-6)
+    rec, info = decode(blob)
+    assert np.max(np.abs(rec - x)) <= np.ptp(x) * 1e-6 * 1.0000001
+    assert info["residual_count"] > 0
+
+
+def test_twolayer_rejects_corruption():
+    from bztx.twolayer import decode, encode
+    blob = encode(np.linspace(-1, 1, 4096), bits=14)
+    for bad in (blob[:-1], blob[:20], b"BZ2L" + blob[4:40]):
+        with pytest.raises(ValueError):
+            decode(bad)
+    mutated = bytearray(blob)
+    mutated[len(mutated) // 2] ^= 0xFF
+    with pytest.raises(ValueError):
+        decode(bytes(mutated))
+
+
+def test_twolayer_negative_and_constant():
+    from bztx.twolayer import decode, encode
+    x = np.linspace(-5e6, 5e6, 10000)
+    rec, _ = decode(encode(x, bits=16))
+    assert np.max(np.abs(rec - x)) <= np.ptp(x) * 2 ** -10 * 1.0000001
+    flat = np.full(1000, 3.25)
+    rec, _ = decode(encode(flat, bits=12))
+    assert np.allclose(rec, flat)

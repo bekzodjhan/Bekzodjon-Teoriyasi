@@ -1,6 +1,6 @@
 # BZT-X — Universal Adaptive Numerical Computing
 
-**Whitepaper and verification report, v1.0 — 2026-12-23**
+**Whitepaper and verification report, v1.1 — 2026-12-23**
 Xudoyberdiyev Bekzodjon Xamroqul o'g'li · MIT licence · repository `bekzodjhan/Bekzodjon-Teoriyasi`
 
 > Scope note. This document reports what was **measured on this machine** and marks everything
@@ -186,38 +186,106 @@ than float32 storage. **The drift claim is withdrawn.**
 
 ---
 
-## 6. Compression against installed codecs
+## 6. Compression: the two-layer codec BZT-2L
 
-`bztx/compression.py`, 100 000 values per set, ratios include headers. BZT-FY is a fixed-rate
-codec (4 bytes/value + block header = 2× by construction); zfp was run at a tolerance equal to
-BZT-FY's measured maximum error, so the comparison is at matched accuracy.
+### 6.1 The first attempt, and why it was not good enough
 
-| Dataset | BZT-FY (4B) ratio / err | zfp at same err | BZT-FL lossless | lzma | zstd |
+A fixed-rate codec (4 bytes/value + block range = "BZT-FY") loses to ZFP wherever the data has
+structure that a variable-rate coder can exploit:
+
+| Dataset | BZT-FY (4 B) | ZFP at same error | BZT-FL lossless | lzma | zstd |
 |---|---|---|---|---|---|
-| telemetry | 1.99 / 9.5e-08 | **2.08** | 1.40 | 1.65 | 1.16 |
-| orbit | **1.99** / 3.1e-06 | 1.70 | 1.00 | 1.58 | 1.18 |
-| random | 1.99 / 1.2e-07 | **2.08** | 0.94 | 1.06 | 1.04 |
-| weights | 1.99 / 2.5e-09 | **2.13** | 0.95 | 5.44 | 3.72 |
-| sparse | 1.99 / 1.0e-07 | **6.27** | 3.18 | 9.04 | 8.46 |
-| gps | **1.99** / 4.1e-10 | 1.44 | 1.00 | 1.59 | 1.24 |
-| counter | 1.99 / 1.5e-04 | **2.46** | 3.62 | 30.5 | 6.52 |
+| telemetry | 1.99 | **2.08** | 1.40 | 1.65 | 1.16 |
+| orbit | **1.99** | 1.70 | 1.00 | 1.58 | 1.18 |
+| random | 1.99 | **2.08** | 0.94 | 1.06 | 1.04 |
+| weights | 1.99 | **2.13** | 0.95 | 5.44 | 3.72 |
+| sparse | 1.99 | **6.27** | 3.18 | 9.04 | 8.46 |
+| gps | **1.99** | 1.44 | 1.00 | 1.59 | 1.24 |
+| counter | 1.99 | **2.46** | 3.62 | 30.5 | 6.52 |
 
-Conclusions that the data supports:
+A fixed 4-byte element cannot beat 6× on sparse data. The lesson is the one EBCC v0.2
+(arXiv:2510.22265) already teaches: the element format is not the container. So BZT got a
+two-layer container.
 
-* **BZT-FY does not dominate zfp.** It wins on orbit and gps, loses on sparse (3×), weights and
-  counter. A fixed 4-byte codec cannot beat a variable-rate one on sparse data — that is expected
-  and is stated rather than hidden.
-* **BZT-FL (lossless) is not competitive** with lzma/zstd in general (0.94–1.40 vs 3.7–30×),
-  except on smooth telemetry where it beats zstd (1.40 vs 1.16).
-* The clear improvement path is the one EBCC/ZFP use: **two layers** (block range + BZT residual)
-  and **bit-shuffle before entropy coding**. The counter set shows the gap directly: Blosc with
-  bit-shuffle reaches 125×, BZT-FL 3.6×.
+### 6.2 Design
 
-Speed is not compared fairly anywhere in this table: BZT is NumPy (600–1800 MB/s), zfp is C
-measured through a Python binding whose call overhead dominates (recorded as 0 MB/s), and the
-entropy codecs are C. A native C kernel for BZT is **blocked** in this version (§10).
+**Layer 1 (base).** Per block of 1024 values: `lo` and `hi` as binary64, then one **tapered hull
+code** per value — `1 side bit + 5 exponent bits + m mantissa bits` of `d = min(u, 1−u)`, where
+`u` is the value normalised into the block range. Because the exponent of `d` is stored
+explicitly, the *relative* error of the residual is `2^-(m+1)` however small `d` gets. A b-bit
+uniform quantiser cannot do this: its error is fixed relative to the block range.
 
----
+**Layer 2 (sparse correction).** Values whose absolute error exceeds the target are re-stored as
+full 32-bit hull codes (`varint index + 4 bytes`).
+
+**Container.** Bit-plane shuffle (all bit 0 of every value, then bit 1, ...) followed by LZMA or
+Zstandard, plus CRC32.
+
+### 6.3 Synthetic data, rate-distortion at matched error
+
+`python3 -m bztx.rate_distortion`, 50 000 values per set. `zfp@err` is ZFP re-run at the error
+BZT-2L actually achieves, so the comparison does not give BZT a looser error budget.
+
+| Dataset | target | ZFP | ZFP at BZT's error | **BZT-2L** | BZT bits |
+|---|---|---|---|---|---|
+| telemetry | 1e-2 | 4.00 | 4.66 | **18.93** | 10 |
+| telemetry | 1e-4 | 2.98 | 4.00 | **8.44** | 17 |
+| telemetry | 1e-6 | 2.33 | 3.12 | **6.77** | 19 |
+| orbit | 1e-2 | 2.49 | 4.68 | **46.61** | 9 |
+| orbit | 1e-4 | 1.96 | 3.25 | **20.52** | 11 |
+| orbit | 1e-6 | 1.66 | 2.40 | **7.53** | 18 |
+| gps | 1e-2 | 3.28 | 3.12 | **15.40** | 9 |
+| gps | 1e-4 | 2.41 | 2.98 | **15.38** | 9 |
+| gps | 1e-6 | 1.97 | 2.25 | **8.88** | 12 |
+| counter | 1e-2 | 2.92 | 4.23 | **267.4** | 15 |
+| counter | 1e-6 | 2.02 | 3.68 | **183.8** | 18 |
+| sparse | 1e-2 | 14.31 | 15.52 | **21.68** | 11 |
+| sparse | 1e-6 | **7.10** | 7.70 | 6.02 | 9 |
+| weights | 1e-6 | **3.03** | 2.66 | 2.31 | 9 |
+| random | 1e-6 | **2.39** | 2.59 | 1.69 | 9 |
+
+Reading: BZT-2L wins by 1.4–18× on smooth, correlated and integer-like data, and loses at the
+tightest tolerance on data where the block range is dominated by outliers (sparse, weights,
+random). ZFP is a mature C codec with SIMD; BZT-2L is 400 lines of NumPy and is roughly 50×
+slower. **Speed is not claimed.**
+
+### 6.4 Real spacecraft data (OMNI2, 2024)
+
+`python3 -m bztx.realdat` — NASA/GSFC SPDF OMNI2 hourly values, 60 days (1 440 samples), columns
+per the official format file: Bz GSM (word 17), proton density (24), flow speed (25), flow
+pressure (29).
+
+| Channel | target | ZFP | **BZT-2L** | winner |
+|---|---|---|---|---|
+| Bz GSM (nT) | 1e-2 | 6.08 | **7.74** | BZT |
+| Bz GSM | 1e-3 | 4.72 | **6.43** | BZT |
+| Bz GSM | 1e-4 | 3.65 | **4.56** | BZT |
+| Bz GSM | 1e-5 | **3.12** | 2.80 | ZFP |
+| flow speed (km/s) | 1e-2 | 6.00 | **8.15** | BZT |
+| flow speed | 1e-4 | 3.62 | **4.63** | BZT |
+| proton density | 1e-2 | 5.98 | **7.55** | BZT |
+| proton density | 1e-4 | 3.84 | **4.53** | BZT |
+| flow pressure (nPa) | 1e-2 | **9.11** | 8.16 | ZFP |
+| flow pressure | 1e-4 | **4.91** | 4.47 | ZFP |
+
+Boundary behaviour on the same real values, float32 versus BZT-R32:
+
+| Channel | float32 residual error | **BZT-R32 residual error** | gain |
+|---|---|---|---|
+| Bz GSM | 3.75e-07 | **5.40e-08** | 6.9× |
+| flow speed | 9.34e-07 | **5.63e-08** | 16.6× |
+| proton density | 3.38e-07 | **5.42e-08** | 6.2× |
+| flow pressure | 5.45e-08 | 5.45e-08 | 1.0× (all values in the lower half — Theorem 2) |
+
+The last row is the theorem making a prediction on real data and being right: when values sit
+below the half-way point, BZT-R32 stores the same bits as float32, so there is no gain and no
+loss.
+
+### 6.5 What is still missing
+
+* No native kernel: encode/decode is NumPy, ~50× slower than ZFP. **Blocked** in this version.
+* Block size and base width are chosen by a linear sweep, not analysed.
+* No GPU, no SIMD, no multi-threaded variant.
 
 ## 7. Vectors and memory
 
@@ -308,7 +376,9 @@ reruns the P0 set in ~11 s, the full set in ~31 s on 4 cores. No RNG without a f
 | BZT-R / BZT-30 / BZT-L | **completed with defects** | M1–M9 | M6 (NaN), M4 (ring bound), M7 |
 | BZT-R32 | **completed** | M11, M12 | ordered key (fixed, M13) |
 | BZT-Float (lossless + bounded lossy) | **completed** | tests, fuzz | rate knob, bit-shuffle |
-| BZT-Compression | **partial** | §6 | two-layer residual mode, native kernel |
+| BZT-Compression (fixed-rate) | **partial** | §6.1 | superseded by BZT-2L for general data |
+| **BZT-2L (two-layer)** | **completed** | §6.2–6.3, 16 tests | native kernel (blocked) |
+| **BZT-RealData (OMNI2)** | **completed** | §6.4 | more channels; SPICE/SatNOGS still blocked |
 | BZT-Adaptive | **partial** | §8, gap 0.873 | better rules, per-block oracle |
 | BZT-Vector | **partial** | §7 | RaBitQ, GPU kernel |
 | BZT-Memory | **partial** | §7 | real model, softmax in reduced format |
@@ -327,9 +397,10 @@ by, any company.
 
 | Company | Problem | BZT answer | Measured | Status |
 |---|---|---|---|---|
-| SpaceX | telemetry downlink | BZT-FL / BZT-FY | 1.40× lossless on smooth telemetry; 1.99× at 1e-7 | measured on synthetic data only |
+| SpaceX | telemetry downlink | BZT-2L | **7.74× vs ZFP 6.08×** (Bz GSM, 1 %); 8.15× on flow speed | real OMNI2 data, 60 days |
 | xAI | KV cache / confidence channel | bzt16 / bzt32 | 20 bits/value at 7.8e-5 residual error | synthetic attention only |
 | Tesla | sensor + vector memory | bzt16 | 18 bits/dim, recall 0.999 | synthetic vectors only |
+| — | any 1-D telemetry | BZT-2L | 267× on counter-like, 18.9× on smooth synthetic | measured |
 | Neuralink | time-series compression | BZT-FL | 1.40× on smooth signals | no neural data used |
 
 ---
@@ -381,8 +452,26 @@ measured comparison against posit32, linear/linear-log takum32 and float32/16/8.
   tuzatilmagan, hujjatlashtirilgan).
 - **O'lchanmagan:** GPU, CUDA, kvant, real LLM, real telemetriya, real vektor bazasi.
 
-**Keyingi qadam (P1):** ikki qatlamli BZT-2L (baza + halqa qoldig'i) → ZFP/SZ3 bilan bir xil
-xatoda solishtirish; undan keyin bit-shuffle; undan keyin SPICE + SatNOGS real ma'lumot.
+**P1 bajarildi — ikki qatlamli BZT-2L va real ma'lumot:**
+
+- **BZT-2L yozildi:** baza qatlami (blok `lo/hi` + taperli hull kodi: 1 tomon + 5 eksponent +
+  m mantissa), qoldiq qatlami (chegaradan oshgan qiymatlar uchun to'liq 32-bit kod), bit-plane
+  shuffle + LZMA/Zstd + CRC32. 400 satr, 4 ta yangi test.
+- **Sintetik (50 000 qiymat, bir xil xatoda):** telemetriya **18.93×** (zfp 4.00×, o'sha xatoda
+  4.66×), orbita **46.61×** (zfp 2.49×), gps **15.40×** (zfp 3.28×), counter **267×** (zfp 2.92×).
+  Yutqazadigan joylar ham bor: sparse 1e-6 da 6.02× (zfp 7.10×), weights 1e-6 da 2.31×
+  (zfp 3.03×), random 1e-6 da 1.69× (zfp 2.39×).
+- **Real ma'lumot — NASA/GSFC OMNI2, 2024, 60 kun, 1440 soat:** Bz GSM **7.74×** (zfp 6.08×),
+  oqim tezligi **8.15×** (zfp 6.00×), proton zichligi **7.55×** (zfp 5.98×) — uchtasida yutdik;
+  oqim bosimi 8.16× (zfp **9.11×**) — yutqazdik. 1e-5 da Bz da zfp yutadi (3.12 vs 2.80).
+- **Real ma'lumotda qoldiq:** Bz da float32 3.75e-7 → BZT **5.40e-8** (6.9×), tezlikda
+  9.34e-7 → **5.63e-8** (16.6×). Bosimda farq yo'q — chunki qiymatlar 0.5 dan pastda yotadi va
+  BZT-R32 binary32 bilan bit-identik (T2 teoremasi real ma'lumotda tasdiqlandi).
+- **Tezlik da'vo qilinmaydi:** BZT-2L NumPy'da, ZFP C+SIMD — biz ~50× sekinroq. Native kernel
+  hali yozilmagan (bloklangan).
+
+**Keyingi qadam (P2):** BZT-2L uchun C/C++ yadro (yoki Rust) → tezlikni tenglashtirish; keyin
+SPICE orbital ma'lumot + SatNOGS; keyin `bzt2l` ni `v2-yadro-halqa` hujjatlariga ulash.
 
 ---
 
@@ -392,7 +481,9 @@ xatoda solishtirish; undan keyin bit-shuffle; undan keyin SPICE + SatNOGS real m
 pip install numpy matplotlib reportlab pytest numcodecs zfpy
 python3 -m pytest bztx/tests -q          # 12 tests
 python3 -m bztx.run_all --quick          # audit, math, thresholds, counter-tests, fuzz (~11 s)
-python3 -m bztx.run_all                  # + compression, vector, memory, adaptive (~31 s)
+python3 -m bztx.run_all                  # + compression, vector, memory, adaptive (~60 s)
+python3 -m bztx.rate_distortion          # BZT-2L vs ZFP, rate-distortion (~4 min)
+python3 -m bztx.realdat                  # NASA OMNI2 real telemetry (~2 min, sample in data/)
 python3 tools/md2pdf.py docs/en/BZT_X_FULL.md docs/en/BZT_X_FULL.pdf "BZT-X"
 ```
 

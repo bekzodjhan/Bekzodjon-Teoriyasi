@@ -24,7 +24,7 @@ jobs:
       - name: Python paketlari
         run: |
           python3 -m pip install --upgrade pip
-          python3 -m pip install pillow pytest
+          python3 -m pip install pillow pytest numpy
 
       - name: Tekshiruv (testlar + belgi + C++ + bayt)
         run: ./verify.sh

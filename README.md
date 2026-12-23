@@ -239,6 +239,12 @@ hpc/                       tuzatilgan HPC paketi (C++/OpenMP + Python etalon)
 glyph/                     YGÖABT: son → geometrik belgi (SVG/PNG) + testlar
 expert/race_demo.cpp       data race ning deterministik isboti
   tests/                   58 test
+codecs/                    BZT-30, BZT-L, BZT-QHCP kodeklari + 14 test
+gns/                       BZT-GNS v0.1: 12-lik sonlar tarmoq ko'rinishida (prototip)
+tools/book/                kitoblarni teradigan reportlab skriptlari
+docs/en/                   inglizcha matematik yadro, 1 betlik xulosa, yuborish rejasi
+docs/uz/murojaat/          murojaat xati, ilmiy annotatsiya, yuborish yo'riqnomasi (PDF/DOCX)
+docs/arhiv/                2025–26 HPC paketi va nazariy qoralamalar (arxiv)
 ```
 
 ## Ishga tushirish

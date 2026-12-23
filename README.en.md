@@ -200,6 +200,12 @@ expert/race_demo.cpp a deterministic demonstration of the data race found in pac
 v2-yadro-halqa/      the 2nd edition: book, code (bzt2/, bzt3/), figures
 v6-kitob/            6th edition: the single-volume book (181 pp.) + full package
 experiments/         measurement protocol, environment logs, raw results
+codecs/              BZT-30, BZT-L and BZT-QHCP codecs with their tests (14 tests)
+gns/                 BZT-GNS v0.1: base-12 numerals as a place-node network (prototype)
+tools/book/          the reportlab scripts that typeset the books
+docs/en/             English mathematical core, one-page summary, outreach plan
+docs/uz/murojaat/    application letter, scientific annotation, submission guide (PDF/DOCX)
+docs/arhiv/          the 2025–26 HPC package and theory drafts, kept as an archive
 ```
 
 ## 11. Editions

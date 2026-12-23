@@ -66,6 +66,22 @@ else
   echo "  — g++ yo'q, o'tkazib yuborildi"
 fi
 
+echo "== 7. Kodeklar va GNS =="
+if python3 -c "import numpy" 2>/dev/null; then
+  if (cd codecs && python3 -m pytest -q 2>&1 | tail -1 | tee /tmp/bzt_codecs.txt | grep -q "passed"); then
+    ok "$(cat /tmp/bzt_codecs.txt)"
+  else
+    bad "kodek testlari yiqildi"
+  fi
+  if python3 gns/bzt_gns.py test >/dev/null 2>&1; then
+    ok "GNS: chegaraviy holatlar + 500 arifmetik test"
+  else
+    bad "GNS testi yiqildi"
+  fi
+else
+  echo "  — numpy yo'q, o'tkazib yuborildi"
+fi
+
 echo
 if [ "$fail" -eq 0 ]; then
   echo "HAMMASI O'TDI ✓"

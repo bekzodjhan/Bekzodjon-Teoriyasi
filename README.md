@@ -5,6 +5,24 @@
 **Ko'p xonali sonlarni bitta xonaga jamlash nazariyasi va uning ishlaydigan
 realizatsiyasi.**
 
+> ### 🆕 6-nashr — jamlangan kitob (2026)
+>
+> Oltinchi nashr: 1–5 nashrlarning to'liq jamlanmasi bitta kitobda, yonida
+> tekshiruvlar to'plami.
+>
+> - 📕 Kitob (PDF): [`v6-kitob/kitob/`](v6-kitob/kitob/)
+> - 🧪 Tekshiruvlar (ZIP): [`v6-kitob/tekshiruvlar/`](v6-kitob/tekshiruvlar/)
+> - 📦 Barcha nashrlar: [Releases](https://github.com/bekzodjhan/Bekzodjon-Teoriyasi/releases)
+
+## Nashrlar
+
+| Nashr | Yil | Nima | Qayerda |
+|---|---|---|---|
+| **6** | 2026 | 1–5 nashr bir kitobda + tekshiruvlar to'plami | [`v6-kitob/`](v6-kitob/) |
+| 5 | 2026 | «Yadro va halqa» — 42 sahifa | [Release v5.0](https://github.com/bekzodjhan/Bekzodjon-Teoriyasi/releases/tag/v5.0) |
+| 2 | 2026 | «Yadro va halqalar» (BZT-R) — 49 sahifa | [PDF](v2-yadro-halqa/book/BEKZODJON_THEORY_YADRO.pdf) |
+| 1 | 2026 | birinchi nashr: B-son, B-xona, B-token | [`docs/`](docs/) |
+
 > ### 🆕 v2 — «Yadro va halqalar» (2026)
 >
 > Yangi nashr: son = **yadro + halqa**. Markazda `0`, atrofida `0.99 → 0.999 → 0.9999`;
@@ -173,6 +191,7 @@ uzunlikka bog'liq emas.
 ## Nima bor
 
 ```
+v6-kitob/                  6-nashr: jamlangan kitob (PDF) + tekshiruvlar (ZIP)
 docs/
   01-tushuncha.md          g'oya: son = koordinata, B-son = manzil
   02-maqsad.md             M1–M7 o'lchanadigan maqsadlar

@@ -245,6 +245,7 @@ tools/book/                kitoblarni teradigan reportlab skriptlari
 docs/en/                   inglizcha matematik yadro, 1 betlik xulosa, yuborish rejasi
 docs/uz/murojaat/          murojaat xati, ilmiy annotatsiya, yuborish yo'riqnomasi (PDF/DOCX)
 docs/uz/BIRJA_SINOVI.md    birjada sinov: aniqlik, tick chegarasi, komissiya (MD + PDF)
+docs/uz/STRATEGIYA_SINOVI.md  10 sxema backtest: komissiya, IS/OOS, permutatsiya (MD + PDF)
 docs/arhiv/                2025–26 HPC paketi va nazariy qoralamalar (arxiv)
 ```
 

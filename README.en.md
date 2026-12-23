@@ -206,6 +206,7 @@ tools/book/          the reportlab scripts that typeset the books
 docs/en/             English mathematical core, one-page summary, outreach plan
 docs/uz/murojaat/    application letter, scientific annotation, submission guide (PDF/DOCX)
 docs/uz/BIRJA_SINOVI.md  exchange test: price precision, tick boundaries, fees (MD + PDF)
+docs/uz/STRATEGIYA_SINOVI.md  10-strategy backtest: fees, IS/OOS, permutation test (MD + PDF)
 docs/arhiv/          the 2025–26 HPC package and theory drafts, kept as an archive
 ```
 

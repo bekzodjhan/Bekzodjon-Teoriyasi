@@ -1,0 +1,15 @@
+{
+ "target": "Parker",
+ "spec": {
+  "command": "-96",
+  "center": "500@10",
+  "start": "2024-01-01",
+  "stop": "2024-03-01",
+  "step": "30 m",
+  "note": "heliocentric, 30 min"
+ },
+ "points": 2881,
+ "retrieved": "2026-12-23T22:37:32Z",
+ "sha256": "5ba201553ab2804352b8548b706661580f97329e5803fabbd46f353981c053c1",
+ "bytes": 570451
+}

@@ -417,6 +417,80 @@ level (ZFP 4.33×, BZT-2L 4.34×). This is the one channel where a per-block exp
 not a per-block bit width, would help; we do not have it and the measurements above
 say the cheap approximation of it does not work.
 
+### 6.10 Real spacecraft ephemerides (JPL Horizons + SatNOGS/SGP4)
+
+Everything above this point is either synthetic or a single heliophysics channel. This
+section codes the actual state vectors of five objects, in three orbital regimes, from
+two public sources.
+
+| Source | Points | Where it comes from | Sampling | SHA-256 (first 16) |
+|---|---|---|---|---|
+| ISS | 8641 | SatNOGS TLE + SGP4 | LEO, TLE+SGP4, 10 s | `1705a50aecd792c0` |
+| GOES16 | 1441 | SatNOGS TLE + SGP4 | GEO, TLE+SGP4, 60 s | `b1731ef544094fbf` |
+| Parker | 2881 | JPL Horizons | heliocentric, 30 min | `5ba201553ab28043` |
+| Moon | 1489 | JPL Horizons | geocentric, 30 min | `b9039b906796060a` |
+| Voyager1 | 1461 | JPL Horizons | heliocentric, 6 h | `943c237b3f602b07` |
+
+Requests are reproducible: `python3 -m bztx.orbital` re-fetches and prints the same
+hashes; the raw responses are stored under `data/horizons/`. Frames are as delivered
+by the source - ICRF heliocentric for Parker and Voyager 1, ICRF geocentric for the
+Moon, TEME for the TLE-propagated satellites.
+
+One data-integrity note, because it changed the dataset: the JPL small-body id `25544`
+is the asteroid *Renerogers*, not the ISS, and coding it as "ISS" produced a
+heliocentric-looking arc with a 2×10⁸ km span. Horizons does not carry routine Earth
+satellites, so the LEO and GEO rows come from real TLEs pulled from SatNOGS and
+propagated with SGP4 instead. The orbit radii were checked before use: ISS 6 785–6 803
+km at 7.66 km/s, GOES-16 42 150 km at 3.08 km/s, Moon 3.62–4.06×10⁵ km, Parker
+2.6×10⁷–1.1×10⁸ km, Voyager 1 2.4×10¹⁰ km.
+
+Six channels per object (X, Y, Z, VX, VY, VZ), 30 channels in total, each coded on its
+own the way a mission would code them. Ratio mode (lzma-6) with the block search of
+§6.9, tolerance taken as a fraction of that channel's span, median over the 30 channels:
+
+| Allowed error | BZT-2L | ZFP | BZT-2L / ZFP |
+|---|---|---|---|
+| 1e-02 | 13.07 | 7.31 | **1.79×** |
+| 1e-03 | 10.09 | 5.78 | **1.75×** |
+| 1e-04 | 6.47 | 4.67 | **1.38×** |
+| 1e-05 | 2.82 | 3.78 | **0.75×** |
+| 1e-06 | 1.68 | 3.16 | **0.53×** |
+| 1e-07 | 1.69 | 2.72 | **0.62×** |
+
+That is the operating envelope, and it has a crossover: **BZT-2L wins for allowed
+errors of 10⁻⁴ and looser, ZFP wins below 10⁻⁵.** The reason is structural. Our base
+layer spends bits uniformly over the block range, so at 10⁻⁵ and tighter it needs
+about 20+ bits per value and the residual and entropy layers cost more than they save;
+ZFP shares one exponent per 4-value block and degrades gracefully.
+
+#### Equal allowed error and equal achieved error are not the same comparison
+
+At a 0.1 % budget on ISS.X (8.7 km), BZT-2L stores 10.3× and lands at 8.5 km of error,
+ZFP stores 5.9× and lands at 3.5 km - well inside the budget it was given. So:
+
+* at **equal allowed error** (the spec's tolerance), BZT-2L is 1.4-1.8× smaller;
+* at **equal achieved error**, BZT-2L is 0.67× of ZFP (i.e. ZFP is 1.5× better), because
+  ZFP under-spends its tolerance on smooth arcs while we use the budget.
+
+Both numbers are in `bztx/results/orbital.json`. Which one matters depends on whether
+the tolerance is a contractual limit or a target.
+
+#### Against float32
+
+At float32's own error (median 2.4×10⁻⁴ km on ISS, 4 km on Parker), BZT-2L needs
+**0.88×** of float32's bytes and 1.5× of ZFP's. So BZT-2L is not a drop-in float32
+replacement: it is a codec for lossy budgets of 10⁻⁴ and looser, where it beats ZFP by
+1.4-1.8× and float32 by 5-6×.
+
+#### What this does not cover
+
+* One sampling rate per object; nothing here says how the codec behaves when a ground
+  station's cadence varies.
+* No attitude, no quaternions, no time-tagged event records - only state vectors.
+* TLE orbits are SGP4 output, so their smoothness is partly the model's, not the
+  vehicle's. The two Horizons rows are the same situation in reverse: they are the
+  agency's own smooth fit.
+
 ## 7. Vectors and memory
 
 **Vectors** (`bztx/vector.py`, 4 000 × 128-dim, 100 queries, cosine, recall@10 against exact):
@@ -645,9 +719,27 @@ measured comparison against posit32, linear/linear-log takum32 and float32/16/8.
 - **Ochiq qolgan:** oqim bosimi (P_dyn) 1 % da ZFP 9.11× vs biz 7.76× (−17 %); 0.01 % da teng
   (4.33 vs 4.34). Buni faqat per-blok eksponent hal qiladi — bizda yo'q.
 
-**Keyingi qadam (P5):** SPICE orbital ma'lumot + SatNOGS (avval NAIF yo'lini topish); SIMD
-profillash (qadoqlash xotiraga bog'liq, foyda cheklangan bo'lishi mumkin); P_dyn uchun per-blok
-eksponentni tadqiq qilish.
+**P5 (real kosmik apparat ma'lumoti) bajarildi:**
+
+- **Manbalar:** NASA/JPL Horizons (Parker, Voyager 1, Oy) + SatNOGS TLE → SGP4 (ISS, GOES-16).
+  Jami **5 obyekt, 30 kanal**, 3 xil orbital rejim. Har bir fayl uchun SHA-256 saqlanadi,
+  `python3 -m bztx.orbital` qayta yuklab tekshiradi.
+- **Ma'lumot xatosi topildi:** JPL'da `25544` — bu **asteroid Renerogers**, ISS emas. "ISS" deb
+  kodlaganimda 2×10⁸ km li yoy chiqdi. Orbital radiuslar tekshirilgandan keyingina ishlatildi
+  (ISS 6 785–6 803 km @ 7.66 km/s, GOES-16 42 150 km @ 3.08 km/s).
+- **Ish diapazoni o'lchandi** (30 kanal medianasi): ruxsat etilgan 10⁻² da BZT/ZFP **1.79×**,
+  10⁻³ da **1.75×**, 10⁻⁴ da **1.38×**, 10⁻⁵ da **0.75×**, 10⁻⁶ da **0.53×**.
+  Ya'ni **kesishish 10⁻⁴ va 10⁻⁵ orasida**: undan yumshoqroq talabda biz yutamiz, qattiqroqda
+  ZFP yutadi. Sabab strukturaviy: bizning baza bitni blok oralig'i bo'ylab bir tekis sarflaydi.
+- **Ikki xil taqqoslash ajratildi:** bir xil *ruxsat etilgan* xatoda 1.4–1.8× kichikroqmiz;
+  bir xil *erishilgan* xatoda esa ZFP 1.5× yaxshi (u o'z byudjetini to'liq sarflamaydi).
+  Ikkalasi ham JSONda — qaysi biri muhimligi talabning shartnoma yoki maqsad ekaniga bog'liq.
+- **float32 ga nisbatan:** uning o'z xatosida biz 0.88× (ya'ni float32 o'rnini bosa olmaymiz).
+  BZT-2L — 10⁻⁴ va undan yumshoq byudjetlar uchun kodek, float32 almashtiruvchisi emas.
+
+**Keyingi qadam (P6):** o'zgaruvchan kadens (ground station uzilishlari); attitude/kvaternion
+kanallari; 10⁻⁵ dan qattiqroq talab uchun blok-eksponent eksperimenti (P_dyn ham shu yerga
+bog'liq).
 
 ---
 

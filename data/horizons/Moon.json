@@ -1,0 +1,15 @@
+{
+ "target": "Moon",
+ "spec": {
+  "command": "301",
+  "center": "500@399",
+  "start": "2024-01-01",
+  "stop": "2024-02-01",
+  "step": "30 m",
+  "note": "geocentric, 30 min"
+ },
+ "points": 1489,
+ "retrieved": "2026-12-23T22:37:50Z",
+ "sha256": "b9039b906796060a372f68893782e00e5a4e9154e600c4f32cc3a9d8f8f184a8",
+ "bytes": 296805
+}

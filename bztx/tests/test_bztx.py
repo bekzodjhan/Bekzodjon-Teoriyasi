@@ -235,3 +235,28 @@ def test_encode_best_rejects_impossible_target():
     except ValueError:
         return
     raise AssertionError("expected ValueError for an unreachable tolerance")
+
+
+def test_horizons_parser_handles_a_real_response_shape():
+    from bztx.orbital import _parse
+    text = (
+        "Target body name: Parker Solar Probe (Sun)  {source: -96}\n"
+        "$$SOE\n"
+        "2460310.500000000, A.D. 2024-Jan-01 00:00:00.0000, 1.0E+07, 2.0E+07, "
+        "3.0E+07, 1.5E+01, -2.5E+01, 3.5E+01,\n"
+        "2460310.520833333, A.D. 2024-Jan-01 00:30:00.0000, 1.1E+07, 2.1E+07, "
+        "3.1E+07, 1.6E+01, -2.6E+01, 3.6E+01,\n"
+        "$$EOE\n"
+    )
+    ch = _parse(text)
+    assert len(ch["X"]) == 2
+    assert ch["X"][1] == 1.1e7 and ch["VZ"][0] == 3.5e1
+
+
+def test_horizons_parser_rejects_empty_block():
+    from bztx.orbital import _parse
+    try:
+        _parse("no ephemeris here")
+    except ValueError:
+        return
+    raise AssertionError("expected ValueError")

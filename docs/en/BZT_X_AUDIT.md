@@ -66,6 +66,8 @@ implementation audited below).
 | M7 | FP contraction broke bit-exactness between C and Python | last-bit mismatch, found by the byte comparison | build with `-ffp-contract=off -fno-fast-math` (now enforced) |
 | M8 | Threaded unpacking raced on `code[i]` | decoded error 600× at 2 threads, caught by the bench | parallelise over value chunks, not planes |
 | M9 | v1.2 quoted encode speed as "5–20× slower than ZFP" | true only for the LZMA mode | two modes measured: zstd-3 is 8–13 % behind, and ahead on counter-like |
+| M10 | "ISS" data was actually asteroid 25544 (2×10⁸ km arc) | orbit radius check before use | LEO/GEO rows rebuilt from SatNOGS TLE + SGP4 |
+| M11 | ratio quoted at equal *allowed* error flatters BZT | ZFP's achieved error is below its tolerance | both the allowed-error and achieved-error numbers are published |
 
 ### Low
 | # | Issue | Evidence | Proposed fix |

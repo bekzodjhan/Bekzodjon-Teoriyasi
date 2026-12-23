@@ -11,3 +11,6 @@ hpc/results/*.time
 hpc/results/dump/
 *.bin
 experiments/*/results/dump/
+
+# backtest ma'lumot keshi (qayta yuklab olinadi)
+experiments/.cache/

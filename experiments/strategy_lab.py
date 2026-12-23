@@ -50,7 +50,7 @@ def fetch_klines(symbol: str, interval: str, start_ms: int, end_ms: int):
         if len(batch) < 1000:
             break
         time.sleep(0.12)
-    arr = np.array([[float(k[1]), float(k[2]), float(k[3]), float(k[4])] for k in out])
+    arr = np.array([[float(k[1]), float(k[2]), float(k[3]), float(k[4]), float(k[0])] for k in out])
     return arr, out[0][0] if out else 0, out[-1][0] if out else 0
 
 
@@ -79,23 +79,33 @@ def rsi(x, n=14):
 
 
 def rolling_max(x, n):
-    out = np.full_like(x, np.nan)
-    for i in range(n, len(x)):
-        out[i] = x[i - n:i].max()
+    """out[i] = max(x[i-n:i]) — joriy bar kirmaydi."""
+    out = np.full_like(x, np.nan, dtype=float)
+    if len(x) > n:
+        w = np.lib.stride_tricks.sliding_window_view(x, n).max(axis=1)
+        out[n:] = w[:len(x) - n]
     return out
 
 
 def rolling_min(x, n):
-    out = np.full_like(x, np.nan)
-    for i in range(n, len(x)):
-        out[i] = x[i - n:i].min()
+    out = np.full_like(x, np.nan, dtype=float)
+    if len(x) > n:
+        w = np.lib.stride_tricks.sliding_window_view(x, n).min(axis=1)
+        out[n:] = w[:len(x) - n]
     return out
 
 
 def rolling_std(x, n):
-    out = np.full_like(x, np.nan)
-    for i in range(n, len(x)):
-        out[i] = x[i - n:i].std()
+    """Populyatsiya standart chetlanishi (ddof=0), out[i] = std(x[i-n:i])."""
+    out = np.full_like(x, np.nan, dtype=float)
+    if len(x) <= n:
+        return out
+    c1 = np.cumsum(np.insert(x, 0, 0.0))
+    c2 = np.cumsum(np.insert(x * x, 0, 0.0))
+    s1 = c1[n:] - c1[:-n]
+    s2 = c2[n:] - c2[:-n]
+    var = np.maximum(s2 / n - (s1 / n) ** 2, 0.0)
+    out[n:] = np.sqrt(var)[:len(x) - n]
     return out
 
 

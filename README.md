@@ -246,6 +246,7 @@ docs/en/                   inglizcha matematik yadro, 1 betlik xulosa, yuborish 
 docs/uz/murojaat/          murojaat xati, ilmiy annotatsiya, yuborish yo'riqnomasi (PDF/DOCX)
 docs/uz/BIRJA_SINOVI.md    birjada sinov: aniqlik, tick chegarasi, komissiya (MD + PDF)
 docs/uz/STRATEGIYA_SINOVI.md  10 sxema backtest: komissiya, IS/OOS, permutatsiya (MD + PDF)
+docs/uz/PORTFEL_SINOVI.md      portfel sinovi: 10 juftlik, $100, tanlov, bootstrap (MD + PDF + ODS)
 docs/arhiv/                2025–26 HPC paketi va nazariy qoralamalar (arxiv)
 ```
 

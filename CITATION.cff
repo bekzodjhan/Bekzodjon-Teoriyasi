@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Bekzodjon Theory: Yadro va halqa — yagona jild (6-nashr)"
+abstract: >-
+  A theory of packing multi-digit numbers into a single cell: a number is written as a
+  core plus a ring that encodes its distance to the next boundary. The repository contains
+  the lossless B-codec, the notation layer (B-number, B-cell, B-token), the 32-bit numeric
+  format BZT-R32 and its frame-of-reference generalisation BZT-F, together with proofs,
+  benchmarks, an independent audit and the complete 181-page book (in Uzbek).
+authors:
+  - family-names: "Xudoyberdiyev"
+    given-names: "Bekzodjon Xamroqul o'g'li"
+version: "6.0"
+date-released: "2026-12-23"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/bekzodjhan/Bekzodjon-Teoriyasi"
+url: "https://github.com/bekzodjhan/Bekzodjon-Teoriyasi/releases/tag/v6.0"
+keywords:
+  - number representation
+  - tapered precision
+  - floating point
+  - data compression
+  - lossless coding
+  - bit packing
+  - entropy
+  - scientific data

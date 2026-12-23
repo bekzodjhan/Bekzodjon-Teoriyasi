@@ -5,6 +5,12 @@
 **Ko'p xonali sonlarni bitta xonaga jamlash nazariyasi va uning ishlaydigan
 realizatsiyasi.**
 
+**Tillar / Languages:** **O'zbekcha** · [English](README.en.md) · [Русский](README.ru.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [Deutsch](README.de.md)
+
+> Chet ellik professorlar va ilmiy guruhlar uchun: [English](README.en.md) ·
+> [Русский](README.ru.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [Deutsch](README.de.md)
+> — bir xil mazmun, bir xil raqamlar. Kitobning o'zi o'zbek tilida.
+
 > ### 🆕 6-nashr — «Yagona jild» (2026)
 >
 > Oltinchi nashr: 1–5 nashrlarning to'liq jamlanmasi bitta kitobda — 181 sahifa,

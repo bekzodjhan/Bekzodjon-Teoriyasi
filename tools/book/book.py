@@ -70,7 +70,7 @@ def cover(c,doc):
     iw=W-30; ih=iw*im.height/im.width; c.drawImage('emblem.png',15,H-215-ih,iw,ih)
     c.setFillColor(GOLD); c.setFont('SB',14); c.drawCentredString(W/2,178,'Har halqa — bitta aniqlashtirish')
     c.setFillColor(white); c.setFont('S',13); c.drawCentredString(W/2,112,'Xudoyberdiyev Bekzodjon Xamroqul oʻgʻli')
-    c.setFillColor(GREY); c.setFont('S',9.5); c.drawCentredString(W/2,90,'Toshkent · 2026')
+    c.setFillColor(GREY); c.setFont('S',9.5); c.drawCentredString(W/2,90,'Toshkent · 2026'); c.drawCentredString(W/2,62,'Hisob-kitoblar va sahifalash: Bekzodjon Xudoyberdiyev')
     c.restoreState()
 def page(c,doc):
     c.saveState(); c.setFillColor(NAVY); c.rect(0,H-30,W,30,fill=1,stroke=0); c.setFillColor(GOLD); c.rect(0,H-32,W,2,fill=1,stroke=0)

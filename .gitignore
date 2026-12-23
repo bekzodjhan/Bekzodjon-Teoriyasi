@@ -14,3 +14,7 @@ experiments/*/results/dump/
 
 # backtest ma'lumot keshi (qayta yuklab olinadi)
 experiments/.cache/
+
+# bench: CI quick-run natijalari
+bench/results/results_quick.json
+bench/results/results_quick.csv

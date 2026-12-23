@@ -14,6 +14,20 @@ realizatsiyasi.**
 > [matematik yadro, ingliz tilida, 12 teorema](docs/en/MATH_CORE_en.md) ·
 > [qayerga yuborish va tayyor xatlar](docs/en/OUTREACH.md)
 
+> ### 🆕 Format benchmark — BZT-R32 vs float32 / float64 / posit (2026-12)
+>
+> Bitta savol, o'lchangan: **son 1 ga yaqinlashganda 32 bitda nima saqlanib qoladi?**
+> 4 format, 3 vazifa (AI ehtimollik qoldig'i, telemetriya, guidance qoldig'i), $0 byudjet,
+> hamma raqam qayta ishlab chiqariladi (30 s).
+>
+> - 📄 [Hisobot, inglizcha + o'zbekcha xulosa (PDF)](docs/en/BZT_R32_BENCHMARK.pdf)
+> - 🧪 [Kod va testlar (`bench/`)](bench/README.md) · [barcha raqamlar (JSON)](bench/results/results.json)
+>
+> Qisqa natija: `1−p = 1.1e-7` da float32 xatosi `5.9e-2`, BZT-R32 `3.7e-9` (1.6e7 marta);
+> 1e6 namunali cross-entropy yig'indisida float32 `1.3e-2`, BZT-R32 `1.3e-11`.
+> Qayerda yutqazadi ham yozilgan: oddiy softmax va telemetriyada posit32 aniqroq, uzoq
+> akkumulyatsiyada BZT-R32 float32 bilan bayt-baytga bir xil.
+
 > ### 🆕 6-nashr — «Yagona jild» (2026)
 >
 > Oltinchi nashr: 1–5 nashrlarning to'liq jamlanmasi bitta kitobda — 181 sahifa,

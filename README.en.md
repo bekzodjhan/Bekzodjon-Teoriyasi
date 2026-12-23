@@ -10,6 +10,20 @@
 > [mathematical core, 12 theorems in English](docs/en/MATH_CORE_en.md) ·
 > [where to send and ready-to-use emails](docs/en/OUTREACH.md)
 
+> ### 🆕 Format benchmark — BZT-R32 vs float32 / float64 / posit (2026-12)
+>
+> One question, measured: **when a number approaches 1, what survives in 32 bits?**
+> Four formats, three tasks (AI probability residual, telemetry, guidance residual), all
+> deterministic, every number reproducible in 30 seconds.
+>
+> - 📄 [Report, English with an Uzbek summary (PDF)](docs/en/BZT_R32_BENCHMARK.pdf)
+> - 🧪 [Code and tests (`bench/`)](bench/README.md) · [all numbers (JSON)](bench/results/results.json)
+>
+> Headline: at `1−p = 1.1e-7` the float32 error is `5.9e-2`, BZT-R32 `3.7e-9` (1.6e7x);
+> accumulated cross-entropy over 1e6 samples: float32 `1.3e-2`, BZT-R32 `1.3e-11`.
+> Where it loses is printed too: posit32 is more accurate on ordinary softmax and on
+> telemetry, and on long accumulation BZT-R32 is bit-identical to float32.
+
 ---
 
 ## A letter to the reader

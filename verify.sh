@@ -66,6 +66,18 @@ else
   echo "  — g++ yo'q, o'tkazib yuborildi"
 fi
 
+echo "== 6b. Format benchmark (bench/) =="
+if (python3 -m pytest bench/test_formats.py -q 2>&1 | tail -1 | tee /tmp/bzt_bench.txt | grep -q "passed"); then
+  ok "$(cat /tmp/bzt_bench.txt)"
+else
+  bad "bench testlari yiqildi"
+fi
+if python3 -m bench.run --quick >/dev/null 2>&1; then
+  ok "bench quick run -> bench/results/results_quick.json"
+else
+  bad "bench quick run yiqildi"
+fi
+
 echo "== 7. Kodeklar va GNS =="
 if python3 -c "import numpy" 2>/dev/null; then
   if (cd codecs && python3 -m pytest -q 2>&1 | tail -1 | tee /tmp/bzt_codecs.txt | grep -q "passed"); then

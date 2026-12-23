@@ -1,0 +1,196 @@
+{
+  "summary": {
+    "lossless": {
+      "random": {
+        "n": 3000,
+        "accepted": 0,
+        "unexpected": 0
+      },
+      "truncated": {
+        "n": 600,
+        "accepted": 0,
+        "unexpected": 0
+      },
+      "mutated": {
+        "n": 1528,
+        "accepted": 0,
+        "unexpected": 0
+      }
+    },
+    "lossy": {
+      "random": {
+        "n": 3000,
+        "accepted": 0,
+        "unexpected": 0
+      },
+      "truncated": {
+        "n": 600,
+        "accepted": 0,
+        "unexpected": 0
+      },
+      "mutated": {
+        "n": 1472,
+        "accepted": 0,
+        "unexpected": 0
+      }
+    }
+  },
+  "hostile_headers": {
+    "huge_count_lossless": {
+      "result": "ValueError: not a BZT-FL stream",
+      "ms": 0.001519998477306217
+    },
+    "huge_count_lossy": {
+      "result": "ValueError: not a BZT-FY stream",
+      "ms": 0.0010900039342232049
+    },
+    "zero_block_lossy": {
+      "result": "ValueError: invalid metadata",
+      "ms": 0.0017600032151676714
+    },
+    "bad_version": {
+      "result": "ValueError: not a BZT-FY stream",
+      "ms": 0.0008299975888803601
+    }
+  },
+  "random_bits_bit_exact": true,
+  "bzt16_hostile_codes": true,
+  "samples": {
+    "lossless": {
+      "random": [
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream"
+      ],
+      "truncated": [
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: not a BZT-FL stream",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch"
+      ],
+      "mutated": [
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch"
+      ]
+    },
+    "lossy": {
+      "random": [
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream"
+      ],
+      "truncated": [
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream",
+        "ValueError: not a BZT-FY stream"
+      ],
+      "mutated": [
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch",
+        "ValueError: checksum mismatch"
+      ]
+    }
+  }
+}

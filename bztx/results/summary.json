@@ -1,0 +1,68 @@
+{
+  "quick": true,
+  "runs": [
+    {
+      "module": "bztx.audit",
+      "rc": 0,
+      "sec": 0.1,
+      "tail": [
+        "  Python         80 files   12414 lines",
+        "  Shell           6 files     380 lines",
+        "tests: 10 files, 103 functions"
+      ]
+    },
+    {
+      "module": "bztx.mathcheck",
+      "rc": 0,
+      "sec": 0.3,
+      "tail": [
+        " M12 PASS         BZT-R32 keeps the residual where the BZT-R interface loses it",
+        " M13 PASS         the 32-bit code can be used as a monotone sort key",
+        "{'PASS': 9, 'FAIL': 1, 'CONDITIONAL': 3}"
+      ]
+    },
+    {
+      "module": "bztx.thresholds",
+      "rc": 0,
+      "sec": 0.3,
+      "tail": [
+        "takum64        3.60e-15   4.19e-16   4.86e-17   0.00e+00",
+        "lin_takum32    7.72e-08   1.74e-08   1.72e-09   1.98e-09",
+        "bzt32          3.60e-15   4.19e-16   4.86e-17   5.06e-09"
+      ]
+    },
+    {
+      "module": "bztx.countertests",
+      "rc": 0,
+      "sec": 9.6,
+      "tail": [
+        "bzt32               2.39e-07    5.44e-06    6.49e-04",
+        "bzt32_wide          1.66e-12    1.99e-12    5.37e-11",
+        "float64             0.00e+00    4.34e-15    4.59e-14"
+      ]
+    },
+    {
+      "module": "bztx.security",
+      "rc": 0,
+      "sec": 0.2,
+      "tail": [
+        " }",
+        "}",
+        "random bit patterns bit-exact: True | bzt16 hostile: True"
+      ]
+    }
+  ],
+  "result_files": [
+    "adaptive.json",
+    "audit.json",
+    "compression.json",
+    "countertests.json",
+    "mathcheck.json",
+    "memory.json",
+    "memory_peaked.json",
+    "security.json",
+    "summary.json",
+    "thresholds.json",
+    "vector.json"
+  ]
+}

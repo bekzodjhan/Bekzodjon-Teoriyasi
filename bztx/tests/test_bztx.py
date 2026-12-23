@@ -1,0 +1,102 @@
+"""Tests for the BZT-X modules. Run: python3 -m pytest bztx/tests -q"""
+import math
+
+import numpy as np
+import pytest
+
+from bztx.bzt_float import (decode_lossless, decode_lossy, encode_lossless,
+                            encode_lossy)
+from bztx.formats import (FORMATS, linear_takum_decode, linear_takum_encode,
+                          takum_decode, takum_encode)
+from bztx.mathcheck import CHECKS
+from bztx.vector import bzt16_decode, bzt16_encode, bzt16_encode_block
+
+
+# ------------------------------------------------------------------ takum
+
+@pytest.mark.parametrize("value,code", [
+    (1.0, 0x40000000),          # D=1, r=0, c=0, m=0  -> sqrt(e)^0
+    (0.6065306597, 0x38000000),  # e^-1/2 -> l = -1, c=-1, m=0
+])
+def test_takum_known_codes(value, code):
+    assert takum_encode(value) == code
+    assert takum_decode(code) == pytest.approx(value, rel=1e-6)
+
+
+def test_takum_roundtrip_and_monotonicity():
+    g = np.logspace(-15, 15, 800)
+    r = FORMATS["takum32"][0](g)
+    assert np.max(np.abs(r - g) / g) < 2 ** -22
+    codes = [takum_encode(v) for v in g]
+    assert all(a < b for a, b in zip(codes, codes[1:]))
+
+
+def test_takum_special_values():
+    assert takum_decode(1 << 31) != takum_decode(1 << 31)      # NaR -> NaN
+    assert takum_decode(0) == 0.0
+    assert math.isinf(takum_decode(0x7FFFFFFF)) is False
+    assert takum_encode(float("nan")) == 1 << 31
+
+
+def test_linear_takum_negative_branch():
+    for v in (-0.5, -2.0, -3.7, 0.1, 3.7):
+        assert linear_takum_decode(linear_takum_encode(v)) == pytest.approx(v, rel=1e-6)
+
+
+# ------------------------------------------------------------------ BZT-Float
+
+def test_lossless_is_bit_exact():
+    x = np.concatenate([np.sin(np.linspace(0, 30, 3000)),
+                        [0.0, -0.0, np.inf, -np.inf, np.nan, 5e-324,
+                         np.finfo(np.float64).max]])
+    y = decode_lossless(encode_lossless(x))
+    assert np.array_equal(x.view(np.uint64), y.view(np.uint64))
+
+
+def test_lossless_random_bit_patterns():
+    rng = np.random.default_rng(1)
+    raw = rng.integers(0, 2 ** 63, 1000, dtype=np.uint64).view(np.float64)
+    y = decode_lossless(encode_lossless(raw))
+    assert np.array_equal(raw.view(np.uint64), y.view(np.uint64))
+
+
+def test_lossy_bound_holds_on_negative_and_large():
+    for v in (np.linspace(-5e6, 5e6, 20000), np.linspace(1e9, 1e9 + 1e-3, 5000)):
+        rec, bound = decode_lossy(encode_lossy(v))
+        assert np.max(np.abs(rec - v)) <= bound
+
+
+def test_lossy_rejects_non_finite():
+    with pytest.raises(ValueError):
+        encode_lossy(np.array([1.0, np.nan]))
+
+
+def test_decoders_reject_truncation_and_corruption():
+    x = np.linspace(0, 1, 500)
+    for blob, dec in ((encode_lossless(x), decode_lossless),
+                      (encode_lossy(x), decode_lossy)):
+        with pytest.raises(ValueError):
+            dec(blob[:-1])
+        bad = bytearray(blob)
+        bad[-1] ^= 0xFF
+        with pytest.raises(ValueError):
+            dec(bytes(bad))
+
+
+# ------------------------------------------------------------------ vector
+
+def test_bzt16_block_accuracy():
+    rng = np.random.default_rng(2)
+    v = rng.standard_normal(32) * 3 + 10
+    code, lo, rngv = bzt16_encode_block(v)
+    back = bzt16_decode(code.reshape(1, -1), np.array([[lo]]), np.array([[rngv]]))[0]
+    assert np.max(np.abs(back - v)) <= rngv * 2 ** -7
+    assert code.dtype == np.uint16
+
+
+# ------------------------------------------------------------------ audit join
+
+def test_mathcheck_has_no_unexpected_failures():
+    verdicts = {r["id"]: r["verdict"] for r in (fn() for fn in CHECKS)}
+    fails = [k for k, v in verdicts.items() if v == "FAIL"]
+    assert fails in ([], ["M6"]), fails     # M6 (NaN/Inf in BZT-R) is documented

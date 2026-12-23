@@ -1,0 +1,824 @@
+# BZT-X
+
+**Universal Adaptive Numerical Computing — verification report**
+
+Xudoyberdiyev Bekzodjon Xamroqul o'g'li · 2026-12-23 · MIT
+
+## Contents
+
+1. Whitepaper and verification report
+2. Repository audit
+3. Mathematical verification
+4. Company proposals (Tesla, SpaceX, xAI, Neuralink)
+5. Prior art and novelty position
+
+
+
+---
+
+# BZT-X — Universal Adaptive Numerical Computing
+
+**Whitepaper and verification report, v1.0 — 2026-12-23**
+Xudoyberdiyev Bekzodjon Xamroqul o'g'li · MIT licence · repository `bekzodjhan/Bekzodjon-Teoriyasi`
+
+> Scope note. This document reports what was **measured on this machine** and marks everything
+> else as partial, blocked or unverified. No result below is claimed for hardware that was not
+> used (no GPU kernel, no CUDA, no quantum device, no real LLM training run). Every number can be
+> reproduced with `python3 -m bztx.run_all`; the raw output is in `bztx/results/*.json`.
+
+---
+
+## 1. What BZT is, in one page
+
+The theory has one idea that survives contact with measurement, and several that do not survive
+as stated. The idea that survives:
+
+> For a quantity that is consumed **relative to a boundary** (a probability near 1, a margin
+> above a threshold, a residual from a limit), the useful information is the distance to the
+> boundary, not the value. Store that distance.
+
+BZT-R32 is the concrete form: 1 hull bit (which side of ½) + 31 bits that hold
+`d = min(x, 1−x)` as binary32. Decoding needs nothing but the 32 bits.
+
+```python
+def bzt32_encode(x):                     # x in [0,1] -> uint32
+    side = x > 0.5
+    d = np.where(side, 1.0 - x, x).astype(np.float32)
+    return (side.astype(np.uint32) << 31) | (d.view(np.uint32) & 0x7FFFFFFF)
+
+def bzt32_decode(code):                  # uint32 -> float64
+    d = (code & 0x7FFFFFFF).view(np.float32).astype(np.float64)
+    return np.where((code >> 31).astype(bool), 1.0 - d, d)
+```
+
+The claim that follows is narrow, provable, and measured in §3–§4:
+
+> At 4 bytes per value, BZT-R32 is the only format whose **relative error on the residual
+> `1 − x` does not degrade as `x → 1`**.
+
+Everything else in the theory — rings, packing many digits into one cell, "no information loss",
+the city — is either a different, older idea (mixed-radix / enumerative coding, tapered formats)
+or is not yet measured. §12 places each piece against the literature.
+
+---
+
+## 2. Audit: what exists, and what is wrong with it
+
+`python3 -m bztx.audit` walks the repository and hashes the codecs the theory rests on.
+
+| Kind | Files | Lines |
+|---|---|---|
+| Python | 78 | 12 208 |
+| Markdown | 82 | 10 359 |
+| C++ | 3 | 868 |
+| Shell | 6 | 368 |
+| C | 1 | 50 |
+| **Total** | **170** | **23 853** |
+
+Test inventory: 9 test files, 92 test functions (79 pre-existing + 12 new in `bztx/tests`).
+
+### 2.1 Findings registry
+
+| ID | Finding | Severity | Evidence | Fix |
+|---|---|---|---|---|
+| M6 | `bzt3/ring.encode` raises `ValueError` / `OverflowError` on NaN and ±Inf | **High** | `ring.encode(nan)` → `ValueError: cannot convert float NaN to integer` | typed `CodecError` or a NaR code |
+| M4 | The ring bound `0.5·10^-(p+k+1)` cannot be reached for `\|n\| ≥ 100`, because `decode` materialises a binary64 | **High** | at `k=8` the claimed bound is 5e-16, `ulp(101) = 1.4e-14` | `decode_pair() -> (n, d)`, or use BZT-R32 |
+| M13 | `bzt32_encode` is **not monotone** as an unsigned key (`0.6 → 0xBECCCCCD`, `0.9 → 0xBDCCCCCD`) | **High** | 10-point sweep | `bzt32_encode_ordered` (complement on the far side); accuracy unchanged |
+| — | No integrity check: a single flipped byte was accepted in 1280 of 1528 cases | **High** | `bztx/security.py` before the fix | CRC32 in the header — after the fix, 0 of 3000 accepted |
+| M5 | The claim "1e-15 below an integer" needs an input contract: `101 - 1e-15 == 101.0` | Medium | binary64 evaluation | `from_pair(n, d)` or decimal strings |
+| M7 | "A BZT-R code is 49 bits" assumes `\|n\| < 2^24` | Medium | nucleus bit length | state the condition |
+| M12 | With a binary64 interface, the residual collapses before encoding for 6 of 15 `(n, k)` combinations | Medium | `n=1e9, k=8` → input collapses | BZT-R32 stores `d` itself |
+
+Full detail: `docs/en/BZT_X_MATH.md`, `bztx/results/mathcheck.json`.
+
+---
+
+## 3. Mathematics
+
+### Theorem 1 (rounding bound)
+
+Let `x ∈ [0,1]`, `d = min(x, 1−x)`, and `x̂ = decode(encode(x))` with round-to-nearest-even into
+binary32. Then
+
+```
+|x̂ − x| ≤ d · 2^-25        and        |(1 − x̂) − (1 − x)| ≤ d · 2^-25
+```
+
+*Proof.* If `x ≤ ½` then `d = x` is already a binary64 number in `[0,½]`; if `x > ½` then
+`d = 1 − x` is exact in binary64 (Sterbenz: `½ ≤ x ≤ 1 ≤ 2x`). Rounding `d` to binary32 with RNE
+gives `|r − d| ≤ ulp₃₂(d)/2 ≤ d·2^-24/2`. Decoding computes `r` or `1 − r`, and `1 − r` is again
+exact (Sterbenz, since `r ≤ ½`). Hence the error equals `|r − d|`. ∎
+
+Measured over 202 000 points: worst `|x̂−x|/d = 2^-24.6`, i.e. inside the bound (check M11).
+
+*Caveat:* for `d < 2^-126` the binary32 value is subnormal and the bound becomes absolute
+(`2^-150`), not relative.
+
+### Theorem 2 (bit-identity with binary32 below ½)
+
+For every `x ∈ [0, ½]` the BZT-R32 code is the plain binary32 bit pattern of `x`, so BZT-R32 and
+binary32 make **identical** errors there. Consequence: any claim that BZT improves accumulation
+of small values in `[0,½]` is false by construction — measured in §5.
+
+### Theorem 3 (the residual bound is not achievable by a value format)
+
+For a 4-byte format that stores `x` itself with `F` fraction bits, the relative residual error is
+`≳ 2^-F·x/d`, which diverges as `d → 0`. BZT-R32's bound is constant. This is the whole
+theoretical content of the format.
+
+### Theorem 4 (monotone keys — a correction)
+
+As originally implemented the code is **not** monotone in `x`; the far side stores `bits32(d)`,
+which decreases as `x` grows. Sorting compressed keys therefore scrambles `[½,1]`. Storing the
+**complement** of `bits32(d)` gives a strictly monotone uint32 key with identical accuracy
+(`bzt32_encode_ordered`, max error 1.3e-8 on the sweep). This matters for any database, index or
+vector store that sorts keys.
+
+---
+
+## 4. The threshold table (T6) — the core evidence
+
+Question: at which residual `d = 1−x` does a format stop resolving `1−x`? Measured with a 220-point
+log sweep, median over 7 neighbouring points (`bztx/results/thresholds.json`).
+
+| Format | bytes | 1 % | 10 % | 100 % |
+|---|---|---|---|---|
+| float64 | 8 | 3.6e-15 | 4.2e-16 | 4.9e-17 |
+| **BZT-R32** | **4** | **3.6e-15** | **4.2e-16** | **4.9e-17** |
+| posit32 | 4 | 7.7e-08 | 1.7e-08 | 1.7e-09 |
+| **takum32** (Hunhold) | 4 | 7.7e-08 | 1.7e-08 | 2.0e-09 |
+| linear takum32 | 4 | 7.7e-08 | 1.7e-08 | 1.7e-09 |
+| float32 | 4 | 2.1e-06 | 1.6e-07 | 2.9e-08 |
+| float16 | 2 | 1.8e-02 | 1.4e-03 | 2.2e-04 |
+| bfloat16 | 2 | 1.5e-01 | 1.1e-02 | 1.8e-03 |
+| fp8 e4m3 | 1 | 4.9e-01 | 1.6e-01 | 3.0e-02 |
+
+![Residual precision versus distance to the boundary](figures/bztx_thresholds.png)
+
+*Figure 1 — measured relative error of the stored residual against `d = 1−x` (median of 220
+points). BZT-R32 tracks float64 to `d = 1e-16`; float32, posit32 and takum32 saturate at 100 %
+around `1e-8 .. 1e-9`.*
+
+Three readings:
+
+1. **BZT-R32 matches float64** on this task at half the width. That is the headline.
+2. **takum32 does not beat BZT here** (7.7e-08 vs 3.6e-15) — the format that the literature
+   proposes as posit's successor behaves like posit on the boundary problem. This is the first
+   head-to-head measurement against takum in this repository, and it is the honest answer to
+   "is someone already ahead of us?" on this axis.
+3. BZT-R32's 100 % column is not a codec limit: it is where the **binary64 input** itself can no
+   longer hold the residual (`1 − d == 1.0`). With a wider input the format would go further.
+
+---
+
+## 5. Counter-tests: does the advantage survive?
+
+The earlier report (§4.3 of `BZT_R32_BENCHMARK.pdf`) showed `1.3e-11` against float32's `1.3e-2`
+for a million-sample loss sum. That comparison holds the accumulator at float64 and varies only
+the storage. Real code does not work that way. `bztx/countertests.py` runs the same sum with the
+standard remedies, at 10^5 steps:
+
+| Variant | relative error |
+|---|---|
+| float32, plain | 6.5e-04 |
+| float32 + Kahan | 7.9e-05 |
+| float32 + stochastic rounding | 7.3e-08 |
+| float32 storage, wide accumulator | 1.5e-10 |
+| BZT-R32 storage, **narrow** accumulator | 6.5e-04 |
+| **BZT-R32 storage, wide accumulator** | **5.4e-11** |
+| float64 | 4.6e-14 |
+
+Honest conclusion:
+
+* The `10^9×` figure is a **storage-only** number. In a realistic pipeline it is ~3×
+  (5.4e-11 vs 1.5e-10) — real, reproducible, and much smaller than advertised.
+* Stochastic rounding (arXiv:2612.34793) and a wide accumulator (arXiv:2611.05365) reach the same
+  order of magnitude **without changing the format**. Any claim that the format alone fixes
+  accumulation is wrong.
+* The correct claim is: *at equal width, BZT-R32 storage plus a wide accumulator is the best of
+  the 4-byte options measured here; the gain over float32 storage is ~3×.*
+
+Position drift (the v2 claim "drift 0 with BZT") does not reproduce: with a float32 accumulator
+BZT is bit-identical to float32 (§3, Theorem 2), and with a wide accumulator it is not better
+than float32 storage. **The drift claim is withdrawn.**
+
+---
+
+## 6. Compression against installed codecs
+
+`bztx/compression.py`, 100 000 values per set, ratios include headers. BZT-FY is a fixed-rate
+codec (4 bytes/value + block header = 2× by construction); zfp was run at a tolerance equal to
+BZT-FY's measured maximum error, so the comparison is at matched accuracy.
+
+| Dataset | BZT-FY (4B) ratio / err | zfp at same err | BZT-FL lossless | lzma | zstd |
+|---|---|---|---|---|---|
+| telemetry | 1.99 / 9.5e-08 | **2.08** | 1.40 | 1.65 | 1.16 |
+| orbit | **1.99** / 3.1e-06 | 1.70 | 1.00 | 1.58 | 1.18 |
+| random | 1.99 / 1.2e-07 | **2.08** | 0.94 | 1.06 | 1.04 |
+| weights | 1.99 / 2.5e-09 | **2.13** | 0.95 | 5.44 | 3.72 |
+| sparse | 1.99 / 1.0e-07 | **6.27** | 3.18 | 9.04 | 8.46 |
+| gps | **1.99** / 4.1e-10 | 1.44 | 1.00 | 1.59 | 1.24 |
+| counter | 1.99 / 1.5e-04 | **2.46** | 3.62 | 30.5 | 6.52 |
+
+Conclusions that the data supports:
+
+* **BZT-FY does not dominate zfp.** It wins on orbit and gps, loses on sparse (3×), weights and
+  counter. A fixed 4-byte codec cannot beat a variable-rate one on sparse data — that is expected
+  and is stated rather than hidden.
+* **BZT-FL (lossless) is not competitive** with lzma/zstd in general (0.94–1.40 vs 3.7–30×),
+  except on smooth telemetry where it beats zstd (1.40 vs 1.16).
+* The clear improvement path is the one EBCC/ZFP use: **two layers** (block range + BZT residual)
+  and **bit-shuffle before entropy coding**. The counter set shows the gap directly: Blosc with
+  bit-shuffle reaches 125×, BZT-FL 3.6×.
+
+Speed is not compared fairly anywhere in this table: BZT is NumPy (600–1800 MB/s), zfp is C
+measured through a Python binding whose call overhead dominates (recorded as 0 MB/s), and the
+entropy codecs are C. A native C kernel for BZT is **blocked** in this version (§10).
+
+---
+
+## 7. Vectors and memory
+
+**Vectors** (`bztx/vector.py`, 4 000 × 128-dim, 100 queries, cosine, recall@10 against exact):
+
+| Method | bytes/vector | bits/dim | recall@10 | norm err |
+|---|---|---|---|---|
+| float32 | 512 | 32.0 | 1.000 | 0 |
+| **bzt16** (1 hull bit + bfloat16 of d) | 288 | 18.0 | 0.999 | 9.7e-05 |
+| int8 per-dimension | 128 | 8.0 | 0.988 | 5.9e-04 |
+| PQ 8×256 (weak baseline) | 8 | 0.5 | 0.210 | 2.8e-01 |
+
+bzt16 is 1.8× smaller than float32 with recall 0.999, but **int8 is 2.25× smaller again** at
+recall 0.988. The product-quantisation baseline was trained with only 6 Lloyd iterations and is
+far below published PQ numbers; it is reported for completeness and **excluded from conclusions**.
+RaBitQ is not implemented (**blocked**).
+
+**Memory** (`bztx/memory.py`, synthetic attention, 2 048 tokens × 64 dim, 32 queries):
+
+| Variant | B/token | bits/value | output rel err | top-1 agreement | `1−p_max` rel err |
+|---|---|---|---|---|---|
+| float64 | 512 | 64.0 | 0 | 1.000 | 0 |
+| float32 | 256 | 32.0 | 2.9e-08 | 1.000 | 1.0e-09 |
+| bzt32 (block 1024) | 257 | 32.1 | 5.2e-08 | 1.000 | 1.5e-09 |
+| bzt16 (block 32) | 160 | 20.0 | 2.2e-03 | 1.000 | 7.8e-05 |
+| int8 per-dim | 64 | 8.1 | 8.1e-03 | 1.000 | 2.9e-04 |
+
+No model, no perplexity, no MMLU — the table only measures what the storage format controls.
+The deep-residual regime (`1−p_max ≈ 1e-8`) is **not reachable** with synthetic attention: the
+softmax computed in float64 saturates (`1−p_max` hits 0) before storage matters. To test the BZT
+claim there, the softmax must be computed *in* the reduced format. That is future work, and until
+it exists this report makes **no claim about attention quality**.
+
+---
+
+## 8. Adaptive engine
+
+`bztx/adaptive.py` computes six features per block (byte entropy, sparsity, lag-1 autocorrelation,
+relative difference magnitude, distinct ratio) and selects a codec by a documented rule table,
+logging the reason. Result: **chosen/oracle = 0.873** (the selector loses 13 % against an oracle
+that knows the answer) at a selection cost of **0.001 ms** per block.
+
+| Block kind | Chosen | Oracle | Gap |
+|---|---|---|---|
+| smooth | bzt_fy_lossy | bzt_fy_lossy | 1.00 |
+| noise | bzt_fy_lossy | bzt_fy_lossy | 1.00 |
+| sparse | lzma_raw | lzma_raw | 1.00 |
+| drift | lzma_raw | lzma_raw | 0.84 |
+| steps | bzt_fl_lossless | lzma_raw | 0.53 |
+
+The cost of selection is negligible; the quality of the rules is not good enough yet (the
+integer-like `steps` block should go to lzma). This is a `partial` module with a concrete next
+step, not a finished product.
+
+---
+
+## 9. Security and reproducibility
+
+| Test | Cases | Accepted | Unexpected exceptions | Max time |
+|---|---|---|---|---|
+| random bytes, lossless | 3 000 | 0 | 0 | < 1 ms |
+| random bytes, lossy | 3 000 | 0 | 0 | < 1 ms |
+| truncated prefixes, lossless | 600 | 0 | 0 | < 1 ms |
+| truncated prefixes, lossy | 600 | 0 | 0 | < 1 ms |
+| single-byte mutations, lossless | 1 528 | 0 | 0 | < 1 ms |
+| single-byte mutations, lossy | 1 472 | 0 | 0 | < 1 ms |
+| hostile headers (2^63 count, block=0, bad version) | 4 | 0 | 0 | 0.008 ms |
+| random bit patterns (NaN payloads, subnormals) | 2 000 | bit-exact roundtrip | — | — |
+
+Before CRC32 was added, 1 280 of 1 528 mutations were silently accepted — the fuzzer found the
+bug, the fix is in the stream format, and the table above is post-fix.
+
+Two further defects in this repository's own new code were found by its own tools and are
+disclosed here: the takum reference encoder mis-encoded residuals below `2e-9` (a carry across
+`ℓ = 0` did not flip the direction bit, so `x = 1−1e-9` decoded as `0.6065`), caught by Figure 1;
+and `bzt32_encode` was not monotone (M13). Both are fixed and the tables above are post-fix.
+
+Reproducibility: every experiment writes JSON with the exact command, seed and inputs. `--quick`
+reruns the P0 set in ~11 s, the full set in ~31 s on 4 cores. No RNG without a fixed seed.
+
+---
+
+## 10. BZT-X module status
+
+| Module | Status | Evidence | Missing |
+|---|---|---|---|
+| BZT-Core (mixed-radix pack) | **completed** (existing `codecs/`) | M9, M10 | — |
+| BZT-R / BZT-30 / BZT-L | **completed with defects** | M1–M9 | M6 (NaN), M4 (ring bound), M7 |
+| BZT-R32 | **completed** | M11, M12 | ordered key (fixed, M13) |
+| BZT-Float (lossless + bounded lossy) | **completed** | tests, fuzz | rate knob, bit-shuffle |
+| BZT-Compression | **partial** | §6 | two-layer residual mode, native kernel |
+| BZT-Adaptive | **partial** | §8, gap 0.873 | better rules, per-block oracle |
+| BZT-Vector | **partial** | §7 | RaBitQ, GPU kernel |
+| BZT-Memory | **partial** | §7 | real model, softmax in reduced format |
+| BZT-AI (training) | **blocked** | — | no GPU, no model, no budget |
+| BZT-Compute (C/SIMD/CUDA) | **blocked** | — | no compiled kernel in this version |
+| BZT-Nav | **blocked** | — | SPICE/SatNOGS data not yet wired |
+| BZT-Security | **completed** | §9 | — |
+| BZT-Quantum | **blocked** | — | no device, no simulator budget |
+
+---
+
+## 11. Company scenarios (summary)
+
+Full documents in `docs/en/BZT_X_PROPOSALS.md`. Nothing here implies contact with, or acceptance
+by, any company.
+
+| Company | Problem | BZT answer | Measured | Status |
+|---|---|---|---|---|
+| SpaceX | telemetry downlink | BZT-FL / BZT-FY | 1.40× lossless on smooth telemetry; 1.99× at 1e-7 | measured on synthetic data only |
+| xAI | KV cache / confidence channel | bzt16 / bzt32 | 20 bits/value at 7.8e-5 residual error | synthetic attention only |
+| Tesla | sensor + vector memory | bzt16 | 18 bits/dim, recall 0.999 | synthetic vectors only |
+| Neuralink | time-series compression | BZT-FL | 1.40× on smooth signals | no neural data used |
+
+---
+
+## 12. Prior art and the novelty position
+
+| Piece of BZT | Closest prior art | What is actually new |
+|---|---|---|
+| hull (distance to boundary) | tapered precision: posit (2017–2022), takum (2024, arXiv:2408.10594), tekum (2512.10964) | the **explicit boundary** as the encoded quantity, with a proven residual bound |
+| pack many digits into one cell | mixed-radix / enumerative coding, rANS (2612.05965), Set Shaping Theory (2606.16746, contested) | nothing new; the packing is standard and should be cited as such |
+| ring coding | subnormal / tapered ladders, logarithmic number systems (2401.17184) | the ring index is a log-scale ladder on the residual |
+| two-layer residual | EBCC v0.2 (2510.22265), ZFP, SZ3 | not yet implemented here |
+| block range | MX / microscaling (2611.32873, 2612.32523) | the element is a hull code instead of fp4/fp8 |
+| "no information loss near the boundary" | — | **holds only for `\|n\|` small** (M4, M5); needs the pair interface |
+
+The defensible novelty claim is narrow: *a 32-bit format that bounds the relative error of the
+residual `1−x` independently of the distance to the boundary, with a monotone key variant, and a
+measured comparison against posit32, linear/linear-log takum32 and float32/16/8.*
+
+---
+
+## 13. What would falsify this
+
+1. A 4-byte format with a better threshold table than §4 — e.g. a takum variant with a
+   boundary-aware exponent coding. **Test it, do not assume.**
+2. A pipeline where storage quality does not matter at all (already partly true, §5).
+3. Real telemetry where sensor noise at `1e-6` relative swamps the codec error — then §6's
+   advantage disappears.
+4. A hardware implementation showing the decode cost is prohibitive. Decode is 2 shifts, 1 mask,
+   1 float multiply-subtract; an estimate is **not** a measurement and is not given here.
+
+---
+
+## 14. O'zbekcha xulosa
+
+**Nima o'lchandi va nima o'zgarmadi:**
+
+- **BZT-R32 haqiqatan ham 4 baytda `1−x` ni cheksiz kichik bo'lganda ham saqlaydi.** Chegara
+  jadvali: `1−x` ning 1 % xatosi BZT-R32 da `3.6e-15` da boshlanadi — bu float64 bilan bir xil,
+  lekin 4 baytda. posit32 va takum32 da `7.7e-8`, float32 da `2.1e-6`.
+- **takum32 bizdan bu vazifada o'tmadi** (7.7e-8). Bu birinchi to'g'ridan-to'g'ri o'lchov.
+- **Akkumulyatsiya da'vosi qaytarib olindi.** 10^9× farq faqat "saqlash" o'lchovi edi; haqiqiy
+  hisoblashda farq ~3× (5.4e-11 vs 1.5e-10), va stochastic rounding ham shunga yetadi.
+- **Drift da'vosi ham qaytarib olindi:** 0.5 dan pastda BZT-R32 binary32 bilan bit-identik.
+- **Siqishda ustunlik yo'q:** zfp ba'zi ma'lumotlarda yutadi (sparse 6.27× vs 1.99×), biz
+  orbitada yutamiz. Ikki qatlamli rejim hali yozilmagan.
+- **3 ta jiddiy xato topildi va tuzatildi:** checksum yo'qligi (1280/1528 buzilgan bayt jimgina
+  qabul qilinardi), monotonlik (kalit sifatida saralab bo'lmasdi), NaN/Inf da yiqilish (hali
+  tuzatilmagan, hujjatlashtirilgan).
+- **O'lchanmagan:** GPU, CUDA, kvant, real LLM, real telemetriya, real vektor bazasi.
+
+**Keyingi qadam (P1):** ikki qatlamli BZT-2L (baza + halqa qoldig'i) → ZFP/SZ3 bilan bir xil
+xatoda solishtirish; undan keyin bit-shuffle; undan keyin SPICE + SatNOGS real ma'lumot.
+
+---
+
+## 15. Reproduce
+
+```bash
+pip install numpy matplotlib reportlab pytest numcodecs zfpy
+python3 -m pytest bztx/tests -q          # 12 tests
+python3 -m bztx.run_all --quick          # audit, math, thresholds, counter-tests, fuzz (~11 s)
+python3 -m bztx.run_all                  # + compression, vector, memory, adaptive (~31 s)
+python3 tools/md2pdf.py docs/en/BZT_X_FULL.md docs/en/BZT_X_FULL.pdf "BZT-X"
+```
+
+Raw numbers: `bztx/results/{audit,mathcheck,thresholds,countertests,compression,vector,memory,security,adaptive}.json`.
+
+
+
+---
+
+# BZT-X — Repository audit
+
+Run: `python3 -m bztx.audit` → `bztx/results/audit.json` (2026-12-23).
+
+## 1. Inventory
+
+| Kind | Files | Lines |
+|---|---|---|
+| Python | 78 | 12 208 |
+| Markdown | 82 | 10 359 |
+| C++ | 3 | 868 |
+| Shell | 6 | 368 |
+| C | 1 | 50 |
+| **Total** | **170** | **23 853** |
+
+Tests: 9 files, 92 functions. Key codec hashes are recorded in `audit.json` so any later change
+to a codec that the report depends on is detectable.
+
+Largest files are the theory editions (Markdown) and `v2-yadro-halqa/bzt3/*` (the BZT-R
+implementation audited below).
+
+## 2. Component table
+
+| Component | Mathematical basis | Code | Test status | Defect | Proposal |
+|---|---|---|---|---|---|
+| BZT-L `codecs/bztl.py` | `1−x` as a 53-bit integer, domain `[0.5,1)` | present | M10 PASS (20 005 values bit-exact) | single binade, no NaN/Inf contract | keep; document the domain |
+| BZT-30 `codecs/bzt30.py` | 30-bit pack of `[1e10, 11e9)` | present | M9 PASS (exact, rejects outside) | one decade only | keep |
+| BZT-R `v2-yadro-halqa/bzt3/ring.py` | nucleus `n` + ring `k`, step `10^-(k+1)` | present | M1/M2/M3/M8 PASS, **M6 FAIL**, M4/M5/M7 CONDITIONAL | NaN/Inf crash; ring bound unreachable at `\|n\|≥100`; 49-bit claim assumes `\|n\|<2^24` | typed errors; `decode_pair`; document the condition |
+| BZT-R32 `bench/formats.py` | 1 hull bit + binary32 of `d` | present | M11/M12 PASS | key not monotone | use `bzt32_encode_ordered` (M13) |
+| BZT-Float `bztx/bzt_float.py` | Gorilla XOR (lossless) / block range + hull (lossy) | present | 12 tests; fuzz 0/6000 accepted | fixed rate (~2×) in lossy mode | two-layer mode |
+| takum `bztx/formats.py` | Hunhold arXiv:2408.10594 Def. 1–2 | present | roundtrip 2^-23 (32b) / 2^-48 (64b), monotone | no arithmetic, no hardware path | keep as reference |
+| posit `bench/formats.py` | Posit Standard 2022, es=2 | present | earlier 15 tests | tapered only | keep |
+| HPC / GPU / quantum | conceptual in the v2 book | partial/absent | not run | no CUDA, no MPI, no device | blocked with a plan |
+
+## 3. Severity registry
+
+### Critical — fixed in this version
+| # | Issue | Detected by | Fix |
+|---|---|---|---|
+| C1 | BZT-FL / BZT-FY accepted corrupted streams (no integrity check): 1 280 of 1 528 single-byte mutations decoded silently | `bztx/security.py` | CRC32 over the payload, verified before decoding; 0 of 3 000 accepted after the fix |
+
+### High — fixed
+| # | Issue | Evidence | Fix |
+|---|---|---|---|
+| H1 | `bzt32_encode` not monotone as an unsigned key | `0.6 → 0xBECCCCCD`, `0.9 → 0xBDCCCCCD` | `bzt32_encode_ordered` / `decode_ordered`, same accuracy |
+| H2 | Lossless decoder could read past a truncated payload | 600 truncated prefixes | length check + checksum; all rejected |
+
+### High — open (documented, not fixed)
+| # | Issue | Evidence | Proposed fix |
+|---|---|---|---|
+| H3 | `ring.encode` raises on NaN/±Inf (`ValueError`, `OverflowError`) | M6 | typed `CodecError` or a NaR code; add to `bzt3` with tests |
+| H4 | Ring precision claim unreachable for `\|n\| ≥ 100`: `decode` returns a binary64 | M4: claimed 5e-16, `ulp(101)=1.4e-14` | `decode_pair() -> (n, d)`, or route through BZT-R32 |
+
+### Medium
+| # | Issue | Evidence | Proposed fix |
+|---|---|---|---|
+| M1 | Input contract unstated: `101 - 1e-15 == 101.0` in binary64 | M5 | `from_pair(n, d)`; state the contract in the README |
+| M2 | "A BZT-R code is 49 bits" ignores the nucleus width | M7 | state `\|n\| < 2^24` |
+| M3 | BZT-FY is fixed-rate; no tolerance knob | §6 | add a target-error mode (block size is the only knob today) |
+| M4 | Adaptive rules lose 47 % on integer-like blocks | `adaptive.json`, `steps` gap 0.526 | add a distinct-ratio / integer test to the rule table |
+
+### Low
+| # | Issue | Evidence | Proposed fix |
+|---|---|---|---|
+| L1 | `bzt_fl_lossless` ratio below 1 on random data (0.94×) | §6 | expected; document it |
+| L2 | PQ baseline undertrained (6 iterations) | recall 0.21 | increase iterations or drop the baseline |
+
+## 4. What was deliberately not changed
+
+The v2 editions (`v2-yadro-halqa/`, `bzt2/`, `bzt3/`) and the original `codecs/` are **not
+modified**. The new work lives in `bztx/` and references the old code by import. This keeps every
+published edition reproducible exactly as it was, which is what the master prompt asks for
+("eski versiyalarni saqlab, yangi versiyalarni alohida modulda ishlab chiq").
+
+
+
+---
+
+# BZT-X — Mathematical verification
+
+Every statement here is checked by `python3 -m bztx.mathcheck`; the raw records are in
+`bztx/results/mathcheck.json`. Checks are labelled M1–M13.
+
+## 1. Definitions
+
+```
+x ∈ [0,1]           value
+d = min(x, 1−x)     distance to the nearer boundary  ("hull distance")
+side = [x > 0.5]    which boundary
+code = (side << 31) | bits32(d)          BZT-R32
+x̂    = side ? 1 − f32(code & 2^31−1) : f32(code & 2^31−1)
+```
+
+For the v2 ring code: `n = floor(x)`, `f = x − n`, `d = 1 − f`, ring `k` with step `10^-(k+1)`,
+mantissa `m` with `p` decimal digits.
+
+## 2. Theorems
+
+### T1 — rounding bound (M11 PASS)
+`|x̂ − x| ≤ d·2^-25` and `|(1−x̂) − (1−x)| ≤ d·2^-25`.
+
+*Proof.* For `x ≤ ½`: `d = x`, no arithmetic before rounding. For `x > ½`: `d = 1 − x` is exact by
+Sterbenz (`½ ≤ x ≤ 1 ≤ 2x`). RNE into binary32: `|r − d| ≤ ulp(d)/2 ≤ d·2^-25`. Decode computes
+`1 − r`, exact by Sterbenz again (`r ≤ ½`). ∎
+
+Measured worst ratio `|x̂−x|/d = 2^-24.6` over 202 000 points.
+
+### T2 — bit-identity below ½ (M11, Theorem 2 in the whitepaper)
+For `x ∈ [0,½]` the code is the binary32 pattern of `x`. Therefore BZT-R32 cannot improve anything
+that a float32 store already does in that range. This is why the v2 drift claim is withdrawn.
+
+### T3 — no value format can match T1
+A 4-byte format storing `x` with `F` fraction bits has `ε_res ≈ 2^-F·x/d → ∞` as `d → 0`. The
+threshold table (below) is the measured form of this statement.
+
+### T4 — monotone key (M13 PASS)
+The original encoding is **not** monotone: `encode(0.6) = 0xBECCCCCD > encode(0.9) = 0xBDCCCCCD`.
+Storing `~bits32(d)` on the far side gives a strictly monotone uint32 key with identical accuracy
+(round-trip error 1.3e-8 on the sweep). Both takum32 and linear takum32 are monotone (checked).
+
+### T5 — ring bound is conditional (M4 CONDITIONAL)
+The ring claim `|x̂ − x| ≤ ½·10^-(p+k+1)` assumes the decoded value is not a single binary64.
+At `k = 8`, `p = 6` the bound is `5e-16`, while `ulp(101) = 1.4e-14`: the residual is below the
+representation before the codec does anything. Condition: `10^-(p+k+1) > ulp(n)/2`.
+
+## 3. Checks
+
+| ID | Claim | Method | Verdict |
+|---|---|---|---|
+| M1 | `x = n + f`, `n = floor(x)`, `0 ≤ f < 1` | 20 006 values incl. negatives, `-0.0`, `2^53` | PASS |
+| M2 | BODY error ≤ `0.5e-6` | 200 001 values in `[-100,100]` | PASS |
+| M3 | RING error ≤ `0.5·10^-(p+k+1)` for `\|n\| < 10` | 36 `(n,k)` combinations | PASS |
+| M4 | ring bound reachable for every nucleus | compare with `ulp(n+1)` | CONDITIONAL (fails from `n = 100`) |
+| M5 | the encoder can receive `101 − 1e-15` | binary64 evaluation | CONDITIONAL (input collapses) |
+| M6 | NaN/Inf handled | `ring.encode` | **FAIL** (`ValueError`/`OverflowError`) |
+| M7 | a BZT-R code is 49 bits | nucleus bit length | CONDITIONAL (needs `\|n\| < 2^24`) |
+| M8 | code order equals value order | `sort_key` + decode, 11 points | PASS |
+| M9 | BZT-30 exact on `[1e10,11e9)`, rejects outside | boundary + out-of-domain | PASS |
+| M10 | BZT-L lossless on `[0.5,1)`, rejects outside | 20 005 values, bitwise | PASS |
+| M11 | BZT-R32 bound `d·2^-25` | 202 000 points | PASS |
+| M12 | BZT-R32 keeps the residual where the ring interface loses it | 15 `(n,k)` pairs | PASS |
+| M13 | monotone key | 10 points across `[0,1]` | PASS (ordered variant) |
+
+9 PASS · 3 CONDITIONAL · 1 FAIL.
+
+## 4. Edge cases (§2 of the master prompt)
+
+| Case | Behaviour | Where |
+|---|---|---|
+| negative values | ring: `n` negative, `f ∈ [0,1)` — verified (M1) | `bzt3/ring.py` |
+| `-0.0` | encodes as 0; sign lost — documented | M1 |
+| zero | BZT-R32 → 0; ring → `(0,0,0,0)` | tests |
+| very large | ring needs `\|n\| < 2^24` for the 49-bit claim (M7) | M7 |
+| NaN | BZT-FL: bit-exact (payload preserved); ring: raises (M6); takum: NaR | M6, tests |
+| ±Inf | BZT-FL: bit-exact; BZT-R32: rejected (domain `[0,1]`); takum: `ll` overflow → max code | tests |
+| subnormals | BZT-R32: `d < 2^-126` becomes subnormal, bound becomes absolute `2^-150` | T1 caveat |
+| overflow/underflow | takum: `\|ℓ\| ≥ 255` saturates to max code / NaR | `bztx/formats.py` |
+| rounding | RNE everywhere; tie-to-even checked on carry propagation (takum carries into the characteristic) | tests |
+
+## 5. Complexity
+
+| Operation | Cost |
+|---|---|
+| BZT-R32 encode | 1 compare, 1 subtract (or copy), 1 cast to f32, 1 shift-or — O(1) per value |
+| BZT-R32 decode | 1 shift, 1 mask, 1 reinterpret, 1 subtract — O(1) per value |
+| BZT-FL lossless encode | O(n), branch per value, ≥ 1 byte per value |
+| BZT-FY lossy | O(n) + two passes per block (min/max) |
+| ring encode | O(1) amortised, ≤ 15 iterations of the ring search |
+| takum encode | O(1), ≤ 8 regime probes + ≤ 4 carry retries |
+
+## 6. Threshold table
+
+Measured with a 220-point log sweep (`d` from 0.5 down to 1e-17), median over 7 neighbouring
+points. See whitepaper §4. BZT-R32 and float64 agree; posit32/takum32 hit 1 % at `7.7e-8`;
+float32 at `2.1e-6`.
+
+## 7. What is not proven here
+
+* No bound is proven for BZT-FY's *rate* (only its error bound is proven: `(hi−lo)·2^-25`).
+* No bound is proven for the mixed-radix packing (that would need an rANS-style redundancy
+  argument; the literature value is `< log2(1 + 1/K)` for window `K`, arXiv:2612.05965).
+* No claim is made about arithmetic (add/mul) in BZT-R32: only storage is analysed.
+
+
+
+---
+
+# BZT-X — Technical proposals for Tesla, SpaceX, xAI, Neuralink
+
+> Status: **drafts written by the author**. No contact with any company has been made, no company
+> has evaluated or accepted anything, and nothing here is confidential. Numbers marked
+> "synthetic" were measured on data generated in this repository, not on company data.
+
+Template per company: problem → BZT answer → architecture → measurable gain → benchmark → risks
+→ demo → short proposal text.
+
+---
+
+## 1. SpaceX — telemetry downlink
+
+**Problem.** A satellite downlink is rate-limited and every extra byte costs power. Housekeeping
+channels are smooth but occasionally sit close to a limit (battery, thermal margin, propellant
+residual), where a small absolute error is a large *relative* error.
+
+**BZT answer.** Two codecs, chosen per channel by `bztx/adaptive.py`:
+* smooth channels → **BZT-FL** (lossless, Gorilla XOR) — nothing is lost, ratio 1.40× on synthetic
+  telemetry (vs 1.16× for zstd);
+* near-limit channels (margins, residuals) → **BZT-R32** — the relative error on `1−x` stays below
+  `2^-24` however close `x` gets to the limit (measured threshold: 1 % error only at `d = 3.6e-15`).
+
+**Architecture.**
+```
+channel → features (entropy, autocorr, sparsity) → codec choice (logged)
+        → block header (lo, hi, crc32) → downlink
+ground  → crc check → decode → residual check against limit
+```
+
+**Measurable gain (synthetic).** Lossless 1.40× on smooth telemetry; bounded lossy 1.99× at
+`9.5e-8` absolute error; margin channels keep `2^-24` relative accuracy at any proximity to the
+limit.
+
+**Benchmark to run next (not done).** Real housekeeping data (SatNOGS public API, NASA SPICE
+kernels for orbital position), with the limit-crossing events annotated. Until that exists, no
+claim is made about flight performance.
+
+**Risks.** (1) A fixed 4-byte codec loses to ZFP on sparse channels (6.27× vs 1.99× measured here).
+(2) Radiation-induced bit flips: mitigated by CRC32 (rejects, does not correct) — an ECC layer
+would be needed. (3) No flight-qualified implementation exists.
+
+**Demo.** `python3 -m bztx.compression` reproduces the table in whitepaper §6.
+
+---
+
+## 2. xAI — KV cache and confidence channels
+
+**Problem.** Long-context inference is bounded by KV-cache memory. Quantising K/V to 8 bits saves
+memory but corrupts exactly the quantity that decides an answer: the top softmax weight when it is
+already close to 1.
+
+**BZT answer.** **bzt16** (1 hull bit + bfloat16 of `d`, 2 bytes/value) as a middle point between
+float32 and int8, and **BZT-R32** (4 bytes) when the residual must survive to `1e-7`.
+
+**Measured (synthetic attention, 2 048 tokens × 64 dim, 32 queries).**
+
+| Variant | bits/value | output rel err | `1−p_max` rel err |
+|---|---|---|---|
+| float32 | 32 | 2.9e-08 | 1.0e-09 |
+| bzt32 | 32.1 | 5.2e-08 | 1.5e-09 |
+| bzt16 | 20 | 2.2e-03 | 7.8e-05 |
+| int8 | 8.1 | 8.1e-03 | 2.9e-04 |
+
+**Honest position.** No model was run. The deep-residual regime is not reachable with synthetic
+attention because the softmax saturates in float64 first. Perplexity, MMLU and token throughput
+are **not measured** and are not claimed. The next experiment is: compute the softmax *in* the
+reduced format on a small open model and measure perplexity delta at equal bytes.
+
+**Risks.** (1) 20 bits/value is worse than 8-bit int8 in bytes per point of error for diffuse
+attention. (2) Any KV scheme must be benchmarked on real long-context tasks before it is useful.
+
+---
+
+## 3. Tesla — sensor and vector memory
+
+**Problem.** On-vehicle storage and bandwidth for embeddings, LiDAR-adjacent pipelines and 3D
+vector memory; a distance is needed, not the coordinate.
+
+**BZT answer.** **bzt16** per 32-dimension block: the block range plus a hull code relative to that
+range, so the quantisation error is proportional to the block's own scale.
+
+**Measured (synthetic, 4 000 × 128-dim, 100 queries, cosine).**
+
+| Method | bits/dim | recall@10 |
+|---|---|---|
+| float32 | 32 | 1.000 |
+| bzt16 | 18 | 0.999 |
+| int8 per-dim | 8 | 0.988 |
+
+**Honest position.** bzt16 is a middle point; int8 is smaller for a slightly lower recall. The
+claim that survives is: *18 bits/dim with recall 0.999 on synthetic Gaussian vectors*. No GPS,
+LiDAR or robotics data was used; no coordinate error bound was measured on real maps.
+
+**Next.** Public GPS traces and LiDAR scans (KITTI-style) with a per-axis error budget; distance
+error separated from coordinate error, as the master prompt requires.
+
+---
+
+## 4. Neuralink — neural time series
+
+**Problem.** Multi-channel neural signals at high sample rates; compression must be lossless or
+have a medically defensible bound, and must never silently corrupt a sample.
+
+**BZT answer.** **BZT-FL** lossless (bit-exact, CRC32 verified — 0 of 3 000 corruptions accepted
+after the fix) with a **budgeted lossy** mode where the bound `(hi−lo)·2^-25` is computed and
+returned with the data.
+
+**Measured.** Lossless 1.40× on smooth synthetic signals; the bound is verified in tests
+(`test_lossy_bound_holds_on_negative_and_large`). No neural data was used.
+
+**Risks.** (1) Real spike trains are sparse and bursty — the measured sparse-case ratio (1.99×
+lossy, 3.18× lossless) is the relevant number, not the smooth one. (2) Any clinical use needs
+regulatory validation that a codec paper cannot provide.
+
+---
+
+## 5. One-paragraph proposal (reusable)
+
+> We have a 32-bit number format whose relative error on the distance to a limit does not degrade
+> as the value approaches that limit, with a published proof, a monotone key variant, and a
+> measured comparison against binary32/64, posit32 and takum32 on identical inputs
+> (`docs/en/BZT_X_WHITEPAPER.pdf`). On synthetic data it matches float64's accuracy on residuals at
+> half the width, is 3× better than float32 storage in a wide-accumulator pipeline, and is neutral
+> to slightly worse than ZFP or int8 on tasks where the boundary does not matter. We are looking
+> for a partner with real data and a real acceptance test; the codec, the tests and the negative
+> results are open.
+
+
+
+---
+
+# BZT-X — Prior art and novelty position
+
+> This is a **technical** prior-art survey written by the author. It is not a legal opinion, it
+> does not establish freedom to operate, and it does not predict patentability. A patent attorney
+> must review anything before filing.
+
+Sources were found through the arXiv API on 2026-12-23 and are cited by identifier. Google
+Scholar, IEEE Xplore, ACM DL, Springer, Nature, OpenReview and patent databases were **not**
+systematically searched (no access from this machine); that is the main gap in this survey.
+
+## 1. Number formats
+
+| Work | ID / date | Relationship to BZT |
+|---|---|---|
+| Posit arithmetic, standard 2022 | posit standard; hardware: SPADE 2601.17279 (2026-01), EULER-ADAS 2605.06875 (2026-05), FlexPosit 2609.04724 (2026-09) | tapered precision around 1; **measured here**: 1 % residual threshold 7.7e-8 |
+| Takum (logarithmic and linear) | Hunhold, 2408.10594 (2024-08, v4); SIMD 2503.14067 (2025-03); FFT/Arnoldi 2504.21197, 2504.21130 (2025-04) | the closest competitor; **measured here**: 7.7e-8, same as posit on residuals |
+| Tekum (balanced ternary) | 2512.10964 (2025-11) | ternary variant of the same tapered idea |
+| GoldenFloat | 2606.05017 (2026-06) | φ-derived static split, RTL generator, FPGA codec |
+| Variable Point | 2512.00186 (2025-11) | fixed-point-like, larger dynamic range |
+| WINT | 2607.09775 (2026-07) | configurable mantissa/exponent split |
+| bfloat16 / FP8 (E4M3, E5M2) | OCP / IEEE layouts | measured here as baselines |
+| MX / microscaling (MXFP4/6/8, NVFP4) | 2611.32873 (2026-11), 2612.32523 (2026-12), MxGemmini 2612.33574 (2026-12) | block scale + low-bit element; BZT's block mode is the same idea with a hull element |
+| LNS error analysis | 2401.17184 (2024-01) | the model for the kind of theorem BZT needed (T1 here) |
+| Unum / interval arithmetic | Gustafson, 2015– | the "ubit" idea is close to the hull idea in spirit; BZT drops the interval and keeps the distance |
+
+**Novelty that appears defensible:** encoding `d = min(x, 1−x)` explicitly, with a proven relative
+bound on the residual and a monotone-key variant, and the head-to-head measurement against
+takum32/posit32. Nothing was found in this search that encodes the hull distance as the primary
+quantity at 32 bits.
+
+## 2. Compression
+
+| Work | ID / date | Relationship |
+|---|---|---|
+| ZFP | library, used as a baseline here | block transform, error-bounded; beat BZT-FY on 4 of 7 synthetic sets |
+| SZ3 | cited in 2609.24294, 2611.32651 | prediction + quantisation + entropy coding |
+| EBCC v0.2 | 2510.22265 (2025-10) | two-layer (base + sparse residual) — the architecture BZT-FY lacks |
+| Alert-preserving lossy compression | 2611.32894 (2026-11) | correctness defined as "same alert states" — the right acceptance test for telemetry |
+| Gorilla XOR | Pelkonen et al., VLDB 2015 | BZT-FL's lossless scheme is this; cited, not claimed |
+| Blosc / zstd / LZ4 / LZMA | libraries | measured baselines |
+
+**Position:** BZT-FL is Gorilla-style; BZT-FY is block-range + hull. Neither is a new compression
+algorithm. The contribution is the element format and its bound, not the container.
+
+## 3. Coding theory
+
+| Work | ID / date | Relationship |
+|---|---|---|
+| rANS worst-case redundancy | 2612.05965 (2026-12) | gives the tool to bound BZT's mixed-radix packing; not yet applied |
+| Band-ESS (streaming enumerative coding) | 2208.07111 | enumerative coding with a streaming interface |
+| Set Shaping Theory | 2606.16746 (2026-06) | claims coding below the KT bound by expanding the sequence; **contested** — BZT must not be built on it |
+| LLM weight compression near Shannon | 2606.15789 (2026-06) | current practice for weight entropy coding |
+
+## 4. Low-precision numerics
+
+| Work | ID / date | Relationship |
+|---|---|---|
+| Stochastic rounding exact in expectation | 2612.34793 (2026-12-21) | measured here as a counter-test; reaches the same order as BZT storage |
+| "A wider state, not wider arithmetic" | 2611.05365 (2026-11) | explains why the drift claim fails; measured here |
+| Just enough accuracy for iterative refinement | 2612.31671 (2026-12) | precision selection per operation |
+| FastTwoSum conditions | 2601.17198 (2026-01) | error-free transformations |
+| Rigorous LNS analysis | 2401.17184 (2024-01) | template for T1 |
+
+## 5. Vector and memory
+
+| Work | ID / date | Relationship |
+|---|---|---|
+| RaBitQ | not implemented here (**blocked**) | binary quantisation + rotation; would be the fair ANN baseline |
+| Codec-Gauge (KV cache) | 2607.20538 (2026-07) | learned gauge before compression |
+| KIVI / KVQuant / PagedAttention | cited in the master prompt; not run here | no model available in this environment |
+
+## 6. Summary table
+
+| BZT piece | New? | Closest prior art | Evidence in this repo |
+|---|---|---|---|
+| hull encoding of `1−x` | **yes, in this form** | posit/takum taper | T6 table, M11 |
+| residual bound | new proof, standard technique | LNS analysis 2401.17184 | T1 |
+| monotone key | new variant | IEEE-754 sortable keys | M13 |
+| ring ladder | not new | LNS / subnormal ladder | M4, M5 |
+| mixed-radix packing | **not new** | enumerative coding / rANS | §3 prior art |
+| block range | not new | MX | §6 compression |
+| two-layer residual | not new, **not implemented** | EBCC, ZFP | — |
+| "no information loss" | **not supported** for `\|n\|` large | — | M4, M5, M12 |

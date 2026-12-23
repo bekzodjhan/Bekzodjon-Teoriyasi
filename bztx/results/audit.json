@@ -1,0 +1,163 @@
+{
+  "files_by_kind": {
+    "Markdown": 88,
+    "Python": 80,
+    "C++": 3,
+    "Shell": 6,
+    "C": 1
+  },
+  "lines_by_kind": {
+    "Markdown": 12010,
+    "Python": 12414,
+    "C++": 868,
+    "Shell": 380,
+    "C": 50
+  },
+  "total_files": 178,
+  "total_lines": 25722,
+  "tests": {
+    "test_files": 10,
+    "test_functions": 103,
+    "paths": [
+      "bench/test_formats.py",
+      "bztx/countertests.py",
+      "bztx/tests/test_bztx.py",
+      "codecs/test_bzt_qhcp.py",
+      "codecs/test_codecs.py",
+      "experiments/exchange_test.py",
+      "glyph/test_ygoabt.py",
+      "impl/tests/conftest.py",
+      "impl/tests/test_bcodec.py",
+      "v2-yadro-halqa/tests/test_bzt3.py"
+    ]
+  },
+  "key_hashes": {
+    "codecs/bztl.py": "9199c968697fe330",
+    "codecs/bzt30.py": "bb98697cca7789a0",
+    "v2-yadro-halqa/bzt3/ring.py": "fcd3c9fc8a48d92f",
+    "v2-yadro-halqa/bzt2/band.py": "496e9d32b869c146",
+    "bench/formats.py": "8b2b7b47794b112e",
+    "bztx/formats.py": "7280c06754726dad",
+    "bztx/bzt_float.py": "4f05681e205499a0"
+  },
+  "components": [
+    {
+      "component": "BZT-L (codecs/bztl.py)",
+      "math": "1-x in 53-bit integer, [0.5,1)",
+      "code": "present",
+      "test": "M9/M10 PASS",
+      "gap": "domain is a single binade; no NaN/Inf contract",
+      "severity": "Low"
+    },
+    {
+      "component": "BZT-30 (codecs/bzt30.py)",
+      "math": "30-bit pack of [1e10,11e9)",
+      "code": "present",
+      "test": "M9 PASS",
+      "gap": "domain is one decade; sign/zero handled by rejection",
+      "severity": "Low"
+    },
+    {
+      "component": "BZT-R (v2-yadro-halqa/bzt3)",
+      "math": "nucleus + ring k, 10^-k step",
+      "code": "present",
+      "test": "M1-M8 PASS/FAIL",
+      "gap": "no NaN/Inf path (M6 FAIL); ring bound unreachable for |n|>1 (M4); nucleus width not in the bit count (M7)",
+      "severity": "High"
+    },
+    {
+      "component": "BZT-R32 (bench/formats.py)",
+      "math": "1 hull bit + binary32 of d",
+      "code": "present",
+      "test": "M11/M12 PASS/PASS",
+      "gap": "domain [0,1] only; needs a block range outside it",
+      "severity": "Medium"
+    },
+    {
+      "component": "BZT-Float (bztx/bzt_float.py)",
+      "math": "Gorilla XOR / block range + hull",
+      "code": "present",
+      "test": "fuzz 0 accepted of 1528",
+      "gap": "lossy rate is fixed at ~2x; no variable-rate knob",
+      "severity": "Medium"
+    },
+    {
+      "component": "takum (bztx/formats.py)",
+      "math": "Hunhold 2408.10594 Def. 1-2",
+      "code": "present",
+      "test": "roundtrip 2^-23 / 2^-48, monotone",
+      "gap": "scalar reference only; no arithmetic (add/mul)",
+      "severity": "Medium"
+    },
+    {
+      "component": "HPC/GPU/kvant modules",
+      "math": "conceptual in the v2 book",
+      "code": "partial",
+      "test": "not run here",
+      "gap": "no CUDA build, no MPI run, no quantum device",
+      "severity": "Bloqed"
+    }
+  ],
+  "largest": [
+    {
+      "path": "docs/en/BZT_X_FULL.md",
+      "kind": "Markdown",
+      "lines": 825,
+      "sha256": "72cac23820ff966d"
+    },
+    {
+      "path": "hpc/bzt_hpc.cpp",
+      "kind": "C++",
+      "lines": 781,
+      "sha256": "78c37f6ed4ff61eb"
+    },
+    {
+      "path": "glyph/ygoabt.py",
+      "kind": "Python",
+      "lines": 469,
+      "sha256": "d3ced5dac07c07c2"
+    },
+    {
+      "path": "v2-yadro-halqa/figures/make_figures.py",
+      "kind": "Python",
+      "lines": 464,
+      "sha256": "03c48c81f479ef47"
+    },
+    {
+      "path": "experiments/strategy_lab.py",
+      "kind": "Python",
+      "lines": 460,
+      "sha256": "1610bcff29cf4975"
+    },
+    {
+      "path": "glyph/poster.py",
+      "kind": "Python",
+      "lines": 460,
+      "sha256": "cb46a9eaeb1a38d2"
+    },
+    {
+      "path": "docs/en/BZT_X_WHITEPAPER.md",
+      "kind": "Markdown",
+      "lines": 400,
+      "sha256": "6dbcb0222f61cffd"
+    },
+    {
+      "path": "docs/en/BZT_R32_BENCHMARK.md",
+      "kind": "Markdown",
+      "lines": 396,
+      "sha256": "ad3ad44092984f32"
+    },
+    {
+      "path": "bench/tasks.py",
+      "kind": "Python",
+      "lines": 388,
+      "sha256": "b0ceb2ebdc0e8017"
+    },
+    {
+      "path": "experiments/portfolio_lab.py",
+      "kind": "Python",
+      "lines": 368,
+      "sha256": "b179cc72f5853e7c"
+    }
+  ]
+}

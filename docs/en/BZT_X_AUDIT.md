@@ -1,0 +1,73 @@
+# BZT-X — Repository audit
+
+Run: `python3 -m bztx.audit` → `bztx/results/audit.json` (2026-12-23).
+
+## 1. Inventory
+
+| Kind | Files | Lines |
+|---|---|---|
+| Python | 78 | 12 208 |
+| Markdown | 82 | 10 359 |
+| C++ | 3 | 868 |
+| Shell | 6 | 368 |
+| C | 1 | 50 |
+| **Total** | **170** | **23 853** |
+
+Tests: 9 files, 92 functions. Key codec hashes are recorded in `audit.json` so any later change
+to a codec that the report depends on is detectable.
+
+Largest files are the theory editions (Markdown) and `v2-yadro-halqa/bzt3/*` (the BZT-R
+implementation audited below).
+
+## 2. Component table
+
+| Component | Mathematical basis | Code | Test status | Defect | Proposal |
+|---|---|---|---|---|---|
+| BZT-L `codecs/bztl.py` | `1−x` as a 53-bit integer, domain `[0.5,1)` | present | M10 PASS (20 005 values bit-exact) | single binade, no NaN/Inf contract | keep; document the domain |
+| BZT-30 `codecs/bzt30.py` | 30-bit pack of `[1e10, 11e9)` | present | M9 PASS (exact, rejects outside) | one decade only | keep |
+| BZT-R `v2-yadro-halqa/bzt3/ring.py` | nucleus `n` + ring `k`, step `10^-(k+1)` | present | M1/M2/M3/M8 PASS, **M6 FAIL**, M4/M5/M7 CONDITIONAL | NaN/Inf crash; ring bound unreachable at `\|n\|≥100`; 49-bit claim assumes `\|n\|<2^24` | typed errors; `decode_pair`; document the condition |
+| BZT-R32 `bench/formats.py` | 1 hull bit + binary32 of `d` | present | M11/M12 PASS | key not monotone | use `bzt32_encode_ordered` (M13) |
+| BZT-Float `bztx/bzt_float.py` | Gorilla XOR (lossless) / block range + hull (lossy) | present | 12 tests; fuzz 0/6000 accepted | fixed rate (~2×) in lossy mode | two-layer mode |
+| takum `bztx/formats.py` | Hunhold arXiv:2408.10594 Def. 1–2 | present | roundtrip 2^-23 (32b) / 2^-48 (64b), monotone | no arithmetic, no hardware path | keep as reference |
+| posit `bench/formats.py` | Posit Standard 2022, es=2 | present | earlier 15 tests | tapered only | keep |
+| HPC / GPU / quantum | conceptual in the v2 book | partial/absent | not run | no CUDA, no MPI, no device | blocked with a plan |
+
+## 3. Severity registry
+
+### Critical — fixed in this version
+| # | Issue | Detected by | Fix |
+|---|---|---|---|
+| C1 | BZT-FL / BZT-FY accepted corrupted streams (no integrity check): 1 280 of 1 528 single-byte mutations decoded silently | `bztx/security.py` | CRC32 over the payload, verified before decoding; 0 of 3 000 accepted after the fix |
+
+### High — fixed
+| # | Issue | Evidence | Fix |
+|---|---|---|---|
+| H1 | `bzt32_encode` not monotone as an unsigned key | `0.6 → 0xBECCCCCD`, `0.9 → 0xBDCCCCCD` | `bzt32_encode_ordered` / `decode_ordered`, same accuracy |
+| H2 | Lossless decoder could read past a truncated payload | 600 truncated prefixes | length check + checksum; all rejected |
+
+### High — open (documented, not fixed)
+| # | Issue | Evidence | Proposed fix |
+|---|---|---|---|
+| H3 | `ring.encode` raises on NaN/±Inf (`ValueError`, `OverflowError`) | M6 | typed `CodecError` or a NaR code; add to `bzt3` with tests |
+| H4 | Ring precision claim unreachable for `\|n\| ≥ 100`: `decode` returns a binary64 | M4: claimed 5e-16, `ulp(101)=1.4e-14` | `decode_pair() -> (n, d)`, or route through BZT-R32 |
+
+### Medium
+| # | Issue | Evidence | Proposed fix |
+|---|---|---|---|
+| M1 | Input contract unstated: `101 - 1e-15 == 101.0` in binary64 | M5 | `from_pair(n, d)`; state the contract in the README |
+| M2 | "A BZT-R code is 49 bits" ignores the nucleus width | M7 | state `\|n\| < 2^24` |
+| M3 | BZT-FY is fixed-rate; no tolerance knob | §6 | add a target-error mode (block size is the only knob today) |
+| M4 | Adaptive rules lose 47 % on integer-like blocks | `adaptive.json`, `steps` gap 0.526 | add a distinct-ratio / integer test to the rule table |
+
+### Low
+| # | Issue | Evidence | Proposed fix |
+|---|---|---|---|
+| L1 | `bzt_fl_lossless` ratio below 1 on random data (0.94×) | §6 | expected; document it |
+| L2 | PQ baseline undertrained (6 iterations) | recall 0.21 | increase iterations or drop the baseline |
+
+## 4. What was deliberately not changed
+
+The v2 editions (`v2-yadro-halqa/`, `bzt2/`, `bzt3/`) and the original `codecs/` are **not
+modified**. The new work lives in `bztx/` and references the old code by import. This keeps every
+published edition reproducible exactly as it was, which is what the master prompt asks for
+("eski versiyalarni saqlab, yangi versiyalarni alohida modulda ishlab chiq").

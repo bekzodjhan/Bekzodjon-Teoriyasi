@@ -1,0 +1,492 @@
+{
+  "telemetry": {
+    "bzt_fy_lossy": {
+      "bytes": 401597,
+      "ratio": 1.9920467533373007,
+      "max_abs_err": 9.507675713393837e-08,
+      "bound": 1.9023642286179385e-07,
+      "bound_holds": true,
+      "enc_mb_s": 1299.2285768938323,
+      "exact": false
+    },
+    "zfp_lossy_same_err": {
+      "bytes": 384856,
+      "ratio": 2.0786995655517906,
+      "max_abs_err": 2.92484401143156e-08,
+      "exact": false
+    },
+    "zfp_lossless": {
+      "bytes": 672368,
+      "ratio": 1.189824619851034,
+      "exact": true
+    },
+    "bzt_fl_lossless": {
+      "bytes": 570736,
+      "ratio": 1.4016988590171287,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 5.821487195061988,
+      "dec_mb_s": 7.223613986611595
+    },
+    "lzma_raw": {
+      "bytes": 485908,
+      "ratio": 1.6464021995933387,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 4.996919430504442,
+      "dec_mb_s": 55.231263671021686
+    },
+    "zlib_raw": {
+      "bytes": 588832,
+      "ratio": 1.358621814031846,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 18.538619189307866,
+      "dec_mb_s": 297.33918634964334
+    },
+    "zstd_raw": {
+      "bytes": 692258,
+      "ratio": 1.1556385047193387,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 634.6134019478899,
+      "dec_mb_s": 1421.413610394921
+    },
+    "lz4_raw": {
+      "bytes": 803142,
+      "ratio": 0.9960878649105638,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 9502.316594274385,
+      "dec_mb_s": 27884.27723236703
+    },
+    "blosc_bitshuffle": {
+      "bytes": 652938,
+      "ratio": 1.2252311858093725,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 218.39723706481755,
+      "dec_mb_s": 1073.7822586131758
+    }
+  },
+  "orbit": {
+    "bzt_fy_lossy": {
+      "bytes": 1204717,
+      "ratio": 1.9921691152361924,
+      "max_abs_err": 3.137511498607637e-06,
+      "bound": 0.0002086162567138672,
+      "bound_holds": true,
+      "enc_mb_s": 1326.1720038550206,
+      "exact": false
+    },
+    "zfp_lossy_same_err": {
+      "bytes": 1412512,
+      "ratio": 1.699100609410752,
+      "max_abs_err": 1.140771018981468e-06,
+      "exact": false
+    },
+    "zfp_lossless": {
+      "bytes": 2462520,
+      "ratio": 0.9746113737147313,
+      "exact": false
+    },
+    "bzt_fl_lossless": {
+      "bytes": 2399977,
+      "ratio": 1.0000095834251745,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 5.893426429506873,
+      "dec_mb_s": 7.246206902178248
+    },
+    "lzma_raw": {
+      "bytes": 1519796,
+      "ratio": 1.5791593082229458,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 4.513319420504418,
+      "dec_mb_s": 54.81856436475221
+    },
+    "zlib_raw": {
+      "bytes": 1814204,
+      "ratio": 1.3228942279920008,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 23.37809612208049,
+      "dec_mb_s": 292.78254425018963
+    },
+    "zstd_raw": {
+      "bytes": 2035025,
+      "ratio": 1.1793466910725912,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 132.00194700224498,
+      "dec_mb_s": 1112.8318804065839
+    },
+    "lz4_raw": {
+      "bytes": 2405703,
+      "ratio": 0.9976293831782227,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 5782.017904710373,
+      "dec_mb_s": 28021.01663036758
+    },
+    "blosc_bitshuffle": {
+      "bytes": 2203312,
+      "ratio": 1.0892692455721205,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 1026.8433990777614,
+      "dec_mb_s": 1468.5276192611568
+    }
+  },
+  "random": {
+    "bzt_fy_lossy": {
+      "bytes": 401597,
+      "ratio": 1.9920467533373007,
+      "max_abs_err": 1.1842776548309786e-07,
+      "bound": 2.370290188935063e-07,
+      "bound_holds": true,
+      "enc_mb_s": 876.6931193234971,
+      "exact": false
+    },
+    "zfp_lossy_same_err": {
+      "bytes": 384328,
+      "ratio": 2.081555338148665,
+      "max_abs_err": 3.566663031584483e-08,
+      "exact": false
+    },
+    "zfp_lossless": {
+      "bytes": 822688,
+      "ratio": 0.97242210898907,
+      "exact": false
+    },
+    "bzt_fl_lossless": {
+      "bytes": 853448,
+      "ratio": 0.9373740403633262,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 5.871380410539653,
+      "dec_mb_s": 7.094503729019072
+    },
+    "lzma_raw": {
+      "bytes": 756272,
+      "ratio": 1.0578204667103899,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 4.908663937791454,
+      "dec_mb_s": 41.912597567292615
+    },
+    "zlib_raw": {
+      "bytes": 768599,
+      "ratio": 1.0408548540916656,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 34.0610621192325,
+      "dec_mb_s": 268.7603095256896
+    },
+    "zstd_raw": {
+      "bytes": 766808,
+      "ratio": 1.0432859333757603,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 807.1595045392423,
+      "dec_mb_s": 1328.1094364324142
+    },
+    "lz4_raw": {
+      "bytes": 803143,
+      "ratio": 0.9960866246733148,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 9420.631124853446,
+      "dec_mb_s": 30030.027737565186
+    },
+    "blosc_bitshuffle": {
+      "bytes": 765012,
+      "ratio": 1.045735230297041,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 1035.4780678938885,
+      "dec_mb_s": 1827.443624502218
+    }
+  },
+  "weights": {
+    "bzt_fy_lossy": {
+      "bytes": 401597,
+      "ratio": 1.9920467533373007,
+      "max_abs_err": 2.524256713376527e-09,
+      "bound": 5.069375038146973e-09,
+      "bound_holds": true,
+      "enc_mb_s": 879.072582697289,
+      "exact": false
+    },
+    "zfp_lossy_same_err": {
+      "bytes": 376328,
+      "ratio": 2.12580514870007,
+      "max_abs_err": 1.096911728115657e-09,
+      "exact": false
+    },
+    "zfp_lossless": {
+      "bytes": 822656,
+      "ratio": 0.9724599346506924,
+      "exact": false
+    },
+    "bzt_fl_lossless": {
+      "bytes": 843495,
+      "ratio": 0.9484347862168715,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 5.802034902704021,
+      "dec_mb_s": 7.1505095285232345
+    },
+    "lzma_raw": {
+      "bytes": 147184,
+      "ratio": 5.435373410153278,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 3.744456601223334,
+      "dec_mb_s": 162.97361652040937
+    },
+    "zlib_raw": {
+      "bytes": 199921,
+      "ratio": 4.001580624346617,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 23.335079284820896,
+      "dec_mb_s": 624.5511048922119
+    },
+    "zstd_raw": {
+      "bytes": 215268,
+      "ratio": 3.716297824107624,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 102.88211380757274,
+      "dec_mb_s": 1100.6079433483694
+    },
+    "lz4_raw": {
+      "bytes": 376474,
+      "ratio": 2.1249807423620224,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 494.3917426813473,
+      "dec_mb_s": 3365.1620978715905
+    },
+    "blosc_bitshuffle": {
+      "bytes": 732105,
+      "ratio": 1.0927394294534254,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 798.8496597739276,
+      "dec_mb_s": 1070.3486723718488
+    }
+  },
+  "sparse": {
+    "bzt_fy_lossy": {
+      "bytes": 401597,
+      "ratio": 1.9920467533373007,
+      "max_abs_err": 1.0041917689052049e-07,
+      "bound": 2.0142068306808734e-07,
+      "bound_holds": true,
+      "enc_mb_s": 1231.1290903926624,
+      "exact": false
+    },
+    "zfp_lossy_same_err": {
+      "bytes": 127680,
+      "ratio": 6.265664160401003,
+      "max_abs_err": 3.3527612686157227e-08,
+      "exact": false
+    },
+    "zfp_lossless": {
+      "bytes": 283152,
+      "ratio": 2.825337627846528,
+      "exact": false
+    },
+    "bzt_fl_lossless": {
+      "bytes": 251720,
+      "ratio": 3.178134435086604,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 8.928576510471093,
+      "dec_mb_s": 23.329287647111382
+    },
+    "lzma_raw": {
+      "bytes": 88540,
+      "ratio": 9.03546419697312,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 6.123532876016832,
+      "dec_mb_s": 311.4888784223689
+    },
+    "zlib_raw": {
+      "bytes": 97121,
+      "ratio": 8.23714747582912,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 143.27519941061362,
+      "dec_mb_s": 735.0914273086873
+    },
+    "zstd_raw": {
+      "bytes": 94609,
+      "ratio": 8.45585515120126,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 221.27810224085331,
+      "dec_mb_s": 3901.1069651851794
+    },
+    "lz4_raw": {
+      "bytes": 114281,
+      "ratio": 7.0002887619114285,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 1384.3225508391959,
+      "dec_mb_s": 5035.880453245516
+    },
+    "blosc_bitshuffle": {
+      "bytes": 163548,
+      "ratio": 4.8915303152591285,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 77.72295070849518,
+      "dec_mb_s": 1294.812662933728
+    }
+  },
+  "gps": {
+    "bzt_fy_lossy": {
+      "bytes": 803165,
+      "ratio": 1.992118680470389,
+      "max_abs_err": 4.0758152408670867e-10,
+      "bound": 8.357807551028487e-07,
+      "bound_holds": true,
+      "enc_mb_s": 1371.0838430052404,
+      "exact": false
+    },
+    "zfp_lossy_same_err": {
+      "bytes": 1112512,
+      "ratio": 1.438186734165564,
+      "max_abs_err": 1.4057377484277822e-10,
+      "exact": false
+    },
+    "zfp_lossless": {
+      "bytes": 1637520,
+      "ratio": 0.9770873027505007,
+      "exact": true
+    },
+    "bzt_fl_lossless": {
+      "bytes": 1599199,
+      "ratio": 1.0005008757509228,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 5.827972451742989,
+      "dec_mb_s": 7.204236368266852
+    },
+    "lzma_raw": {
+      "bytes": 1003664,
+      "ratio": 1.5941590014188014,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 3.852394864692167,
+      "dec_mb_s": 53.20454286939267
+    },
+    "zlib_raw": {
+      "bytes": 1158415,
+      "ratio": 1.3811975846307238,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 14.033252440844201,
+      "dec_mb_s": 301.1708015796205
+    },
+    "zstd_raw": {
+      "bytes": 1293344,
+      "ratio": 1.237103199148873,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 81.96738105672412,
+      "dec_mb_s": 881.8147738791582
+    },
+    "lz4_raw": {
+      "bytes": 1606170,
+      "ratio": 0.9961585635393514,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 4156.168006659777,
+      "dec_mb_s": 29822.925783226645
+    },
+    "blosc_bitshuffle": {
+      "bytes": 1376043,
+      "ratio": 1.1627543616006186,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 406.50406493979983,
+      "dec_mb_s": 1390.3975642363837
+    }
+  },
+  "counter": {
+    "bzt_fy_lossy": {
+      "bytes": 401597,
+      "ratio": 1.9920467533373007,
+      "max_abs_err": 0.00015228986740112305,
+      "bound": 0.00030490756034851074,
+      "bound_holds": true,
+      "enc_mb_s": 1302.168116920788,
+      "exact": false
+    },
+    "zfp_lossy_same_err": {
+      "bytes": 325808,
+      "ratio": 2.455433875165742,
+      "max_abs_err": 0.0,
+      "exact": false
+    },
+    "zfp_lossless": {
+      "bytes": 588768,
+      "ratio": 1.3587694983423013,
+      "exact": true
+    },
+    "bzt_fl_lossless": {
+      "bytes": 221146,
+      "ratio": 3.6175196476535865,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 4.549799138249813,
+      "dec_mb_s": 7.376143555088039
+    },
+    "lzma_raw": {
+      "bytes": 26252,
+      "ratio": 30.473868657626085,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 3.728103137688817,
+      "dec_mb_s": 195.79481660581408
+    },
+    "zlib_raw": {
+      "bytes": 148554,
+      "ratio": 5.385247115527013,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 19.505220814124836,
+      "dec_mb_s": 578.4066341313613
+    },
+    "zstd_raw": {
+      "bytes": 122646,
+      "ratio": 6.522838086851589,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 206.95471304230242,
+      "dec_mb_s": 765.9827100518866
+    },
+    "lz4_raw": {
+      "bytes": 421205,
+      "ratio": 1.8993126862216736,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 828.4746723247787,
+      "dec_mb_s": 921.1389937679553
+    },
+    "blosc_bitshuffle": {
+      "bytes": 6407,
+      "ratio": 124.86343062275635,
+      "exact": true,
+      "max_abs_err": 0.0,
+      "enc_mb_s": 740.3911096903653,
+      "dec_mb_s": 1648.3969314864667
+    }
+  }
+}

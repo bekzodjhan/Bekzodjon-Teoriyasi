@@ -303,3 +303,38 @@ bayt** (Shennon). Undan kichraytirish mumkin emas:
 Batafsil: [`docs/03-matematik-asos.md`](docs/03-matematik-asos.md),
 [`docs/08-mavjud-algoritmlar.md`](docs/08-mavjud-algoritmlar.md),
 [`docs/09-trillion.md`](docs/09-trillion.md).
+
+## BZT-X — verified module set (v1.0)
+
+`bztx/` is the verified layer: every claim below is produced by code in this repository and
+stored in `bztx/results/*.json`. Start with the report:
+
+- **`docs/en/BZT_X_FULL.pdf`** — whitepaper, audit, mathematics, company proposals, prior art (16 pages)
+- `docs/en/BZT_X_WHITEPAPER.md` — what was measured, including what did **not** work
+- `docs/en/BZT_X_AUDIT.md` — repository inventory, defect registry with severities
+- `docs/en/BZT_X_MATH.md` — theorems, proofs, 13 machine checks
+- `docs/en/BZT_X_PROPOSALS.md` — Tesla / SpaceX / xAI / Neuralink drafts (no company contact)
+- `docs/en/BZT_X_PRIOR_ART.md` — prior art with arXiv identifiers
+- `docs/en/bztx-v1.0.zip` — code + results + documents in one archive
+
+```bash
+python3 -m pytest bztx/tests -q      # 12 tests
+python3 -m bztx.run_all --quick      # audit, math, thresholds, counter-tests, fuzz (~11 s)
+python3 -m bztx.run_all              # + compression, vector, memory, adaptive (~31 s)
+```
+
+Headline, measured (4-byte formats, residual `d = 1-x`):
+
+| format | 1 % error at | 10 % | 100 % |
+|---|---|---|---|
+| BZT-R32 | 3.6e-15 | 4.2e-16 | 4.9e-17 |
+| float64 (8 B) | 3.6e-15 | 4.2e-16 | 4.9e-17 |
+| posit32 | 7.7e-08 | 1.7e-08 | 1.7e-09 |
+| takum32 (arXiv:2408.10594) | 7.7e-08 | 1.7e-08 | 1.7e-09 |
+| float32 | 2.1e-06 | 1.6e-07 | 2.9e-08 |
+
+What did **not** survive: the `10^9x` accumulation claim (≈3x in a realistic pipeline, and
+stochastic rounding reaches the same order), the drift claim (bit-identical to float32 below ½),
+and BZT-FY does not beat ZFP or int8 where the boundary is irrelevant. Three defects were found
+and fixed (missing checksum, non-monotone key, takum carry across zero); one is open (NaN/Inf in
+`bzt3/ring.py`). See `docs/en/BZT_X_AUDIT.md`.

@@ -24,10 +24,15 @@ jobs:
       - name: Python paketlari
         run: |
           python3 -m pip install --upgrade pip
-          python3 -m pip install pillow pytest numpy
+          python3 -m pip install pillow pytest numpy numcodecs zfpy matplotlib
 
       - name: Tekshiruv (testlar + belgi + C++ + bayt)
         run: ./verify.sh
+
+      - name: BZT-X (P0 to'plami)
+        run: |
+          python3 -m bztx.run_all --quick
+          python3 -c "import json;d=json.load(open('bztx/results/mathcheck.json'));print(len(d),'tekshiruv');print([r['id'] for r in d if r['verdict']=='FAIL'])"
 
       - name: Kodek smoke-test
         run: |

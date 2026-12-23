@@ -1,0 +1,372 @@
+[
+  {
+    "id": "M1",
+    "claim": "x = n + f, n = floor(x), 0 <= f < 1",
+    "method": "20011 values, |x| up to 2^53, negatives and -0.0",
+    "verdict": "PASS",
+    "evidence": "identity error 0.000e+00, f outside [0,1) in 0 cases",
+    "severity": "\u2014",
+    "fix": ""
+  },
+  {
+    "id": "M2",
+    "claim": "BODY: absolute error <= 0.5e-6",
+    "method": "200 001 values in [-100,100], BODY mode only",
+    "verdict": "PASS",
+    "evidence": "max error 1.776e-14, bound 5.000e-07, violations 0",
+    "severity": "\u2014",
+    "fix": ""
+  },
+  {
+    "id": "M3",
+    "claim": "RING: absolute error <= 0.5*10^-(p+k+1) for |n| < 10",
+    "method": "36 (n, ring) combinations, n in 0..9, k in 0..8",
+    "verdict": "PASS",
+    "evidence": "worst err/bound = 0.000; violations: []",
+    "severity": "\u2014",
+    "fix": ""
+  },
+  {
+    "id": "M4",
+    "claim": "RING precision is achievable for every nucleus size",
+    "method": "compare claimed bound with ulp(n+1) for k=8",
+    "verdict": "CONDITIONAL",
+    "evidence": {
+      "rows": [
+        {
+          "n": 0,
+          "k": 8,
+          "claimed_bound": 5e-16,
+          "ulp_of_nucleus": 2.220446049250313e-16,
+          "achievable": true
+        },
+        {
+          "n": 1,
+          "k": 8,
+          "claimed_bound": 5e-16,
+          "ulp_of_nucleus": 4.440892098500626e-16,
+          "achievable": true
+        },
+        {
+          "n": 100,
+          "k": 8,
+          "claimed_bound": 5e-16,
+          "ulp_of_nucleus": 1.4210854715202004e-14,
+          "achievable": false
+        },
+        {
+          "n": 1000000,
+          "k": 8,
+          "claimed_bound": 5e-16,
+          "ulp_of_nucleus": 1.1641532182693481e-10,
+          "achievable": false
+        },
+        {
+          "n": 1000000000,
+          "k": 8,
+          "claimed_bound": 5e-16,
+          "ulp_of_nucleus": 1.1920928955078125e-07,
+          "achievable": false
+        },
+        {
+          "n": 1000000000000,
+          "k": 8,
+          "claimed_bound": 5e-16,
+          "ulp_of_nucleus": 0.0001220703125,
+          "achievable": false
+        }
+      ],
+      "first_failing_nucleus": 100,
+      "note": "decode() materialises a binary64, so the residual is lost once 10^-(p+k+1) < ulp(n)/2; the code itself still holds the bits"
+    },
+    "severity": "High",
+    "fix": "document the condition |n| < 2^53 * 10^-(p+k+1), or expose decode_pair() -> (n, d) instead of a single float64, or use BZT-R32 which stores d in its own word"
+  },
+  {
+    "id": "M5",
+    "claim": "BZT-R can encode a value 1e-15 below an integer",
+    "method": "evaluate 101 - 1e-15 in binary64 and feed it to ring.encode",
+    "verdict": "CONDITIONAL",
+    "evidence": {
+      "input_equals_101": true,
+      "note": "the residual must arrive as a decimal string or a pair; the README claim is valid for |n| small (it was measured at n=0)"
+    },
+    "severity": "Medium",
+    "fix": "state the input contract explicitly; add a from_pair(n, d) constructor"
+  },
+  {
+    "id": "M6",
+    "claim": "the encoder handles NaN and infinity",
+    "method": "ring.encode(nan/inf/-inf)",
+    "verdict": "FAIL",
+    "evidence": {
+      "nan": "ValueError: cannot convert float NaN to integer",
+      "inf": "OverflowError: cannot convert float infinity to integer",
+      "-inf": "OverflowError: cannot convert float infinity to integer"
+    },
+    "severity": "High",
+    "fix": "raise a typed CodecError (or map to a NaR code) instead of leaking ValueError/OverflowError"
+  },
+  {
+    "id": "M7",
+    "claim": "a BZT-R code is 49 bits",
+    "method": "ring.bits() vs nucleus bit length",
+    "verdict": "CONDITIONAL",
+    "evidence": {
+      "claimed_bits": 49,
+      "formula": 49,
+      "nucleus_requirement": [
+        {
+          "n": 16777216,
+          "nucleus_bits_needed": 25
+        },
+        {
+          "n": 1073741824,
+          "nucleus_bits_needed": 31
+        },
+        {
+          "n": 1099511627776,
+          "nucleus_bits_needed": 41
+        }
+      ]
+    },
+    "severity": "Medium",
+    "fix": "state 'for |n| < 2^24'; otherwise the code grows with the nucleus"
+  },
+  {
+    "id": "M8",
+    "claim": "code order equals value order",
+    "method": "sort_key and decode on a monotone sample incl. ring boundaries",
+    "verdict": "PASS",
+    "evidence": {
+      "sort_key_monotone": true,
+      "decoded_monotone": true
+    },
+    "severity": "\u2014",
+    "fix": ""
+  },
+  {
+    "id": "M9",
+    "claim": "BZT-30 is exact on [1e10, 11e9) and rejects other values",
+    "method": "encode/decode boundary values + out-of-domain inputs",
+    "verdict": "PASS",
+    "evidence": {
+      "roundtrip_exact": true,
+      "out_of_domain": [
+        [
+          9999999999,
+          "ValueError"
+        ],
+        [
+          11000000000,
+          "ValueError"
+        ],
+        [
+          5,
+          "ValueError"
+        ]
+      ],
+      "bytes": 32,
+      "values": 4
+    },
+    "severity": "\u2014",
+    "fix": ""
+  },
+  {
+    "id": "M10",
+    "claim": "BZT-L is lossless on [0.5,1) and rejects everything else",
+    "method": "bitwise compare of 20 005 values + out-of-domain inputs",
+    "verdict": "PASS",
+    "evidence": {
+      "bit_exact": true,
+      "bytes": 132540,
+      "bits_per_value": 53.00539892021596,
+      "out_of_domain": [
+        [
+          0.4999,
+          "ValueError"
+        ],
+        [
+          1.0,
+          "ValueError"
+        ],
+        [
+          -1.0,
+          "ValueError"
+        ],
+        [
+          NaN,
+          "ValueError"
+        ]
+      ]
+    },
+    "severity": "\u2014",
+    "fix": ""
+  },
+  {
+    "id": "M11",
+    "claim": "BZT-R32: absolute error <= d * 2^-25 (RNE)",
+    "method": "200 000 uniform + 2 000 log-spaced near-1 values",
+    "verdict": "PASS",
+    "evidence": "worst err/d = 5.885e-08 (2^-24.02), bound 2^-24 = 5.960e-08",
+    "severity": "\u2014",
+    "fix": ""
+  },
+  {
+    "id": "M12",
+    "claim": "BZT-R32 keeps the residual where the BZT-R interface loses it",
+    "method": "residual d = 10^-(k+1) for nucleus 0..1e12, ring 6..10",
+    "verdict": "PASS",
+    "evidence": {
+      "rows": [
+        {
+          "n": 0,
+          "k": 6,
+          "residual": 1e-07,
+          "input_collapsed": false,
+          "ring_rel_err": 0.0,
+          "bzt32_rel_err": 1.1686097468332243e-08
+        },
+        {
+          "n": 0,
+          "k": 8,
+          "residual": 1e-09,
+          "input_collapsed": false,
+          "ring_rel_err": 0.0,
+          "bzt32_rel_err": 2.828193152570687e-08
+        },
+        {
+          "n": 0,
+          "k": 10,
+          "residual": 1e-11,
+          "input_collapsed": false,
+          "ring_rel_err": 0.0,
+          "bzt32_rel_err": 8.274037105959341e-08
+        },
+        {
+          "n": 100,
+          "k": 6,
+          "residual": 1e-07,
+          "input_collapsed": false,
+          "ring_rel_err": 0.0,
+          "bzt32_rel_err": 1.1686097468332243e-08
+        },
+        {
+          "n": 100,
+          "k": 8,
+          "residual": 1e-09,
+          "input_collapsed": false,
+          "ring_rel_err": 0.0,
+          "bzt32_rel_err": 2.828193152570687e-08
+        },
+        {
+          "n": 100,
+          "k": 10,
+          "residual": 1e-11,
+          "input_collapsed": false,
+          "ring_rel_err": 0.0,
+          "bzt32_rel_err": 8.274037105959341e-08
+        },
+        {
+          "n": 1000000,
+          "k": 6,
+          "residual": 1e-07,
+          "input_collapsed": false,
+          "ring_rel_err": 0.0,
+          "bzt32_rel_err": 1.1686097468332243e-08
+        },
+        {
+          "n": 1000000,
+          "k": 8,
+          "residual": 1e-09,
+          "input_collapsed": false,
+          "ring_rel_err": 0.0,
+          "bzt32_rel_err": 2.828193152570687e-08
+        },
+        {
+          "n": 1000000,
+          "k": 10,
+          "residual": 1e-11,
+          "input_collapsed": true,
+          "ring_rel_err": 1.0,
+          "bzt32_rel_err": 8.274037105959341e-08
+        },
+        {
+          "n": 1000000000,
+          "k": 6,
+          "residual": 1e-07,
+          "input_collapsed": false,
+          "ring_rel_err": 0.0,
+          "bzt32_rel_err": 1.1686097468332243e-08
+        },
+        {
+          "n": 1000000000,
+          "k": 8,
+          "residual": 1e-09,
+          "input_collapsed": true,
+          "ring_rel_err": 1.0,
+          "bzt32_rel_err": 2.828193152570687e-08
+        },
+        {
+          "n": 1000000000,
+          "k": 10,
+          "residual": 1e-11,
+          "input_collapsed": true,
+          "ring_rel_err": 1.0,
+          "bzt32_rel_err": 8.274037105959341e-08
+        },
+        {
+          "n": 1000000000000,
+          "k": 6,
+          "residual": 1e-07,
+          "input_collapsed": true,
+          "ring_rel_err": 1.0,
+          "bzt32_rel_err": 1.1686097468332243e-08
+        },
+        {
+          "n": 1000000000000,
+          "k": 8,
+          "residual": 1e-09,
+          "input_collapsed": true,
+          "ring_rel_err": 1.0,
+          "bzt32_rel_err": 2.828193152570687e-08
+        },
+        {
+          "n": 1000000000000,
+          "k": 10,
+          "residual": 1e-11,
+          "input_collapsed": true,
+          "ring_rel_err": 1.0,
+          "bzt32_rel_err": 8.274037105959341e-08
+        }
+      ],
+      "collapsed_inputs": 6,
+      "first_collapse": {
+        "n": 1000000,
+        "k": 10,
+        "residual": 1e-11,
+        "input_collapsed": true,
+        "ring_rel_err": 1.0,
+        "bzt32_rel_err": 8.274037105959341e-08
+      },
+      "note": "ring.encode() takes a binary64; once n + 1 - d == n + 1 the residual is gone before the codec runs. BZT-R32 encodes d itself, so its relative residual error stays ~2^-24 at every nucleus size."
+    },
+    "severity": "\u2014",
+    "fix": ""
+  },
+  {
+    "id": "M13",
+    "claim": "the 32-bit code can be used as a monotone sort key",
+    "method": "compare uint32 order with value order on 10 points across [0,1]",
+    "verdict": "PASS",
+    "evidence": {
+      "bzt32_plain_monotone": false,
+      "bzt32_ordered_monotone": true,
+      "ordered_roundtrip_max_err": 5.960464455334602e-09,
+      "takum32_monotone": true,
+      "linear_takum_monotone": false
+    },
+    "severity": "High",
+    "fix": "use bztx.formats.bzt32_encode_ordered / decode_ordered (far side stores the complement of bits32(d)); accuracy is unchanged"
+  }
+]

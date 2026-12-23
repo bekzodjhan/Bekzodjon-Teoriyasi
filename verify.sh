@@ -78,6 +78,18 @@ else
   bad "bench quick run yiqildi"
 fi
 
+echo "== 6c. BZT-X (bztx/) =="
+if (python3 -m pytest bztx/tests -q 2>&1 | tail -1 | tee /tmp/bztx_t.txt | grep -q "passed"); then
+  ok "$(cat /tmp/bztx_t.txt)"
+else
+  bad "bztx testlari yiqildi"
+fi
+if python3 -m bztx.run_all --quick >/dev/null 2>&1; then
+  ok "bztx P0 run -> bztx/results/*.json"
+else
+  bad "bztx run_all --quick yiqildi"
+fi
+
 echo "== 7. Kodeklar va GNS =="
 if python3 -c "import numpy" 2>/dev/null; then
   if (cd codecs && python3 -m pytest -q 2>&1 | tail -1 | tee /tmp/bzt_codecs.txt | grep -q "passed"); then

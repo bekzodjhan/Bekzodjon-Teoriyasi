@@ -19,182 +19,182 @@
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 12.363613884338392,
-        "bits": 10,
-        "residual": true
+        "ratio": 24.67003823855927,
+        "bits": 9,
+        "residual": false
        },
        "lzma": {
-        "ratio": 15.202189115232594,
-        "bits": 10,
-        "residual": true
+        "ratio": 28.710881424059718,
+        "bits": 9,
+        "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 15.252621544327932,
-        "bits": 10,
-        "residual": true
+        "ratio": 33.00874731803928,
+        "bits": 9,
+        "residual": false
        },
        "lzma": {
-        "ratio": 18.910741301059,
-        "bits": 10,
-        "residual": true
+        "ratio": 38.28483920367535,
+        "bits": 9,
+        "residual": false
        }
       },
       "2048": {
        "zstd": {
-        "ratio": 18.607247522910175,
-        "bits": 11,
-        "residual": true
+        "ratio": 31.768723691525693,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 22.732439190725163,
+        "ratio": 36.68378576669112,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       },
       "4096": {
        "zstd": {
-        "ratio": 21.342439440828088,
-        "bits": 11,
-        "residual": true
+        "ratio": 38.270187523918864,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 26.75943270002676,
+        "ratio": 44.4247001332741,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       },
       "8192": {
        "zstd": {
-        "ratio": 23.940627244433806,
-        "bits": 11,
-        "residual": true
+        "ratio": 44.39511653718091,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 31.387319522912744,
+        "ratio": 52.43838489774515,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       },
       "16384": {
        "zstd": {
-        "ratio": 24.26742704604744,
-        "bits": 11,
-        "residual": true
+        "ratio": 46.33383528321557,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 31.887755102040817,
+        "ratio": 55.0357732526142,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 24.26742704604744,
-       "block": 16384,
-       "bits": 11,
-       "residual": true
-      },
-      "lzma": {
-       "ratio": 31.887755102040817,
+       "ratio": 46.33383528321557,
        "block": 16384,
        "bits": 10,
-       "residual": true
+       "residual": false
       },
-      "search_ms": 2070.5172559974017
+      "lzma": {
+       "ratio": 55.0357732526142,
+       "block": 16384,
+       "bits": 10,
+       "residual": false
+      },
+      "search_ms": 1728.407259004598
      }
     },
     "1e-04": {
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 6.227134739627929,
-        "bits": 17,
-        "residual": true
+        "ratio": 8.027937221530928,
+        "bits": 15,
+        "residual": false
        },
        "lzma": {
-        "ratio": 7.008690776562938,
-        "bits": 17,
-        "residual": true
+        "ratio": 9.032607713846987,
+        "bits": 15,
+        "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 7.218131947451999,
-        "bits": 17,
-        "residual": true
+        "ratio": 9.116601331023794,
+        "bits": 15,
+        "residual": false
        },
        "lzma": {
-        "ratio": 8.107669855683477,
-        "bits": 17,
-        "residual": true
+        "ratio": 10.660980810234541,
+        "bits": 15,
+        "residual": false
        }
       },
       "2048": {
        "zstd": {
-        "ratio": 7.99105002397315,
-        "bits": 17,
-        "residual": true
+        "ratio": 9.01774240818811,
+        "bits": 16,
+        "residual": false
        },
        "lzma": {
-        "ratio": 9.11826388255676,
-        "bits": 17,
-        "residual": true
+        "ratio": 10.546298249314491,
+        "bits": 16,
+        "residual": false
        }
       },
       "4096": {
        "zstd": {
-        "ratio": 8.79430129276229,
+        "ratio": 8.814067251333128,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 9.989012086704625,
+        "ratio": 10.012014417300762,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "8192": {
        "zstd": {
-        "ratio": 9.462528387585163,
+        "ratio": 9.511806529855182,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 10.792143319663285,
+        "ratio": 10.837758751490192,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "16384": {
        "zstd": {
-        "ratio": 9.563658099222954,
+        "ratio": 9.59646849959215,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 10.89799476896251,
+        "ratio": 10.939722131057872,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 9.563658099222954,
+       "ratio": 9.59646849959215,
        "block": 16384,
        "bits": 17,
-       "residual": true
+       "residual": false
       },
       "lzma": {
-       "ratio": 10.89799476896251,
+       "ratio": 10.939722131057872,
        "block": 16384,
        "bits": 17,
-       "residual": true
+       "residual": false
       },
-      "search_ms": 6099.455508010578
+      "search_ms": 6233.59529699519
      }
     }
    }
@@ -206,182 +206,182 @@
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 6.8327013084623,
-        "bits": 11,
-        "residual": true
+        "ratio": 8.827099194527198,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 7.666066158150945,
+        "ratio": 9.518370454978108,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 7.050321670926236,
-        "bits": 11,
-        "residual": true
+        "ratio": 9.161074594049882,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 7.90107849721487,
+        "ratio": 9.947774185525988,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       },
       "2048": {
        "zstd": {
-        "ratio": 7.173086579155011,
-        "bits": 11,
-        "residual": true
+        "ratio": 9.50344499881207,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 8.035678412149945,
+        "ratio": 10.29707048344746,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       },
       "4096": {
        "zstd": {
-        "ratio": 7.32030928306721,
-        "bits": 11,
-        "residual": true
+        "ratio": 9.90957512696643,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 8.166932091959655,
+        "ratio": 10.52853232259423,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       },
       "8192": {
        "zstd": {
-        "ratio": 7.4674233655677105,
-        "bits": 11,
-        "residual": true
+        "ratio": 10.130942430919637,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 8.223007976317737,
+        "ratio": 10.751532093323299,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       },
       "16384": {
        "zstd": {
-        "ratio": 7.485730326564986,
-        "bits": 11,
-        "residual": true
+        "ratio": 10.285155948677073,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 8.269246671628215,
+        "ratio": 10.956502684343159,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 7.485730326564986,
-       "block": 16384,
-       "bits": 11,
-       "residual": true
-      },
-      "lzma": {
-       "ratio": 8.269246671628215,
+       "ratio": 10.285155948677073,
        "block": 16384,
        "bits": 10,
-       "residual": true
+       "residual": false
       },
-      "search_ms": 4285.972879995825
+      "lzma": {
+       "ratio": 10.956502684343159,
+       "block": 16384,
+       "bits": 10,
+       "residual": false
+      },
+      "search_ms": 3638.125763995049
      }
     },
     "1e-04": {
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 4.558768220826733,
+        "ratio": 4.554226606930395,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 4.682195949900503,
+        "ratio": 4.688562252385306,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 4.68186712861089,
+        "ratio": 4.673060971763029,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 4.787896198410419,
+        "ratio": 4.800422437174471,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "2048": {
        "zstd": {
-        "ratio": 4.791595541420349,
+        "ratio": 4.791825146300411,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 4.882216526302941,
+        "ratio": 4.8868689830425645,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "4096": {
        "zstd": {
-        "ratio": 4.865617720579738,
+        "ratio": 4.866949760911093,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 4.947923109274882,
+        "ratio": 4.9568751858828195,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "8192": {
        "zstd": {
-        "ratio": 4.930085228848394,
+        "ratio": 4.930844900273662,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 5.006257822277847,
+        "ratio": 5.014290728576443,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "16384": {
        "zstd": {
-        "ratio": 4.988339755820769,
+        "ratio": 4.992791657045141,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 5.054206363245811,
+        "ratio": 5.059576513445824,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 4.988339755820769,
+       "ratio": 4.992791657045141,
        "block": 16384,
        "bits": 17,
-       "residual": true
+       "residual": false
       },
       "lzma": {
-       "ratio": 5.054206363245811,
+       "ratio": 5.059576513445824,
        "block": 16384,
        "bits": 17,
-       "residual": true
+       "residual": false
       },
-      "search_ms": 14687.696116001462
+      "search_ms": 14525.076527999772
      }
     }
    }
@@ -393,182 +393,182 @@
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 7.107888868157547,
+        "ratio": 8.935751943526048,
         "bits": 10,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 8.23011398707872,
+        "ratio": 9.630664034285164,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 7.382457435518848,
+        "ratio": 9.289471545187473,
         "bits": 10,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 8.550297122825018,
+        "ratio": 9.961151509114453,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       },
       "2048": {
        "zstd": {
-        "ratio": 7.573821087411362,
+        "ratio": 9.532774871605438,
         "bits": 10,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 8.74737578726382,
+        "ratio": 10.279076938890888,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       },
       "4096": {
        "zstd": {
-        "ratio": 7.784675865558648,
+        "ratio": 9.88398670603788,
         "bits": 10,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 9.0049527239982,
+        "ratio": 10.5290866017373,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       },
       "8192": {
        "zstd": {
-        "ratio": 7.898738176576292,
-        "bits": 11,
-        "residual": true
+        "ratio": 10.126582278481013,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 9.1453655859893,
+        "ratio": 10.737102056155043,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       },
       "16384": {
        "zstd": {
-        "ratio": 7.9861839018498,
-        "bits": 11,
-        "residual": true
+        "ratio": 10.363634008264999,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 9.23744861669207,
+        "ratio": 10.96611470555982,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 7.9861839018498,
-       "block": 16384,
-       "bits": 11,
-       "residual": true
-      },
-      "lzma": {
-       "ratio": 9.23744861669207,
+       "ratio": 10.363634008264999,
        "block": 16384,
        "bits": 10,
-       "residual": true
+       "residual": false
       },
-      "search_ms": 4241.6010800079675
+      "lzma": {
+       "ratio": 10.96611470555982,
+       "block": 16384,
+       "bits": 10,
+       "residual": false
+      },
+      "search_ms": 3249.7961619956186
      }
     },
     "1e-04": {
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 4.55715815617381,
+        "ratio": 4.551687253568807,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 4.704664675025287,
+        "ratio": 4.709317384445125,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 4.690706537672237,
+        "ratio": 4.680086815610429,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 4.800307219662058,
+        "ratio": 4.800537660217945,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "2048": {
        "zstd": {
-        "ratio": 4.780714597314433,
+        "ratio": 4.769399532598846,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 4.880548573659679,
+        "ratio": 4.880191303499097,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "4096": {
        "zstd": {
-        "ratio": 4.865351400004865,
+        "ratio": 4.855223309927111,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 4.9496374390575895,
+        "ratio": 4.952579055543174,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "8192": {
        "zstd": {
-        "ratio": 4.930632168676927,
+        "ratio": 4.926229710091381,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 5.006759124818505,
+        "ratio": 5.007385894193936,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "16384": {
        "zstd": {
-        "ratio": 4.990518015770037,
+        "ratio": 4.991234145032786,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 5.068038415731191,
+        "ratio": 5.072408633239494,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 4.990518015770037,
+       "ratio": 4.991234145032786,
        "block": 16384,
        "bits": 17,
-       "residual": true
+       "residual": false
       },
       "lzma": {
-       "ratio": 5.068038415731191,
+       "ratio": 5.072408633239494,
        "block": 16384,
        "bits": 17,
-       "residual": true
+       "residual": false
       },
-      "search_ms": 14558.349518003524
+      "search_ms": 15275.930903997505
      }
     }
    }
@@ -580,182 +580,182 @@
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 14.65496711791753,
-        "bits": 13,
-        "residual": true
+        "ratio": 20.828451664974356,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 19.694731659281143,
-        "bits": 11,
-        "residual": true
+        "ratio": 25.65418163160595,
+        "bits": 10,
+        "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 14.737578984212368,
-        "bits": 12,
-        "residual": true
+        "ratio": 22.722108611679165,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 20.595201318092883,
+        "ratio": 28.518465706544987,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       },
       "2048": {
        "zstd": {
-        "ratio": 14.406367614485603,
-        "bits": 13,
-        "residual": true
+        "ratio": 24.341264528692264,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 19.644435713584127,
-        "bits": 13,
-        "residual": true
+        "ratio": 30.501753850846423,
+        "bits": 10,
+        "residual": false
        }
       },
       "4096": {
        "zstd": {
-        "ratio": 16.33019657474127,
-        "bits": 12,
-        "residual": true
+        "ratio": 25.320462098433296,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 21.260763261401085,
-        "bits": 12,
-        "residual": true
+        "ratio": 32.42016534284325,
+        "bits": 10,
+        "residual": false
        }
       },
       "8192": {
        "zstd": {
-        "ratio": 20.08485852727775,
-        "bits": 11,
-        "residual": true
+        "ratio": 26.53927813163482,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 26.82763246143528,
-        "bits": 11,
-        "residual": true
+        "ratio": 33.42804613070366,
+        "bits": 10,
+        "residual": false
        }
       },
       "16384": {
        "zstd": {
-        "ratio": 20.47711682195147,
-        "bits": 11,
-        "residual": true
+        "ratio": 26.97417223008969,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 26.106252447461166,
-        "bits": 11,
-        "residual": true
+        "ratio": 33.92705682782019,
+        "bits": 10,
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 20.47711682195147,
+       "ratio": 26.97417223008969,
        "block": 16384,
-       "bits": 11,
-       "residual": true
+       "bits": 10,
+       "residual": false
       },
       "lzma": {
-       "ratio": 26.82763246143528,
-       "block": 8192,
-       "bits": 11,
-       "residual": true
+       "ratio": 33.92705682782019,
+       "block": 16384,
+       "bits": 10,
+       "residual": false
       },
-      "search_ms": 5560.584674007259
+      "search_ms": 4565.341138004442
      }
     },
     "1e-04": {
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 10.89413623117357,
+        "ratio": 10.880800826940863,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 14.121301984042928,
+        "ratio": 14.180374361883153,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 11.479902994819694,
+        "ratio": 11.435923093417196,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 14.972301242701002,
+        "ratio": 14.976785981728321,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "2048": {
        "zstd": {
-        "ratio": 11.890959897737744,
+        "ratio": 11.872254541137362,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 15.770383220312253,
+        "ratio": 15.792798483891346,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "4096": {
        "zstd": {
-        "ratio": 12.17934079317957,
+        "ratio": 12.1070871861616,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 16.250914113918906,
+        "ratio": 16.342539630658603,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "8192": {
        "zstd": {
-        "ratio": 12.348346865063439,
+        "ratio": 12.32266909012492,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 16.68474180362059,
+        "ratio": 16.67500416875104,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "16384": {
        "zstd": {
-        "ratio": 12.592475995592633,
+        "ratio": 12.587324564163888,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 16.921905406548778,
+        "ratio": 16.927634363097756,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 12.592475995592633,
+       "ratio": 12.587324564163888,
        "block": 16384,
        "bits": 17,
-       "residual": true
+       "residual": false
       },
       "lzma": {
-       "ratio": 16.921905406548778,
+       "ratio": 16.927634363097756,
        "block": 16384,
        "bits": 17,
-       "residual": true
+       "residual": false
       },
-      "search_ms": 14956.195083999773
+      "search_ms": 15314.79013399803
      }
     }
    }
@@ -767,182 +767,182 @@
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 12.113778666121547,
+        "ratio": 13.11346424941809,
         "bits": 9,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 13.301852282930398,
+        "ratio": 14.346687708475306,
         "bits": 9,
-        "residual": true
+        "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 14.012348382011648,
+        "ratio": 15.216212874818119,
         "bits": 9,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 15.33859958585781,
+        "ratio": 16.578249336870027,
         "bits": 9,
-        "residual": true
+        "residual": false
        }
       },
       "2048": {
        "zstd": {
-        "ratio": 16.496035796397678,
+        "ratio": 17.91352247027475,
         "bits": 9,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 18.060321473722233,
+        "ratio": 19.51219512195122,
         "bits": 9,
-        "residual": true
+        "residual": false
        }
       },
       "4096": {
        "zstd": {
-        "ratio": 19.307348859659708,
+        "ratio": 20.9139391404371,
         "bits": 9,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 21.240441801189466,
+        "ratio": 22.89639381797367,
         "bits": 9,
-        "residual": true
+        "residual": false
        }
       },
       "8192": {
        "zstd": {
-        "ratio": 23.25378600703427,
+        "ratio": 25.436393119455662,
         "bits": 9,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 25.79812963560142,
+        "ratio": 28.04852394642732,
         "bits": 9,
-        "residual": true
+        "residual": false
        }
       },
       "16384": {
        "zstd": {
-        "ratio": 28.64713886700566,
+        "ratio": 31.826861871419478,
         "bits": 9,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 32.3912867438659,
+        "ratio": 35.609365263064184,
         "bits": 9,
-        "residual": true
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 28.64713886700566,
+       "ratio": 31.826861871419478,
        "block": 16384,
        "bits": 9,
-       "residual": true
+       "residual": false
       },
       "lzma": {
-       "ratio": 32.3912867438659,
+       "ratio": 35.609365263064184,
        "block": 16384,
        "bits": 9,
-       "residual": true
+       "residual": false
       },
-      "search_ms": 6251.707725998131
+      "search_ms": 5345.832024002448
      }
     },
     "1e-04": {
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 12.113778666121547,
+        "ratio": 13.11346424941809,
         "bits": 9,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 13.301852282930398,
+        "ratio": 14.346687708475306,
         "bits": 9,
-        "residual": true
+        "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 13.887683360819373,
+        "ratio": 15.216212874818119,
         "bits": 9,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 15.20565650421957,
+        "ratio": 16.578249336870027,
         "bits": 9,
-        "residual": true
+        "residual": false
        }
       },
       "2048": {
        "zstd": {
-        "ratio": 15.505979493342121,
+        "ratio": 17.91352247027475,
         "bits": 9,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 17.262213015708614,
+        "ratio": 19.51219512195122,
         "bits": 9,
-        "residual": true
+        "residual": false
        }
       },
       "4096": {
        "zstd": {
-        "ratio": 15.99872010239181,
+        "ratio": 20.9139391404371,
         "bits": 9,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 18.61590729278168,
+        "ratio": 22.89639381797367,
         "bits": 9,
-        "residual": true
+        "residual": false
        }
       },
       "8192": {
        "zstd": {
-        "ratio": 16.642915838854968,
+        "ratio": 25.436393119455662,
         "bits": 9,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 20.25213913219584,
+        "ratio": 28.04852394642732,
         "bits": 9,
-        "residual": true
+        "residual": false
        }
       },
       "16384": {
        "zstd": {
-        "ratio": 18.034061834289513,
+        "ratio": 31.826861871419478,
         "bits": 9,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 22.901637467078896,
+        "ratio": 35.609365263064184,
         "bits": 9,
-        "residual": true
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 18.034061834289513,
+       "ratio": 31.826861871419478,
        "block": 16384,
        "bits": 9,
-       "residual": true
+       "residual": false
       },
       "lzma": {
-       "ratio": 22.901637467078896,
+       "ratio": 35.609365263064184,
        "block": 16384,
        "bits": 9,
-       "residual": true
+       "residual": false
       },
-      "search_ms": 6387.74358399678
+      "search_ms": 5262.399125000229
      }
     }
    }
@@ -954,182 +954,182 @@
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 518.4705119896306,
+        "ratio": 518.8067444876783,
         "bits": 9,
         "residual": false
        },
        "lzma": {
-        "ratio": 719.4244604316547,
+        "ratio": 716.8458781362007,
         "bits": 9,
         "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 617.283950617284,
+        "ratio": 641.025641025641,
         "bits": 9,
         "residual": false
        },
        "lzma": {
-        "ratio": 781.25,
+        "ratio": 784.3137254901961,
         "bits": 9,
         "residual": false
        }
       },
       "2048": {
        "zstd": {
-        "ratio": 352.42290748898677,
-        "bits": 14,
-        "residual": true
+        "ratio": 651.9967400162999,
+        "bits": 9,
+        "residual": false
        },
        "lzma": {
-        "ratio": 412.37113402061857,
-        "bits": 14,
-        "residual": true
+        "ratio": 751.8796992481203,
+        "bits": 9,
+        "residual": false
        }
       },
       "4096": {
        "zstd": {
-        "ratio": 362.3188405797101,
-        "bits": 17,
-        "residual": true
+        "ratio": 767.7543186180422,
+        "bits": 9,
+        "residual": false
        },
        "lzma": {
-        "ratio": 448.4304932735426,
-        "bits": 15,
-        "residual": true
+        "ratio": 833.3333333333334,
+        "bits": 9,
+        "residual": false
        }
       },
       "8192": {
        "zstd": {
-        "ratio": 341.88034188034186,
-        "bits": 16,
-        "residual": true
+        "ratio": 839.4543546694648,
+        "bits": 9,
+        "residual": false
        },
        "lzma": {
-        "ratio": 420.16806722689074,
-        "bits": 15,
-        "residual": true
+        "ratio": 869.5652173913044,
+        "bits": 9,
+        "residual": false
        }
       },
       "16384": {
        "zstd": {
-        "ratio": 348.280365694384,
-        "bits": 17,
-        "residual": true
+        "ratio": 827.300930713547,
+        "bits": 9,
+        "residual": false
        },
        "lzma": {
-        "ratio": 408.9979550102249,
-        "bits": 17,
-        "residual": true
+        "ratio": 847.457627118644,
+        "bits": 9,
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 617.283950617284,
-       "block": 1024,
+       "ratio": 839.4543546694648,
+       "block": 8192,
        "bits": 9,
        "residual": false
       },
       "lzma": {
-       "ratio": 781.25,
-       "block": 1024,
+       "ratio": 869.5652173913044,
+       "block": 8192,
        "bits": 9,
        "residual": false
       },
-      "search_ms": 2279.0373629977694
+      "search_ms": 1747.5933780006017
      }
     },
     "1e-04": {
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 187.2220922068804,
-        "bits": 17,
-        "residual": true
+        "ratio": 518.8067444876783,
+        "bits": 9,
+        "residual": false
        },
        "lzma": {
-        "ratio": 355.23978685612786,
-        "bits": 17,
-        "residual": true
+        "ratio": 716.8458781362007,
+        "bits": 9,
+        "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 248.98848428260192,
-        "bits": 18,
-        "residual": true
+        "ratio": 585.6515373352855,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 366.9724770642202,
-        "bits": 17,
-        "residual": true
+        "ratio": 711.7437722419929,
+        "bits": 10,
+        "residual": false
        }
       },
       "2048": {
        "zstd": {
-        "ratio": 322.1908981071285,
-        "bits": 17,
-        "residual": true
+        "ratio": 515.7962604771116,
+        "bits": 11,
+        "residual": false
        },
        "lzma": {
-        "ratio": 383.8771593090211,
-        "bits": 17,
-        "residual": true
+        "ratio": 595.2380952380952,
+        "bits": 11,
+        "residual": false
        }
       },
       "4096": {
        "zstd": {
-        "ratio": 362.3188405797101,
-        "bits": 17,
-        "residual": true
+        "ratio": 511.83621241202815,
+        "bits": 12,
+        "residual": false
        },
        "lzma": {
-        "ratio": 414.9377593360996,
-        "bits": 17,
-        "residual": true
+        "ratio": 573.0659025787966,
+        "bits": 12,
+        "residual": false
        }
       },
       "8192": {
        "zstd": {
-        "ratio": 305.46009927453224,
-        "bits": 18,
-        "residual": true
+        "ratio": 480.1920768307323,
+        "bits": 13,
+        "residual": false
        },
        "lzma": {
-        "ratio": 402.4144869215292,
-        "bits": 18,
-        "residual": true
+        "ratio": 531.9148936170212,
+        "bits": 13,
+        "residual": false
        }
       },
       "16384": {
        "zstd": {
-        "ratio": 348.280365694384,
-        "bits": 17,
-        "residual": true
+        "ratio": 414.0786749482402,
+        "bits": 15,
+        "residual": false
        },
        "lzma": {
-        "ratio": 408.9979550102249,
-        "bits": 17,
-        "residual": true
+        "ratio": 476.1904761904762,
+        "bits": 14,
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 362.3188405797101,
-       "block": 4096,
-       "bits": 17,
-       "residual": true
+       "ratio": 585.6515373352855,
+       "block": 1024,
+       "bits": 10,
+       "residual": false
       },
       "lzma": {
-       "ratio": 414.9377593360996,
-       "block": 4096,
-       "bits": 17,
-       "residual": true
+       "ratio": 716.8458781362007,
+       "block": 512,
+       "bits": 9,
+       "residual": false
       },
-      "search_ms": 9923.870881990297
+      "search_ms": 9512.261479001609
      }
     }
    }
@@ -1141,86 +1141,86 @@
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 7.917525773195877,
-        "bits": 11,
-        "residual": true
+        "ratio": 8.902627511591962,
+        "bits": 10,
+        "residual": false
        },
        "lzma": {
-        "ratio": 7.84741144414169,
-        "bits": 11,
-        "residual": true
+        "ratio": 8.861538461538462,
+        "bits": 10,
+        "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 7.669773635153129,
+        "ratio": 8.985959438377535,
         "bits": 10,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 7.741935483870968,
+        "ratio": 9.0282131661442,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 7.917525773195877,
-       "block": 512,
-       "bits": 11,
-       "residual": true
+       "ratio": 8.985959438377535,
+       "block": 1024,
+       "bits": 10,
+       "residual": false
       },
       "lzma": {
-       "ratio": 7.84741144414169,
-       "block": 512,
-       "bits": 11,
-       "residual": true
+       "ratio": 9.0282131661442,
+       "block": 1024,
+       "bits": 10,
+       "residual": false
       },
-      "search_ms": 42.245469987392426
+      "search_ms": 33.5241290013073
      }
     },
     "1e-04": {
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 4.470314318975553,
+        "ratio": 4.480746791131855,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 4.5,
+        "ratio": 4.507042253521127,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 4.5823389021479715,
+        "ratio": 4.558765334388603,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
         "ratio": 4.56418383518225,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 4.5823389021479715,
+       "ratio": 4.558765334388603,
        "block": 1024,
        "bits": 17,
-       "residual": true
+       "residual": false
       },
       "lzma": {
        "ratio": 4.56418383518225,
        "block": 1024,
        "bits": 17,
-       "residual": true
+       "residual": false
       },
-      "search_ms": 79.62450900231488
+      "search_ms": 79.43547899776604
      }
     }
    }
@@ -1232,86 +1232,86 @@
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 7.459389213775179,
+        "ratio": 8.906128782001552,
         "bits": 10,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 7.612732095490716,
+        "ratio": 8.940809968847352,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 7.321428571428571,
+        "ratio": 9.39443535188216,
         "bits": 10,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 7.552631578947368,
+        "ratio": 9.288025889967637,
         "bits": 10,
-        "residual": true
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 7.459389213775179,
-       "block": 512,
+       "ratio": 9.39443535188216,
+       "block": 1024,
        "bits": 10,
-       "residual": true
+       "residual": false
       },
       "lzma": {
-       "ratio": 7.612732095490716,
-       "block": 512,
+       "ratio": 9.288025889967637,
+       "block": 1024,
        "bits": 10,
-       "residual": true
+       "residual": false
       },
-      "search_ms": 58.88568999944255
+      "search_ms": 31.02053899783641
      }
     },
     "1e-04": {
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 4.458252427184466,
+        "ratio": 4.398467432950191,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 4.477379095163807,
+        "ratio": 4.470404984423676,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 4.533965244865719,
+        "ratio": 4.526813880126183,
         "bits": 17,
-        "residual": true
+        "residual": false
        },
        "lzma": {
-        "ratio": 4.533965244865719,
+        "ratio": 4.526813880126183,
         "bits": 17,
-        "residual": true
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 4.533965244865719,
+       "ratio": 4.526813880126183,
        "block": 1024,
        "bits": 17,
-       "residual": true
+       "residual": false
       },
       "lzma": {
-       "ratio": 4.533965244865719,
+       "ratio": 4.526813880126183,
        "block": 1024,
        "bits": 17,
-       "residual": true
+       "residual": false
       },
-      "search_ms": 79.52691899845377
+      "search_ms": 76.39015900349477
      }
     }
    }
@@ -1323,86 +1323,86 @@
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 7.634194831013916,
-        "bits": 10,
-        "residual": true
+        "ratio": 9.94818652849741,
+        "bits": 9,
+        "residual": false
        },
        "lzma": {
-        "ratio": 7.762803234501348,
-        "bits": 10,
-        "residual": true
+        "ratio": 10.105263157894736,
+        "bits": 9,
+        "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 7.674883411059294,
-        "bits": 10,
-        "residual": true
+        "ratio": 10.434782608695652,
+        "bits": 9,
+        "residual": false
        },
        "lzma": {
-        "ratio": 7.762803234501348,
-        "bits": 10,
-        "residual": true
+        "ratio": 10.32258064516129,
+        "bits": 9,
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 7.674883411059294,
+       "ratio": 10.434782608695652,
        "block": 1024,
-       "bits": 10,
-       "residual": true
+       "bits": 9,
+       "residual": false
       },
       "lzma": {
-       "ratio": 7.762803234501348,
-       "block": 512,
-       "bits": 10,
-       "residual": true
+       "ratio": 10.32258064516129,
+       "block": 1024,
+       "bits": 9,
+       "residual": false
       },
-      "search_ms": 42.712298993137665
+      "search_ms": 30.80543899704935
      }
     },
     "1e-04": {
      "ladder": {
       "512": {
        "zstd": {
-        "ratio": 4.274582560296846,
-        "bits": 17,
-        "residual": true
+        "ratio": 5.55984555984556,
+        "bits": 14,
+        "residual": false
        },
        "lzma": {
-        "ratio": 4.343891402714932,
-        "bits": 17,
-        "residual": true
+        "ratio": 5.625,
+        "bits": 14,
+        "residual": false
        }
       },
       "1024": {
        "zstd": {
-        "ratio": 4.258780036968576,
-        "bits": 17,
-        "residual": true
+        "ratio": 5.660933660933661,
+        "bits": 14,
+        "residual": false
        },
        "lzma": {
-        "ratio": 4.330827067669173,
-        "bits": 17,
-        "residual": true
+        "ratio": 5.702970297029703,
+        "bits": 14,
+        "residual": false
        }
       }
      },
      "best": {
       "zstd": {
-       "ratio": 4.274582560296846,
-       "block": 512,
-       "bits": 17,
-       "residual": true
+       "ratio": 5.660933660933661,
+       "block": 1024,
+       "bits": 14,
+       "residual": false
       },
       "lzma": {
-       "ratio": 4.343891402714932,
-       "block": 512,
-       "bits": 17,
-       "residual": true
+       "ratio": 5.702970297029703,
+       "block": 1024,
+       "bits": 14,
+       "residual": false
       },
-      "search_ms": 68.13933901139535
+      "search_ms": 62.479318999976385
      }
     }
    }

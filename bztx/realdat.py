@@ -23,7 +23,7 @@ import numpy as np
 
 from bench.formats import bzt32_decode, bzt32_encode, f32_roundtrip
 from bztx.rate_distortion import _zfp
-from bztx.twolayer import decode, encode
+from bztx.twolayer import decode, encode, encode_best
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -99,28 +99,27 @@ def boundary_test(x, name):
 
 
 def rd_compare(x, targets=(1e-2, 1e-3, 1e-4, 1e-5)):
+    """Same search as everywhere else: encode_best scores lzma-6, the ratio mode.
+
+    Earlier this loop only tried residual=True at block=1024, so it missed the
+    residual-free winner on flow pressure and reported 8.89x where the shared
+    search reports 10.32x. One code path, one number.
+    """
+    import lzma
+
     span = float(np.ptp(x)) or 1.0
     rows = []
     for t in targets:
         z = _zfp(x, t * span)
-        best = None
-        for bits in range(9, 20):
-            for residual in (True,):
-                blob = encode(x, bits=bits, residual=residual, rel_tol=t)
-                rec, _ = decode(blob)
-                err = float(np.max(np.abs(rec - x))) / span
-                if err > t * 1.0000001:
-                    continue
-                import lzma
-                b = lzma.compress(blob, preset=9)
-                if best is None or len(b) < best[0]:
-                    best = (len(b), bits, err)
+        blob, info = encode_best(x, t, wrap=lambda b: lzma.compress(b, preset=6))
+        rec, _ = decode(blob)
         rows.append({"target_rel": t,
                      "zfp": None if z is None else {"ratio": (x.size * 8) / z["bytes"],
                                                     "max_err": z["max_err"] / span},
-                     "bzt2l": None if best is None else {"ratio": (x.size * 8) / best[0],
-                                                         "bits": best[1],
-                                                         "max_err": best[2]}})
+                     "bzt2l": {"ratio": (x.size * 8) / len(lzma.compress(blob, preset=6)),
+                               "bits": info["bits"], "block": info["block"],
+                               "residual": bool(info["residual"]),
+                               "max_err": float(np.max(np.abs(rec - x))) / span}})
     return rows
 
 

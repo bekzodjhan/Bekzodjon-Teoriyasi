@@ -44,15 +44,20 @@ def enc_d(d: np.ndarray, mbits: int) -> np.ndarray:
     # Deriving it from the exponent instead of log2 keeps the stream identical
     # across libm implementations (glibc log2 and NumPy log2 differ by an ulp).
     _, expo = np.frexp(safe)
-    k = np.where(pos, 1 - expo.astype(np.int64), 1)
+    # frexp(0) is (0.0, 0), which used to give k=1 and decode to 0.5 - i.e. every
+    # block extreme was wrong by half the block range unless a residual patched it.
+    # d == 0 is representable at the top of the taper (k = MAX_K + 1 -> 2^-(MAX_K+1)).
+    k = np.where(pos, 1 - expo.astype(np.int64), MAX_K + 1)
     k = np.clip(k, 1, MAX_K + 1)
     f = np.ldexp(d, k.astype(np.int32)) - 1.0   # in [0,1)
     f = np.clip(f, 0.0, np.nextafter(1.0, 0.0))
     q = f * (1 << mbits)
     qi = np.floor(q + 0.5).astype(np.int64)
+    # Rounding f up to 1.0 means the next representable value is q = 0 at k - 1
+    # (a *larger* d), not k + 1: going the other way turned d = 0.4995 into 0.125.
     carry = qi >= (1 << mbits)
     if np.any(carry):
-        k = np.where(carry, np.minimum(k + 1, MAX_K + 1), k)
+        k = np.where(carry, np.maximum(k - 1, 1), k)
         qi = np.where(carry, 0, qi)
     qi = np.where(d > 0, qi, 0)
     return ((k - 1) << mbits) | qi

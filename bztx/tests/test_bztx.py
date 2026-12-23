@@ -260,3 +260,34 @@ def test_horizons_parser_rejects_empty_block():
     except ValueError:
         return
     raise AssertionError("expected ValueError")
+
+
+def test_block_extremes_are_exact_without_residuals():
+    """d == 0 used to decode to 0.5 (frexp(0)), i.e. half the block range."""
+    from bztx.twolayer import decode, encode
+    x = np.linspace(0.0, 1.0, 8)
+    blob = encode(x, bits=9, block=8, residual=False, rel_tol=0.0)
+    rec, _ = decode(blob)
+    assert abs(rec[0]) <= 2 ** -32 and abs(rec[-1] - 1.0) <= 2 ** -32
+    assert float(np.max(np.abs(rec - x))) <= 2 ** -4
+
+
+def test_carry_never_sends_a_midpoint_to_the_far_octave():
+    """d = 0.4995 rounded up used to land on 0.125 (k += 1 instead of k -= 1)."""
+    from bztx.twolayer import dec_d, enc_d
+    for d in (0.4995, 0.49999, 0.5, 0.375, 0.3125):
+        got = float(dec_d(enc_d(np.array([d]), 3), 3)[0])
+        assert abs(got - d) <= 2 ** -4, (d, got)
+
+
+def test_residual_free_error_stays_inside_the_documented_bound():
+    from bztx.twolayer import decode, encode
+    rng = np.random.default_rng(11)
+    for bits in (9, 13, 17, 21, 25):
+        bound = 2.0 ** -((bits - 1 - 5) + 1)
+        for _ in range(12):
+            x = rng.standard_normal(400) * 10.0 ** rng.integers(-3, 3)
+            blob = encode(x, bits=bits, block=64, residual=False, rel_tol=0.0)
+            rec, _ = decode(blob)
+            span = float(np.ptp(x)) or 1.0
+            assert float(np.max(np.abs(rec - x))) / span <= bound * 1.05

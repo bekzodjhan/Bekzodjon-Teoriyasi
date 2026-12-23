@@ -2,7 +2,7 @@
   "blocks": 40,
   "size": 4096,
   "mean_gap": 0.8731179918931329,
-  "mean_select_ms": 0.001378500382998027,
+  "mean_select_ms": 0.0013732502338825725,
   "by_kind": {
     "smooth": {
       "mean_gap": 1.0,
@@ -39,7 +39,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0021400046534836292,
+      "select_ms": 0.0024699984351173043,
       "features": {
         "byte_entropy": 7.181900793732893,
         "sparsity": 0.0,
@@ -56,7 +56,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.002230000973213464,
+      "select_ms": 0.002710003172978759,
       "features": {
         "byte_entropy": 7.615547931864184,
         "sparsity": 0.0,
@@ -73,7 +73,7 @@
       "oracle_bytes": 3992,
       "oracle_codec": "lzma_raw",
       "gap": 1.0,
-      "select_ms": 0.0009199939086101949,
+      "select_ms": 0.0010700023267418146,
       "features": {
         "byte_entropy": 1.2278625687116294,
         "sparsity": 0.899169921875,
@@ -90,7 +90,7 @@
       "oracle_bytes": 5652,
       "oracle_codec": "lzma_raw",
       "gap": 0.5260120986505351,
-      "select_ms": 0.0013699973351322114,
+      "select_ms": 0.0013200042303651571,
       "features": {
         "byte_entropy": 3.7652154790324963,
         "sparsity": 0.000244140625,
@@ -107,7 +107,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 0.5665314262137258,
-      "select_ms": 0.00181000359589234,
+      "select_ms": 0.0015699988580308855,
       "features": {
         "byte_entropy": 7.461016903789352,
         "sparsity": 0.0,
@@ -124,7 +124,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.001529995643068105,
+      "select_ms": 0.0013399985618889332,
       "features": {
         "byte_entropy": 7.181900793732893,
         "sparsity": 0.0,
@@ -158,7 +158,7 @@
       "oracle_bytes": 4344,
       "oracle_codec": "lzma_raw",
       "gap": 1.0,
-      "select_ms": 0.0009099967428483069,
+      "select_ms": 0.0007400012691505253,
       "features": {
         "byte_entropy": 1.3425712965493457,
         "sparsity": 0.888671875,
@@ -175,7 +175,7 @@
       "oracle_bytes": 5652,
       "oracle_codec": "lzma_raw",
       "gap": 0.5260120986505351,
-      "select_ms": 0.0010900039342232049,
+      "select_ms": 0.0013399985618889332,
       "features": {
         "byte_entropy": 3.7652154790324963,
         "sparsity": 0.000244140625,
@@ -192,7 +192,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.00141999771585688,
+      "select_ms": 0.0015500045265071094,
       "features": {
         "byte_entropy": 7.468210953232822,
         "sparsity": 0.0,
@@ -209,7 +209,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0012700038496404886,
+      "select_ms": 0.0014600009308196604,
       "features": {
         "byte_entropy": 7.181900793732893,
         "sparsity": 0.0,
@@ -226,7 +226,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.00141999771585688,
+      "select_ms": 0.001619999238755554,
       "features": {
         "byte_entropy": 7.620134986886935,
         "sparsity": 0.0,
@@ -243,7 +243,7 @@
       "oracle_bytes": 4124,
       "oracle_codec": "lzma_raw",
       "gap": 1.0,
-      "select_ms": 0.001210006303153932,
+      "select_ms": 0.0013200042303651571,
       "features": {
         "byte_entropy": 1.260382726322407,
         "sparsity": 0.896240234375,
@@ -260,7 +260,7 @@
       "oracle_bytes": 5652,
       "oracle_codec": "lzma_raw",
       "gap": 0.5260120986505351,
-      "select_ms": 0.0011899974197149277,
+      "select_ms": 0.0017799975466914475,
       "features": {
         "byte_entropy": 3.7652154790324963,
         "sparsity": 0.000244140625,
@@ -294,7 +294,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.001629996404517442,
+      "select_ms": 0.0012300006346777081,
       "features": {
         "byte_entropy": 7.181900793732893,
         "sparsity": 0.0,
@@ -311,7 +311,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0012900054571218789,
+      "select_ms": 0.0013700046110898256,
       "features": {
         "byte_entropy": 7.615886656071964,
         "sparsity": 0.0,
@@ -328,7 +328,7 @@
       "oracle_bytes": 4004,
       "oracle_codec": "lzma_raw",
       "gap": 1.0,
-      "select_ms": 0.0008999995770864189,
+      "select_ms": 0.0009799987310543656,
       "features": {
         "byte_entropy": 1.2256667326046455,
         "sparsity": 0.8994140625,
@@ -345,7 +345,7 @@
       "oracle_bytes": 5652,
       "oracle_codec": "lzma_raw",
       "gap": 0.5260120986505351,
-      "select_ms": 0.0012899981811642647,
+      "select_ms": 0.001109998265746981,
       "features": {
         "byte_entropy": 3.7652154790324963,
         "sparsity": 0.000244140625,
@@ -362,7 +362,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 0.57773492286115,
-      "select_ms": 0.0013399985618889332,
+      "select_ms": 0.0015500045265071094,
       "features": {
         "byte_entropy": 7.461877154900522,
         "sparsity": 0.0,
@@ -379,7 +379,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0012699965736828744,
+      "select_ms": 0.0020099978428333998,
       "features": {
         "byte_entropy": 7.181900793732893,
         "sparsity": 0.0,
@@ -396,7 +396,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0016400008462369442,
+      "select_ms": 0.0014600009308196604,
       "features": {
         "byte_entropy": 7.618046326196309,
         "sparsity": 0.0,
@@ -413,268 +413,13 @@
       "oracle_bytes": 3704,
       "oracle_codec": "lzma_raw",
       "gap": 1.0,
-      "select_ms": 0.0006699992809444666,
+      "select_ms": 0.0007400012691505253,
       "features": {
         "byte_entropy": 1.1399889639835041,
         "sparsity": 0.9072265625,
         "autocorr1": -0.009845661933820804,
         "diff_rel": 1.421331931012574,
         "distinct_ratio": 0.093017578125
-      }
-    },
-    {
-      "kind": "steps",
-      "chosen": "bzt_fl_lossless",
-      "reason": "smooth block (low byte entropy, small diffs): lossless XOR packing",
-      "chosen_bytes": 10745,
-      "oracle_bytes": 5652,
-      "oracle_codec": "lzma_raw",
-      "gap": 0.5260120986505351,
-      "select_ms": 0.0016800040611997247,
-      "features": {
-        "byte_entropy": 3.7652154790324963,
-        "sparsity": 0.000244140625,
-        "autocorr1": 0.9999999998538376,
-        "diff_rel": 1.7093332196619825e-05,
-        "distinct_ratio": 1.0
-      }
-    },
-    {
-      "kind": "drift",
-      "chosen": "bzt_fy_lossy",
-      "reason": "highly correlated block: block range tiny, 32-bit hull is near-exact",
-      "chosen_bytes": 16477,
-      "oracle_bytes": 16477,
-      "oracle_codec": "bzt_fy_lossy",
-      "gap": 1.0,
-      "select_ms": 0.001510001311544329,
-      "features": {
-        "byte_entropy": 7.500781741833035,
-        "sparsity": 0.0,
-        "autocorr1": 0.9995551560574091,
-        "diff_rel": 0.029822287806241254,
-        "distinct_ratio": 1.0
-      }
-    },
-    {
-      "kind": "smooth",
-      "chosen": "bzt_fy_lossy",
-      "reason": "highly correlated block: block range tiny, 32-bit hull is near-exact",
-      "chosen_bytes": 16477,
-      "oracle_bytes": 16477,
-      "oracle_codec": "bzt_fy_lossy",
-      "gap": 1.0,
-      "select_ms": 0.002119995770044625,
-      "features": {
-        "byte_entropy": 7.181900793732893,
-        "sparsity": 0.0,
-        "autocorr1": 0.999987667974599,
-        "diff_rel": 0.004970213593278036,
-        "distinct_ratio": 1.0
-      }
-    },
-    {
-      "kind": "noise",
-      "chosen": "bzt_fy_lossy",
-      "reason": "white-noise-like block: only a bounded-lossy path wins",
-      "chosen_bytes": 16477,
-      "oracle_bytes": 16477,
-      "oracle_codec": "bzt_fy_lossy",
-      "gap": 1.0,
-      "select_ms": 0.001710002834443003,
-      "features": {
-        "byte_entropy": 7.617890145678279,
-        "sparsity": 0.0,
-        "autocorr1": -0.017251232183352436,
-        "diff_rel": 1.4259407206315844,
-        "distinct_ratio": 1.0
-      }
-    },
-    {
-      "kind": "sparse",
-      "chosen": "lzma_raw",
-      "reason": "sparse block: byte-level repetition dominates",
-      "chosen_bytes": 4040,
-      "oracle_bytes": 4040,
-      "oracle_codec": "lzma_raw",
-      "gap": 1.0,
-      "select_ms": 0.0009700015652924776,
-      "features": {
-        "byte_entropy": 1.2326952103372086,
-        "sparsity": 0.8984375,
-        "autocorr1": -0.006138130008387179,
-        "diff_rel": 1.4187172226806448,
-        "distinct_ratio": 0.101806640625
-      }
-    },
-    {
-      "kind": "steps",
-      "chosen": "bzt_fl_lossless",
-      "reason": "smooth block (low byte entropy, small diffs): lossless XOR packing",
-      "chosen_bytes": 10745,
-      "oracle_bytes": 5652,
-      "oracle_codec": "lzma_raw",
-      "gap": 0.5260120986505351,
-      "select_ms": 0.0013699973351322114,
-      "features": {
-        "byte_entropy": 3.7652154790324963,
-        "sparsity": 0.000244140625,
-        "autocorr1": 0.9999999998538376,
-        "diff_rel": 1.7093332196619825e-05,
-        "distinct_ratio": 1.0
-      }
-    },
-    {
-      "kind": "drift",
-      "chosen": "bzt_fy_lossy",
-      "reason": "highly correlated block: block range tiny, 32-bit hull is near-exact",
-      "chosen_bytes": 16477,
-      "oracle_bytes": 16477,
-      "oracle_codec": "bzt_fy_lossy",
-      "gap": 1.0,
-      "select_ms": 0.001700005668681115,
-      "features": {
-        "byte_entropy": 7.5301990327197785,
-        "sparsity": 0.0,
-        "autocorr1": 0.9994172540020249,
-        "diff_rel": 0.03414009682684852,
-        "distinct_ratio": 1.0
-      }
-    },
-    {
-      "kind": "smooth",
-      "chosen": "bzt_fy_lossy",
-      "reason": "highly correlated block: block range tiny, 32-bit hull is near-exact",
-      "chosen_bytes": 16477,
-      "oracle_bytes": 16477,
-      "oracle_codec": "bzt_fy_lossy",
-      "gap": 1.0,
-      "select_ms": 0.0012699965736828744,
-      "features": {
-        "byte_entropy": 7.181900793732893,
-        "sparsity": 0.0,
-        "autocorr1": 0.999987667974599,
-        "diff_rel": 0.004970213593278036,
-        "distinct_ratio": 1.0
-      }
-    },
-    {
-      "kind": "noise",
-      "chosen": "bzt_fy_lossy",
-      "reason": "white-noise-like block: only a bounded-lossy path wins",
-      "chosen_bytes": 16477,
-      "oracle_bytes": 16477,
-      "oracle_codec": "bzt_fy_lossy",
-      "gap": 1.0,
-      "select_ms": 0.0013900062185712159,
-      "features": {
-        "byte_entropy": 7.623455601349898,
-        "sparsity": 0.0,
-        "autocorr1": -0.00766375164928982,
-        "diff_rel": 1.4197916128197432,
-        "distinct_ratio": 1.0
-      }
-    },
-    {
-      "kind": "sparse",
-      "chosen": "lzma_raw",
-      "reason": "sparse block: byte-level repetition dominates",
-      "chosen_bytes": 3888,
-      "oracle_bytes": 3888,
-      "oracle_codec": "lzma_raw",
-      "gap": 1.0,
-      "select_ms": 0.0010400035534985363,
-      "features": {
-        "byte_entropy": 1.1948290190002908,
-        "sparsity": 0.902099609375,
-        "autocorr1": -0.00686729789717673,
-        "diff_rel": 1.4192343926063111,
-        "distinct_ratio": 0.09814453125
-      }
-    },
-    {
-      "kind": "steps",
-      "chosen": "bzt_fl_lossless",
-      "reason": "smooth block (low byte entropy, small diffs): lossless XOR packing",
-      "chosen_bytes": 10745,
-      "oracle_bytes": 5652,
-      "oracle_codec": "lzma_raw",
-      "gap": 0.5260120986505351,
-      "select_ms": 0.0011399970389902592,
-      "features": {
-        "byte_entropy": 3.7652154790324963,
-        "sparsity": 0.000244140625,
-        "autocorr1": 0.9999999998538376,
-        "diff_rel": 1.7093332196619825e-05,
-        "distinct_ratio": 1.0
-      }
-    },
-    {
-      "kind": "drift",
-      "chosen": "bzt_fy_lossy",
-      "reason": "highly correlated block: block range tiny, 32-bit hull is near-exact",
-      "chosen_bytes": 16477,
-      "oracle_bytes": 16477,
-      "oracle_codec": "bzt_fy_lossy",
-      "gap": 1.0,
-      "select_ms": 0.001510001311544329,
-      "features": {
-        "byte_entropy": 7.405415245403365,
-        "sparsity": 0.0,
-        "autocorr1": 0.9997421911234924,
-        "diff_rel": 0.02270113243216905,
-        "distinct_ratio": 1.0
-      }
-    },
-    {
-      "kind": "smooth",
-      "chosen": "bzt_fy_lossy",
-      "reason": "highly correlated block: block range tiny, 32-bit hull is near-exact",
-      "chosen_bytes": 16477,
-      "oracle_bytes": 16477,
-      "oracle_codec": "bzt_fy_lossy",
-      "gap": 1.0,
-      "select_ms": 0.0014500037650577724,
-      "features": {
-        "byte_entropy": 7.181900793732893,
-        "sparsity": 0.0,
-        "autocorr1": 0.999987667974599,
-        "diff_rel": 0.004970213593278036,
-        "distinct_ratio": 1.0
-      }
-    },
-    {
-      "kind": "noise",
-      "chosen": "bzt_fy_lossy",
-      "reason": "white-noise-like block: only a bounded-lossy path wins",
-      "chosen_bytes": 16477,
-      "oracle_bytes": 16477,
-      "oracle_codec": "bzt_fy_lossy",
-      "gap": 1.0,
-      "select_ms": 0.0013300013961270452,
-      "features": {
-        "byte_entropy": 7.614035963958234,
-        "sparsity": 0.0,
-        "autocorr1": 0.006055355890626897,
-        "diff_rel": 1.40985265827276,
-        "distinct_ratio": 1.0
-      }
-    },
-    {
-      "kind": "sparse",
-      "chosen": "lzma_raw",
-      "reason": "sparse block: byte-level repetition dominates",
-      "chosen_bytes": 4296,
-      "oracle_bytes": 4296,
-      "oracle_codec": "lzma_raw",
-      "gap": 1.0,
-      "select_ms": 0.0009600043995305896,
-      "features": {
-        "byte_entropy": 1.3153963068542402,
-        "sparsity": 0.89111328125,
-        "autocorr1": -0.02231620247421688,
-        "diff_rel": 1.4300810006153946,
-        "distinct_ratio": 0.109130859375
       }
     },
     {
@@ -702,7 +447,262 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0014699980965815485,
+      "select_ms": 0.0013799945008940995,
+      "features": {
+        "byte_entropy": 7.500781741833035,
+        "sparsity": 0.0,
+        "autocorr1": 0.9995551560574091,
+        "diff_rel": 0.029822287806241254,
+        "distinct_ratio": 1.0
+      }
+    },
+    {
+      "kind": "smooth",
+      "chosen": "bzt_fy_lossy",
+      "reason": "highly correlated block: block range tiny, 32-bit hull is near-exact",
+      "chosen_bytes": 16477,
+      "oracle_bytes": 16477,
+      "oracle_codec": "bzt_fy_lossy",
+      "gap": 1.0,
+      "select_ms": 0.0012499949662014842,
+      "features": {
+        "byte_entropy": 7.181900793732893,
+        "sparsity": 0.0,
+        "autocorr1": 0.999987667974599,
+        "diff_rel": 0.004970213593278036,
+        "distinct_ratio": 1.0
+      }
+    },
+    {
+      "kind": "noise",
+      "chosen": "bzt_fy_lossy",
+      "reason": "white-noise-like block: only a bounded-lossy path wins",
+      "chosen_bytes": 16477,
+      "oracle_bytes": 16477,
+      "oracle_codec": "bzt_fy_lossy",
+      "gap": 1.0,
+      "select_ms": 0.0012699965736828744,
+      "features": {
+        "byte_entropy": 7.617890145678279,
+        "sparsity": 0.0,
+        "autocorr1": -0.017251232183352436,
+        "diff_rel": 1.4259407206315844,
+        "distinct_ratio": 1.0
+      }
+    },
+    {
+      "kind": "sparse",
+      "chosen": "lzma_raw",
+      "reason": "sparse block: byte-level repetition dominates",
+      "chosen_bytes": 4040,
+      "oracle_bytes": 4040,
+      "oracle_codec": "lzma_raw",
+      "gap": 1.0,
+      "select_ms": 0.0008599963621236384,
+      "features": {
+        "byte_entropy": 1.2326952103372086,
+        "sparsity": 0.8984375,
+        "autocorr1": -0.006138130008387179,
+        "diff_rel": 1.4187172226806448,
+        "distinct_ratio": 0.101806640625
+      }
+    },
+    {
+      "kind": "steps",
+      "chosen": "bzt_fl_lossless",
+      "reason": "smooth block (low byte entropy, small diffs): lossless XOR packing",
+      "chosen_bytes": 10745,
+      "oracle_bytes": 5652,
+      "oracle_codec": "lzma_raw",
+      "gap": 0.5260120986505351,
+      "select_ms": 0.0014499964891001582,
+      "features": {
+        "byte_entropy": 3.7652154790324963,
+        "sparsity": 0.000244140625,
+        "autocorr1": 0.9999999998538376,
+        "diff_rel": 1.7093332196619825e-05,
+        "distinct_ratio": 1.0
+      }
+    },
+    {
+      "kind": "drift",
+      "chosen": "bzt_fy_lossy",
+      "reason": "highly correlated block: block range tiny, 32-bit hull is near-exact",
+      "chosen_bytes": 16477,
+      "oracle_bytes": 16477,
+      "oracle_codec": "bzt_fy_lossy",
+      "gap": 1.0,
+      "select_ms": 0.0012500022421590984,
+      "features": {
+        "byte_entropy": 7.5301990327197785,
+        "sparsity": 0.0,
+        "autocorr1": 0.9994172540020249,
+        "diff_rel": 0.03414009682684852,
+        "distinct_ratio": 1.0
+      }
+    },
+    {
+      "kind": "smooth",
+      "chosen": "bzt_fy_lossy",
+      "reason": "highly correlated block: block range tiny, 32-bit hull is near-exact",
+      "chosen_bytes": 16477,
+      "oracle_bytes": 16477,
+      "oracle_codec": "bzt_fy_lossy",
+      "gap": 1.0,
+      "select_ms": 0.0012500022421590984,
+      "features": {
+        "byte_entropy": 7.181900793732893,
+        "sparsity": 0.0,
+        "autocorr1": 0.999987667974599,
+        "diff_rel": 0.004970213593278036,
+        "distinct_ratio": 1.0
+      }
+    },
+    {
+      "kind": "noise",
+      "chosen": "bzt_fy_lossy",
+      "reason": "white-noise-like block: only a bounded-lossy path wins",
+      "chosen_bytes": 16477,
+      "oracle_bytes": 16477,
+      "oracle_codec": "bzt_fy_lossy",
+      "gap": 1.0,
+      "select_ms": 0.0012700038496404886,
+      "features": {
+        "byte_entropy": 7.623455601349898,
+        "sparsity": 0.0,
+        "autocorr1": -0.00766375164928982,
+        "diff_rel": 1.4197916128197432,
+        "distinct_ratio": 1.0
+      }
+    },
+    {
+      "kind": "sparse",
+      "chosen": "lzma_raw",
+      "reason": "sparse block: byte-level repetition dominates",
+      "chosen_bytes": 3888,
+      "oracle_bytes": 3888,
+      "oracle_codec": "lzma_raw",
+      "gap": 1.0,
+      "select_ms": 0.0009299983503296971,
+      "features": {
+        "byte_entropy": 1.1948290190002908,
+        "sparsity": 0.902099609375,
+        "autocorr1": -0.00686729789717673,
+        "diff_rel": 1.4192343926063111,
+        "distinct_ratio": 0.09814453125
+      }
+    },
+    {
+      "kind": "steps",
+      "chosen": "bzt_fl_lossless",
+      "reason": "smooth block (low byte entropy, small diffs): lossless XOR packing",
+      "chosen_bytes": 10745,
+      "oracle_bytes": 5652,
+      "oracle_codec": "lzma_raw",
+      "gap": 0.5260120986505351,
+      "select_ms": 0.0012700038496404886,
+      "features": {
+        "byte_entropy": 3.7652154790324963,
+        "sparsity": 0.000244140625,
+        "autocorr1": 0.9999999998538376,
+        "diff_rel": 1.7093332196619825e-05,
+        "distinct_ratio": 1.0
+      }
+    },
+    {
+      "kind": "drift",
+      "chosen": "bzt_fy_lossy",
+      "reason": "highly correlated block: block range tiny, 32-bit hull is near-exact",
+      "chosen_bytes": 16477,
+      "oracle_bytes": 16477,
+      "oracle_codec": "bzt_fy_lossy",
+      "gap": 1.0,
+      "select_ms": 0.0015800032997503877,
+      "features": {
+        "byte_entropy": 7.405415245403365,
+        "sparsity": 0.0,
+        "autocorr1": 0.9997421911234924,
+        "diff_rel": 0.02270113243216905,
+        "distinct_ratio": 1.0
+      }
+    },
+    {
+      "kind": "smooth",
+      "chosen": "bzt_fy_lossy",
+      "reason": "highly correlated block: block range tiny, 32-bit hull is near-exact",
+      "chosen_bytes": 16477,
+      "oracle_bytes": 16477,
+      "oracle_codec": "bzt_fy_lossy",
+      "gap": 1.0,
+      "select_ms": 0.0015999976312741637,
+      "features": {
+        "byte_entropy": 7.181900793732893,
+        "sparsity": 0.0,
+        "autocorr1": 0.999987667974599,
+        "diff_rel": 0.004970213593278036,
+        "distinct_ratio": 1.0
+      }
+    },
+    {
+      "kind": "noise",
+      "chosen": "bzt_fy_lossy",
+      "reason": "white-noise-like block: only a bounded-lossy path wins",
+      "chosen_bytes": 16477,
+      "oracle_bytes": 16477,
+      "oracle_codec": "bzt_fy_lossy",
+      "gap": 1.0,
+      "select_ms": 0.0012800010154023767,
+      "features": {
+        "byte_entropy": 7.614035963958234,
+        "sparsity": 0.0,
+        "autocorr1": 0.006055355890626897,
+        "diff_rel": 1.40985265827276,
+        "distinct_ratio": 1.0
+      }
+    },
+    {
+      "kind": "sparse",
+      "chosen": "lzma_raw",
+      "reason": "sparse block: byte-level repetition dominates",
+      "chosen_bytes": 4296,
+      "oracle_bytes": 4296,
+      "oracle_codec": "lzma_raw",
+      "gap": 1.0,
+      "select_ms": 0.0010000003385357559,
+      "features": {
+        "byte_entropy": 1.3153963068542402,
+        "sparsity": 0.89111328125,
+        "autocorr1": -0.02231620247421688,
+        "diff_rel": 1.4300810006153946,
+        "distinct_ratio": 0.109130859375
+      }
+    },
+    {
+      "kind": "steps",
+      "chosen": "bzt_fl_lossless",
+      "reason": "smooth block (low byte entropy, small diffs): lossless XOR packing",
+      "chosen_bytes": 10745,
+      "oracle_bytes": 5652,
+      "oracle_codec": "lzma_raw",
+      "gap": 0.5260120986505351,
+      "select_ms": 0.0011500014807097614,
+      "features": {
+        "byte_entropy": 3.7652154790324963,
+        "sparsity": 0.000244140625,
+        "autocorr1": 0.9999999998538376,
+        "diff_rel": 1.7093332196619825e-05,
+        "distinct_ratio": 1.0
+      }
+    },
+    {
+      "kind": "drift",
+      "chosen": "bzt_fy_lossy",
+      "reason": "highly correlated block: block range tiny, 32-bit hull is near-exact",
+      "chosen_bytes": 16477,
+      "oracle_bytes": 16477,
+      "oracle_codec": "bzt_fy_lossy",
+      "gap": 1.0,
+      "select_ms": 0.00141999771585688,
       "features": {
         "byte_entropy": 7.4676682124046705,
         "sparsity": 0.0,

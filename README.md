@@ -368,10 +368,17 @@ sparse 20.60x -> 26.83x (+30 %); long smooth series pick 16384, a counter-like r
 Per-block bit width was measured and rejected: on the channel it targets it is 22 % worse.
 
 **Real spacecraft** (JPL Horizons for Parker/Voyager 1/Moon, SatNOGS TLE + SGP4 for ISS and
-GOES-16), 30 channels, median ratio against ZFP: 1.79x at 1 % allowed error, 1.75x at 0.1 %,
-1.38x at 0.01 %, then 0.75x at 0.001 % - the crossover is between 1e-4 and 1e-5, and below it
-ZFP wins. At float32's own error we are 0.88x of float32, so BZT-2L is a codec for lossy
+GOES-16), 30 channels, median ratio against ZFP: 2.65x at 1 % allowed error, 1.86x at 0.1 %,
+1.39x at 0.01 %, then 0.76x at 0.001 % - the crossover is between 1e-4 and 1e-5, and below it
+ZFP wins. At float32's own error we are 0.86x of float32, so BZT-2L is a codec for lossy
 budgets of 1e-4 and looser, not a float32 replacement.
+
+Bit accounting (`bztx/bitacct.py`) on those streams found two real defects in the tapered
+hull code: block extremes decoded to half the block range (`frexp(0)`) and the mantissa
+carry stepped into the smaller octave (0.4995 decoded as 0.125). Both are fixed in Python
+and in the C kernel, with the kernel still byte-identical, and they are worth +48 % at 1 %
+error - telemetry 18.91x -> 38.28x at block 1024, flow pressure 7.76x -> 10.32x, which
+ended ZFP's last 1 % win on OMNI2.
 
 What did **not** survive: the `10^9x` accumulation claim (≈3x in a realistic pipeline, and
 stochastic rounding reaches the same order), the drift claim (bit-identical to float32 below ½),

@@ -61,7 +61,7 @@ def _table_2l(x, targets, wraps=("none", "zstd", "lzma")):
                             import zstandard as zstd_mod
                             b = zstd_mod.ZstdCompressor(level=19).compress(blob)
                         elif wrap == "lzma":
-                            b = lzma.compress(blob, preset=9)
+                            b = lzma.compress(blob, preset=6)
                         else:
                             b = blob
                     except Exception:               # noqa: BLE001
@@ -92,7 +92,7 @@ def _unused_2l(x, target, wraps=("none", "zstd", "lzma")):
                     import zstandard as zstd_mod   # optional
                     b = zstd_mod.ZstdCompressor(level=19).compress(blob)
                 else:
-                    b = lzma.compress(blob, preset=9)
+                    b = lzma.compress(blob, preset=6)
                 try:
                     rec, _ = decode(blob)
                 except ValueError:

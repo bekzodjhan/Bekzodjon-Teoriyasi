@@ -68,6 +68,9 @@ implementation audited below).
 | M9 | v1.2 quoted encode speed as "5–20× slower than ZFP" | true only for the LZMA mode | two modes measured: zstd-3 is 8–13 % behind, and ahead on counter-like |
 | M10 | "ISS" data was actually asteroid 25544 (2×10⁸ km arc) | orbit radius check before use | LEO/GEO rows rebuilt from SatNOGS TLE + SGP4 |
 | M11 | ratio quoted at equal *allowed* error flatters BZT | ZFP's achieved error is below its tolerance | both the allowed-error and achieved-error numbers are published |
+| M12 | block min/max decoded to half the block range (`frexp(0)`) | bit accounting at 10⁻⁷ | extremes coded at the top of the taper, property test added |
+| M13 | mantissa carry moved to the smaller octave (0.4995 → 0.125) | property test over 240 cases | carry steps down in Python and C |
+| M14 | two benchmark paths disagreed on P_dyn (8.89× vs 10.32×) | cross-check of block_search against realdat | both now call `encode_best`, lzma-6 |
 
 ### Low
 | # | Issue | Evidence | Proposed fix |

@@ -6,9 +6,9 @@
       "rc": 0,
       "sec": 0.1,
       "tail": [
-        "  Python         83 files   12984 lines",
+        "  Python         84 files   13235 lines",
         "  Shell           6 files     380 lines",
-        "tests: 10 files, 107 functions"
+        "tests: 10 files, 110 functions"
       ]
     },
     {
@@ -34,7 +34,7 @@
     {
       "module": "bztx.countertests",
       "rc": 0,
-      "sec": 9.7,
+      "sec": 9.6,
       "tail": [
         "bzt32               2.39e-07    5.44e-06    6.49e-04",
         "bzt32_wide          1.66e-12    1.99e-12    5.37e-11",
@@ -60,6 +60,7 @@
     "mathcheck.json",
     "memory.json",
     "memory_peaked.json",
+    "native.json",
     "rate_distortion.json",
     "realdat.json",
     "security.json",

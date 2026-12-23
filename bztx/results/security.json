@@ -38,19 +38,19 @@
   "hostile_headers": {
     "huge_count_lossless": {
       "result": "ValueError: not a BZT-FL stream",
-      "ms": 0.0015499972505494952
+      "ms": 0.0014899997040629387
     },
     "huge_count_lossy": {
       "result": "ValueError: not a BZT-FY stream",
-      "ms": 0.0012000018614344299
+      "ms": 0.0013499957276508212
     },
     "zero_block_lossy": {
       "result": "ValueError: invalid metadata",
-      "ms": 0.0021599989850074053
+      "ms": 0.002039996616076678
     },
     "bad_version": {
       "result": "ValueError: not a BZT-FY stream",
-      "ms": 0.0007900016498751938
+      "ms": 0.0007799972081556916
     }
   },
   "random_bits_bit_exact": true,

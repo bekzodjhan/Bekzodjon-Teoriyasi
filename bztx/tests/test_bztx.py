@@ -143,3 +143,41 @@ def test_twolayer_negative_and_constant():
     flat = np.full(1000, 3.25)
     rec, _ = decode(encode(flat, bits=12))
     assert np.allclose(rec, flat)
+
+
+# ------------------------------------------------------------------ native kernel
+
+def _native():
+    native = pytest.importorskip("bztx.native")
+    try:
+        native.build()
+    except RuntimeError as e:                       # no C compiler on this machine
+        pytest.skip(f"no C toolchain: {e}")
+    return native
+
+
+def test_native_is_byte_identical_to_python():
+    native = _native()
+    from bztx.twolayer import encode as py_encode
+    x = 7000 + 300 * np.sin(np.linspace(0, 40, 20_000)) + 5 * np.sin(np.linspace(0, 900, 20_000))
+    for bits, block in ((10, 1024), (14, 1024), (18, 512)):
+        assert py_encode(x, bits=bits, block=block) == native.encode(x, bits=bits, block=block)
+
+
+def test_native_decodes_python_and_back():
+    native = _native()
+    from bztx.twolayer import decode as py_decode
+    from bztx.twolayer import encode as py_encode
+    x = np.linspace(-5e6, 5e6, 10_000)
+    blob_py = py_encode(x, bits=16)
+    blob_c = native.encode(x, bits=16)
+    assert np.array_equal(py_decode(blob_c)[0], native.decode(blob_py)[0])
+
+
+def test_native_rejects_corruption():
+    native = _native()
+    blob = native.encode(np.linspace(0, 1, 5000), bits=14)
+    bad = bytearray(blob)
+    bad[len(bad) // 2] ^= 0xFF
+    with pytest.raises(ValueError):
+        native.decode(bytes(bad))

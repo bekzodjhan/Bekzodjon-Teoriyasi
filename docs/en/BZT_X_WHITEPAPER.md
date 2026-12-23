@@ -281,11 +281,45 @@ The last row is the theorem making a prediction on real data and being right: wh
 below the half-way point, BZT-R32 stores the same bits as float32, so there is no gain and no
 loss.
 
-### 6.5 What is still missing
+### 6.5 Native kernel (`bztx/native/bzt2l.c`)
 
-* No native kernel: encode/decode is NumPy, ~50× slower than ZFP. **Blocked** in this version.
+400 lines of C, no dependencies, same stream format as the Python reference. The unit tests
+require **byte-identical output** between the two implementations; that is the contract, and it
+caught two real defects while it was being written.
+
+| Implementation | encode MB/s | decode MB/s | note |
+|---|---|---|---|
+| Python / NumPy | 31.7 | 21.4 | reference |
+| **C kernel** | **127.1** | **224.8** | 4.0× / 10.5× faster |
+| ZFP (C, SIMD) | 296 | 243 | different codec |
+
+End-to-end at a target error of 0.1 % of range, 1 000 000 values:
+
+| Data | BZT-2L config | ratio | enc MB/s | dec MB/s | ZFP ratio | ZFP enc/dec |
+|---|---|---|---|---|---|---|
+| telemetry | 13 bit + residual + lzma | **25.96×** | 18 | 348 | 5.33× | 419 / 427 |
+| counter-like | 9 bit, no residual + lzma | **5797×** | 76 | 439 | 6.42× | 494 / 497 |
+| random | 13 bit + residual + lzma | **6.80×** | 21 | 148 | 4.66× | 352 / 269 |
+
+Reading, without spin: **decode is now competitive** (348–439 MB/s versus ZFP's 427–497 MB/s).
+**Encode is 5–20× slower**, and the reason is not the kernel (127–271 MB/s) but LZMA (5–18 MB/s) —
+a ratio-first choice. With zstd the encode speed rises and the ratio falls; the knob is the
+wrapper, not the format.
+
+### 6.6 Bit-exactness across implementations, and what broke it
+
+The first C build decoded the same bytes into *different* values than NumPy — in the last bit.
+Cause: `gcc -march=native` contracts `u*rng + lo` into a single FMA instruction, which is not the
+same as separate multiply and add in binary64. The kernel is therefore built with
+`-ffp-contract=off -fno-fast-math`, and `bztx/tests/test_bztx.py` compares **bytes** and **decoded
+values** against the reference on every run. Anyone porting this format must do the same; a
+"bit-exact" claim is worthless without disabling FP contraction.
+
+### 6.7 What is still missing
+
+* No SIMD intrinsics, no multi-threading, no GPU. The kernel is scalar C.
 * Block size and base width are chosen by a linear sweep, not analysed.
-* No GPU, no SIMD, no multi-threaded variant.
+* LZMA is a ratio-first wrapper; a zstd-level-3 mode is measured but not tuned.
 
 ## 7. Vectors and memory
 
@@ -383,7 +417,7 @@ reruns the P0 set in ~11 s, the full set in ~31 s on 4 cores. No RNG without a f
 | BZT-Vector | **partial** | §7 | RaBitQ, GPU kernel |
 | BZT-Memory | **partial** | §7 | real model, softmax in reduced format |
 | BZT-AI (training) | **blocked** | — | no GPU, no model, no budget |
-| BZT-Compute (C/SIMD/CUDA) | **blocked** | — | no compiled kernel in this version |
+| **BZT-Compute (C kernel)** | **partial** | §6.5, byte-identical to Python | SIMD, threads, GPU |
 | BZT-Nav | **blocked** | — | SPICE/SatNOGS data not yet wired |
 | BZT-Security | **completed** | §9 | — |
 | BZT-Quantum | **blocked** | — | no device, no simulator budget |
@@ -470,8 +504,21 @@ measured comparison against posit32, linear/linear-log takum32 and float32/16/8.
 - **Tezlik da'vo qilinmaydi:** BZT-2L NumPy'da, ZFP C+SIMD — biz ~50× sekinroq. Native kernel
   hali yozilmagan (bloklangan).
 
-**Keyingi qadam (P2):** BZT-2L uchun C/C++ yadro (yoki Rust) → tezlikni tenglashtirish; keyin
-SPICE orbital ma'lumot + SatNOGS; keyin `bzt2l` ni `v2-yadro-halqa` hujjatlariga ulash.
+**P2 (native yadro) bajarildi:**
+
+- **`bztx/native/bzt2l.c`** — 400 satr C, tashqi bog'liqlik yo'q, Python bilan **bayt-aniq**
+  moslik (testlar buni har safar tekshiradi).
+- **Tezlik:** yadro 127 MB/s kodlash, 225 MB/s ochish (Python 31.7 / 21.4 — ya'ni **4× va 10×**
+  tez). ZFP: 296 / 243.
+- **Uchdan-uchiga (0.1 % xato, 1 mln qiymat):** telemetriya **25.96×** (zfp 5.33×), counter
+  **5797×** (zfp 6.42×), random **6.80×** (zfp 4.66×). Ochish tezligi endi raqobatbardosh
+  (348–439 MB/s vs zfp 427–497), kodlash esa LZMA tufayli 5–20× sekin.
+- **Topilgan xato:** `-march=native` `u*rng + lo` ni FMA ga birlashtirib, oxirgi bitni
+  o'zgartirardi. Shuning uchun `-ffp-contract=off -fno-fast-math`; bayt-aniqlik testi shu bilan
+  ushlab turiladi. "Bit-exact" da'vosi bu bayroqsiz ma'nosiz.
+
+**Keyingi qadam (P3):** SIMD/ko'p oqimli yadro; SPICE orbital ma'lumot + SatNOGS; qoldiq
+chegarasini blok bo'yicha tanlash (ZFP yutgan hollarda).
 
 ---
 
@@ -484,6 +531,8 @@ python3 -m bztx.run_all --quick          # audit, math, thresholds, counter-test
 python3 -m bztx.run_all                  # + compression, vector, memory, adaptive (~60 s)
 python3 -m bztx.rate_distortion          # BZT-2L vs ZFP, rate-distortion (~4 min)
 python3 -m bztx.realdat                  # NASA OMNI2 real telemetry (~2 min, sample in data/)
+python3 -m bztx.native                   # C kernel vs NumPy vs ZFP (~1 min, needs a C compiler)
+cd bztx/native && make bench             # scalar kernel micro-benchmark
 python3 tools/md2pdf.py docs/en/BZT_X_FULL.md docs/en/BZT_X_FULL.pdf "BZT-X"
 ```
 

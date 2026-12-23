@@ -244,6 +244,7 @@ gns/                       BZT-GNS v0.1: 12-lik sonlar tarmoq ko'rinishida (prot
 tools/book/                kitoblarni teradigan reportlab skriptlari
 docs/en/                   inglizcha matematik yadro, 1 betlik xulosa, yuborish rejasi
 docs/uz/murojaat/          murojaat xati, ilmiy annotatsiya, yuborish yo'riqnomasi (PDF/DOCX)
+docs/uz/BIRJA_SINOVI.md    birjada sinov: aniqlik, tick chegarasi, komissiya (MD + PDF)
 docs/arhiv/                2025–26 HPC paketi va nazariy qoralamalar (arxiv)
 ```
 

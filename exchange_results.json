@@ -1,0 +1,215 @@
+{
+  "source": "Binance public REST (data-api.binance.vision)",
+  "symbols": {
+    "BTCUSDT": {
+      "tick_size": "0.01000000",
+      "last_price": "46314.63000000",
+      "representability": {
+        "n": 1000,
+        "exact_recovery_pct": 2.9,
+        "mean_err_ticks": 0.0844,
+        "p99_err_ticks": 0.1875,
+        "max_err_ticks": 0.1875
+      },
+      "boundary": {
+        "1_tick": {
+          "comparisons": 2000,
+          "order_flips": 0
+        },
+        "2_tick": {
+          "comparisons": 2000,
+          "order_flips": 0
+        },
+        "5_tick": {
+          "comparisons": 2000,
+          "order_flips": 0
+        },
+        "10_tick": {
+          "comparisons": 2000,
+          "order_flips": 0
+        }
+      },
+      "sub_tick": {
+        "tick/10": {
+          "float32": 190,
+          "bzt_r32": 580,
+          "n": 1000
+        },
+        "tick/100": {
+          "float32": 44,
+          "bzt_r32": 39,
+          "n": 1000
+        },
+        "tick/1000": {
+          "float32": 0,
+          "bzt_r32": 0,
+          "n": 1000
+        },
+        "tick/10000": {
+          "float32": 0,
+          "bzt_r32": 0,
+          "n": 1000
+        },
+        "tick/100000": {
+          "float32": 0,
+          "bzt_r32": 0,
+          "n": 1000
+        }
+      }
+    },
+    "ETHUSDT": {
+      "tick_size": "0.01000000",
+      "last_price": "1489.22000000",
+      "representability": {
+        "n": 1000,
+        "exact_recovery_pct": 2.9,
+        "mean_err_ticks": 0.003,
+        "p99_err_ticks": 0.0059,
+        "max_err_ticks": 0.0059
+      },
+      "boundary": {
+        "1_tick": {
+          "comparisons": 2000,
+          "order_flips": 0
+        },
+        "2_tick": {
+          "comparisons": 2000,
+          "order_flips": 0
+        },
+        "5_tick": {
+          "comparisons": 2000,
+          "order_flips": 0
+        },
+        "10_tick": {
+          "comparisons": 2000,
+          "order_flips": 0
+        }
+      },
+      "sub_tick": {
+        "tick/10": {
+          "float32": 1000,
+          "bzt_r32": 1000,
+          "n": 1000
+        },
+        "tick/100": {
+          "float32": 793,
+          "bzt_r32": 1000,
+          "n": 1000
+        },
+        "tick/1000": {
+          "float32": 61,
+          "bzt_r32": 196,
+          "n": 1000
+        },
+        "tick/10000": {
+          "float32": 0,
+          "bzt_r32": 0,
+          "n": 1000
+        },
+        "tick/100000": {
+          "float32": 0,
+          "bzt_r32": 0,
+          "n": 1000
+        }
+      }
+    },
+    "DOGEUSDT": {
+      "tick_size": "0.00001000",
+      "last_price": "0.04838000",
+      "representability": {
+        "n": 1000,
+        "exact_recovery_pct": 0.0,
+        "mean_err_ticks": 0.0001,
+        "p99_err_ticks": 0.0002,
+        "max_err_ticks": 0.0002
+      },
+      "boundary": {
+        "1_tick": {
+          "comparisons": 2000,
+          "order_flips": 0
+        },
+        "2_tick": {
+          "comparisons": 2000,
+          "order_flips": 0
+        },
+        "5_tick": {
+          "comparisons": 2000,
+          "order_flips": 0
+        },
+        "10_tick": {
+          "comparisons": 2000,
+          "order_flips": 0
+        }
+      },
+      "sub_tick": {
+        "tick/10": {
+          "float32": 1000,
+          "bzt_r32": 1000,
+          "n": 1000
+        },
+        "tick/100": {
+          "float32": 1000,
+          "bzt_r32": 1000,
+          "n": 1000
+        },
+        "tick/1000": {
+          "float32": 1000,
+          "bzt_r32": 1000,
+          "n": 1000
+        },
+        "tick/10000": {
+          "float32": 323,
+          "bzt_r32": 1000,
+          "n": 1000
+        },
+        "tick/100000": {
+          "float32": 0,
+          "bzt_r32": 82,
+          "n": 1000
+        }
+      }
+    }
+  },
+  "unit_distance": [
+    {
+      "d": "1e-2",
+      "float32_d_rel_err": 9.537e-07,
+      "bzt_d_rel_err": 2.235e-08
+    },
+    {
+      "d": "1e-4",
+      "float32_d_rel_err": 0.0001659,
+      "bzt_d_rel_err": 2.526e-08
+    },
+    {
+      "d": "1e-6",
+      "float32_d_rel_err": 0.01328,
+      "bzt_d_rel_err": 2.525e-09
+    },
+    {
+      "d": "1e-8",
+      "float32_d_rel_err": 1.0,
+      "bzt_d_rel_err": 6.077e-09
+    },
+    {
+      "d": "1e-10",
+      "float32_d_rel_err": 1.0,
+      "bzt_d_rel_err": 8.274e-08
+    }
+  ],
+  "pnl_drift": {
+    "trades": 200000,
+    "fee_bps_per_side": 10,
+    "total_fee_usdt": 9267.42,
+    "float64_drift_usdt": 4.692993e-09,
+    "float32_drift_usdt": 2.764633,
+    "float32_drift_ticks": 276.4633,
+    "float32_drift_pct": 0.0298
+  },
+  "breakeven_win_rate": {
+    "tp1_sl1_fee0.10": 60.0,
+    "tp2_sl1_fee0.10": 40.0,
+    "tp1_sl1_fee0.075": 57.5,
+    "tp0.5_sl0.5_fee0.10": 70.0
+  }
+}

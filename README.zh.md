@@ -4,7 +4,7 @@
 
 **把多位数字压缩进一个单元的编码理论，以及它的可运行实现。**
 
-**语言：** [O'zbekcha](README.md) · [English](README.en.md) · [Русский](README.ru.md) · **中文** · [日本語](README.ja.md) · [Deutsch](README.de.md)
+**语言：** [O'zbekcha](README.md) · [English](README.en.md) · [Русский](README.ru.md) · **中文** · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Türkçe](README.tr.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md)
 
 ---
 

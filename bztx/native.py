@@ -32,7 +32,7 @@ def build(force: bool = False) -> pathlib.Path:
     # -ffp-contract=off: without it GCC fuses u*rng+lo into an FMA and the decoded
     # values differ from the NumPy reference in the last bit.
     cmd = [cc, "-O3", "-march=native", "-ffp-contract=off", "-fno-fast-math",
-           "-shared", "-fPIC", "-o", str(LIB), str(SRC), "-lm"]
+           "-fexcess-precision=standard", "-shared", "-fPIC", "-o", str(LIB), str(SRC), "-lm"]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError(f"build failed: {r.stderr}")

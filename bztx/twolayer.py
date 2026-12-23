@@ -119,7 +119,7 @@ def encode(x, bits: int = 14, block: int = 1024, *, planes: bool = True,
     idx = np.flatnonzero(err > rel_tol * rng[np.minimum(np.arange(n) // block, len(lo) - 1)])
     res_blob = b""
     if residual and idx.size:
-        res_codes = bzt32_encode(np.clip(u_hat[idx] + (u[idx] - u_hat[idx]), 0.0, 1.0))
+        res_codes = bzt32_encode(np.clip(u[idx], 0.0, 1.0))
         payload = bytearray()
         for i in idx:
             _put_varint(payload, int(i))

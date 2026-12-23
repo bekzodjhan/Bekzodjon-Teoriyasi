@@ -159,9 +159,18 @@ def _native():
 def test_native_is_byte_identical_to_python():
     native = _native()
     from bztx.twolayer import encode as py_encode
-    x = 7000 + 300 * np.sin(np.linspace(0, 40, 20_000)) + 5 * np.sin(np.linspace(0, 900, 20_000))
-    for bits, block in ((10, 1024), (14, 1024), (18, 512)):
-        assert py_encode(x, bits=bits, block=block) == native.encode(x, bits=bits, block=block)
+    rng = np.random.default_rng(7)
+    cases = [
+        7000 + 300 * np.sin(np.linspace(0, 40, 20_000)) + 5 * np.sin(np.linspace(0, 900, 20_000)),
+        np.linspace(-5e6, 5e6, 20_000),
+        rng.standard_normal(20_000),
+        np.round(rng.standard_normal(20_000) * 100),
+        np.full(5000, 3.25),
+        np.concatenate([np.zeros(3000), np.ones(3000)]),
+    ]
+    for x in cases:
+        for bits, block in ((10, 1024), (14, 1024), (18, 512), (12, 333)):
+            assert py_encode(x, bits=bits, block=block) == native.encode(x, bits=bits, block=block)
 
 
 def test_native_decodes_python_and_back():

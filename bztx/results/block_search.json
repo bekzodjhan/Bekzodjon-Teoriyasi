@@ -1,0 +1,1411 @@
+{
+ "blocks": [
+  512,
+  1024,
+  2048,
+  4096,
+  8192,
+  16384
+ ],
+ "targets": [
+  0.01,
+  0.0001
+ ],
+ "datasets": {
+  "telemetry": {
+   "n": 50000,
+   "targets": {
+    "1e-02": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 12.363613884338392,
+        "bits": 10,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 15.202189115232594,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 15.252621544327932,
+        "bits": 10,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 18.910741301059,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "2048": {
+       "zstd": {
+        "ratio": 18.607247522910175,
+        "bits": 11,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 22.732439190725163,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "4096": {
+       "zstd": {
+        "ratio": 21.342439440828088,
+        "bits": 11,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 26.75943270002676,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "8192": {
+       "zstd": {
+        "ratio": 23.940627244433806,
+        "bits": 11,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 31.387319522912744,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "16384": {
+       "zstd": {
+        "ratio": 24.26742704604744,
+        "bits": 11,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 31.887755102040817,
+        "bits": 10,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 24.26742704604744,
+       "block": 16384,
+       "bits": 11,
+       "residual": true
+      },
+      "lzma": {
+       "ratio": 31.887755102040817,
+       "block": 16384,
+       "bits": 10,
+       "residual": true
+      },
+      "search_ms": 2070.5172559974017
+     }
+    },
+    "1e-04": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 6.227134739627929,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 7.008690776562938,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 7.218131947451999,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 8.107669855683477,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "2048": {
+       "zstd": {
+        "ratio": 7.99105002397315,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 9.11826388255676,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "4096": {
+       "zstd": {
+        "ratio": 8.79430129276229,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 9.989012086704625,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "8192": {
+       "zstd": {
+        "ratio": 9.462528387585163,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 10.792143319663285,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "16384": {
+       "zstd": {
+        "ratio": 9.563658099222954,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 10.89799476896251,
+        "bits": 17,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 9.563658099222954,
+       "block": 16384,
+       "bits": 17,
+       "residual": true
+      },
+      "lzma": {
+       "ratio": 10.89799476896251,
+       "block": 16384,
+       "bits": 17,
+       "residual": true
+      },
+      "search_ms": 6099.455508010578
+     }
+    }
+   }
+  },
+  "random": {
+   "n": 100000,
+   "targets": {
+    "1e-02": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 6.8327013084623,
+        "bits": 11,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 7.666066158150945,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 7.050321670926236,
+        "bits": 11,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 7.90107849721487,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "2048": {
+       "zstd": {
+        "ratio": 7.173086579155011,
+        "bits": 11,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 8.035678412149945,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "4096": {
+       "zstd": {
+        "ratio": 7.32030928306721,
+        "bits": 11,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 8.166932091959655,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "8192": {
+       "zstd": {
+        "ratio": 7.4674233655677105,
+        "bits": 11,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 8.223007976317737,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "16384": {
+       "zstd": {
+        "ratio": 7.485730326564986,
+        "bits": 11,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 8.269246671628215,
+        "bits": 10,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 7.485730326564986,
+       "block": 16384,
+       "bits": 11,
+       "residual": true
+      },
+      "lzma": {
+       "ratio": 8.269246671628215,
+       "block": 16384,
+       "bits": 10,
+       "residual": true
+      },
+      "search_ms": 4285.972879995825
+     }
+    },
+    "1e-04": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 4.558768220826733,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 4.682195949900503,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 4.68186712861089,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 4.787896198410419,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "2048": {
+       "zstd": {
+        "ratio": 4.791595541420349,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 4.882216526302941,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "4096": {
+       "zstd": {
+        "ratio": 4.865617720579738,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 4.947923109274882,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "8192": {
+       "zstd": {
+        "ratio": 4.930085228848394,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 5.006257822277847,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "16384": {
+       "zstd": {
+        "ratio": 4.988339755820769,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 5.054206363245811,
+        "bits": 17,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 4.988339755820769,
+       "block": 16384,
+       "bits": 17,
+       "residual": true
+      },
+      "lzma": {
+       "ratio": 5.054206363245811,
+       "block": 16384,
+       "bits": 17,
+       "residual": true
+      },
+      "search_ms": 14687.696116001462
+     }
+    }
+   }
+  },
+  "weights": {
+   "n": 100000,
+   "targets": {
+    "1e-02": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 7.107888868157547,
+        "bits": 10,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 8.23011398707872,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 7.382457435518848,
+        "bits": 10,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 8.550297122825018,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "2048": {
+       "zstd": {
+        "ratio": 7.573821087411362,
+        "bits": 10,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 8.74737578726382,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "4096": {
+       "zstd": {
+        "ratio": 7.784675865558648,
+        "bits": 10,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 9.0049527239982,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "8192": {
+       "zstd": {
+        "ratio": 7.898738176576292,
+        "bits": 11,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 9.1453655859893,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "16384": {
+       "zstd": {
+        "ratio": 7.9861839018498,
+        "bits": 11,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 9.23744861669207,
+        "bits": 10,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 7.9861839018498,
+       "block": 16384,
+       "bits": 11,
+       "residual": true
+      },
+      "lzma": {
+       "ratio": 9.23744861669207,
+       "block": 16384,
+       "bits": 10,
+       "residual": true
+      },
+      "search_ms": 4241.6010800079675
+     }
+    },
+    "1e-04": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 4.55715815617381,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 4.704664675025287,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 4.690706537672237,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 4.800307219662058,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "2048": {
+       "zstd": {
+        "ratio": 4.780714597314433,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 4.880548573659679,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "4096": {
+       "zstd": {
+        "ratio": 4.865351400004865,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 4.9496374390575895,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "8192": {
+       "zstd": {
+        "ratio": 4.930632168676927,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 5.006759124818505,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "16384": {
+       "zstd": {
+        "ratio": 4.990518015770037,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 5.068038415731191,
+        "bits": 17,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 4.990518015770037,
+       "block": 16384,
+       "bits": 17,
+       "residual": true
+      },
+      "lzma": {
+       "ratio": 5.068038415731191,
+       "block": 16384,
+       "bits": 17,
+       "residual": true
+      },
+      "search_ms": 14558.349518003524
+     }
+    }
+   }
+  },
+  "sparse": {
+   "n": 100000,
+   "targets": {
+    "1e-02": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 14.65496711791753,
+        "bits": 13,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 19.694731659281143,
+        "bits": 11,
+        "residual": true
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 14.737578984212368,
+        "bits": 12,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 20.595201318092883,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "2048": {
+       "zstd": {
+        "ratio": 14.406367614485603,
+        "bits": 13,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 19.644435713584127,
+        "bits": 13,
+        "residual": true
+       }
+      },
+      "4096": {
+       "zstd": {
+        "ratio": 16.33019657474127,
+        "bits": 12,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 21.260763261401085,
+        "bits": 12,
+        "residual": true
+       }
+      },
+      "8192": {
+       "zstd": {
+        "ratio": 20.08485852727775,
+        "bits": 11,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 26.82763246143528,
+        "bits": 11,
+        "residual": true
+       }
+      },
+      "16384": {
+       "zstd": {
+        "ratio": 20.47711682195147,
+        "bits": 11,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 26.106252447461166,
+        "bits": 11,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 20.47711682195147,
+       "block": 16384,
+       "bits": 11,
+       "residual": true
+      },
+      "lzma": {
+       "ratio": 26.82763246143528,
+       "block": 8192,
+       "bits": 11,
+       "residual": true
+      },
+      "search_ms": 5560.584674007259
+     }
+    },
+    "1e-04": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 10.89413623117357,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 14.121301984042928,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 11.479902994819694,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 14.972301242701002,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "2048": {
+       "zstd": {
+        "ratio": 11.890959897737744,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 15.770383220312253,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "4096": {
+       "zstd": {
+        "ratio": 12.17934079317957,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 16.250914113918906,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "8192": {
+       "zstd": {
+        "ratio": 12.348346865063439,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 16.68474180362059,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "16384": {
+       "zstd": {
+        "ratio": 12.592475995592633,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 16.921905406548778,
+        "bits": 17,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 12.592475995592633,
+       "block": 16384,
+       "bits": 17,
+       "residual": true
+      },
+      "lzma": {
+       "ratio": 16.921905406548778,
+       "block": 16384,
+       "bits": 17,
+       "residual": true
+      },
+      "search_ms": 14956.195083999773
+     }
+    }
+   }
+  },
+  "gps": {
+   "n": 200000,
+   "targets": {
+    "1e-02": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 12.113778666121547,
+        "bits": 9,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 13.301852282930398,
+        "bits": 9,
+        "residual": true
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 14.012348382011648,
+        "bits": 9,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 15.33859958585781,
+        "bits": 9,
+        "residual": true
+       }
+      },
+      "2048": {
+       "zstd": {
+        "ratio": 16.496035796397678,
+        "bits": 9,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 18.060321473722233,
+        "bits": 9,
+        "residual": true
+       }
+      },
+      "4096": {
+       "zstd": {
+        "ratio": 19.307348859659708,
+        "bits": 9,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 21.240441801189466,
+        "bits": 9,
+        "residual": true
+       }
+      },
+      "8192": {
+       "zstd": {
+        "ratio": 23.25378600703427,
+        "bits": 9,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 25.79812963560142,
+        "bits": 9,
+        "residual": true
+       }
+      },
+      "16384": {
+       "zstd": {
+        "ratio": 28.64713886700566,
+        "bits": 9,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 32.3912867438659,
+        "bits": 9,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 28.64713886700566,
+       "block": 16384,
+       "bits": 9,
+       "residual": true
+      },
+      "lzma": {
+       "ratio": 32.3912867438659,
+       "block": 16384,
+       "bits": 9,
+       "residual": true
+      },
+      "search_ms": 6251.707725998131
+     }
+    },
+    "1e-04": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 12.113778666121547,
+        "bits": 9,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 13.301852282930398,
+        "bits": 9,
+        "residual": true
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 13.887683360819373,
+        "bits": 9,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 15.20565650421957,
+        "bits": 9,
+        "residual": true
+       }
+      },
+      "2048": {
+       "zstd": {
+        "ratio": 15.505979493342121,
+        "bits": 9,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 17.262213015708614,
+        "bits": 9,
+        "residual": true
+       }
+      },
+      "4096": {
+       "zstd": {
+        "ratio": 15.99872010239181,
+        "bits": 9,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 18.61590729278168,
+        "bits": 9,
+        "residual": true
+       }
+      },
+      "8192": {
+       "zstd": {
+        "ratio": 16.642915838854968,
+        "bits": 9,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 20.25213913219584,
+        "bits": 9,
+        "residual": true
+       }
+      },
+      "16384": {
+       "zstd": {
+        "ratio": 18.034061834289513,
+        "bits": 9,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 22.901637467078896,
+        "bits": 9,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 18.034061834289513,
+       "block": 16384,
+       "bits": 9,
+       "residual": true
+      },
+      "lzma": {
+       "ratio": 22.901637467078896,
+       "block": 16384,
+       "bits": 9,
+       "residual": true
+      },
+      "search_ms": 6387.74358399678
+     }
+    }
+   }
+  },
+  "counter": {
+   "n": 100000,
+   "targets": {
+    "1e-02": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 518.4705119896306,
+        "bits": 9,
+        "residual": false
+       },
+       "lzma": {
+        "ratio": 719.4244604316547,
+        "bits": 9,
+        "residual": false
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 617.283950617284,
+        "bits": 9,
+        "residual": false
+       },
+       "lzma": {
+        "ratio": 781.25,
+        "bits": 9,
+        "residual": false
+       }
+      },
+      "2048": {
+       "zstd": {
+        "ratio": 352.42290748898677,
+        "bits": 14,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 412.37113402061857,
+        "bits": 14,
+        "residual": true
+       }
+      },
+      "4096": {
+       "zstd": {
+        "ratio": 362.3188405797101,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 448.4304932735426,
+        "bits": 15,
+        "residual": true
+       }
+      },
+      "8192": {
+       "zstd": {
+        "ratio": 341.88034188034186,
+        "bits": 16,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 420.16806722689074,
+        "bits": 15,
+        "residual": true
+       }
+      },
+      "16384": {
+       "zstd": {
+        "ratio": 348.280365694384,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 408.9979550102249,
+        "bits": 17,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 617.283950617284,
+       "block": 1024,
+       "bits": 9,
+       "residual": false
+      },
+      "lzma": {
+       "ratio": 781.25,
+       "block": 1024,
+       "bits": 9,
+       "residual": false
+      },
+      "search_ms": 2279.0373629977694
+     }
+    },
+    "1e-04": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 187.2220922068804,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 355.23978685612786,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 248.98848428260192,
+        "bits": 18,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 366.9724770642202,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "2048": {
+       "zstd": {
+        "ratio": 322.1908981071285,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 383.8771593090211,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "4096": {
+       "zstd": {
+        "ratio": 362.3188405797101,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 414.9377593360996,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "8192": {
+       "zstd": {
+        "ratio": 305.46009927453224,
+        "bits": 18,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 402.4144869215292,
+        "bits": 18,
+        "residual": true
+       }
+      },
+      "16384": {
+       "zstd": {
+        "ratio": 348.280365694384,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 408.9979550102249,
+        "bits": 17,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 362.3188405797101,
+       "block": 4096,
+       "bits": 17,
+       "residual": true
+      },
+      "lzma": {
+       "ratio": 414.9377593360996,
+       "block": 4096,
+       "bits": 17,
+       "residual": true
+      },
+      "search_ms": 9923.870881990297
+     }
+    }
+   }
+  },
+  "Bz_GSM": {
+   "n": 1440,
+   "targets": {
+    "1e-02": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 7.917525773195877,
+        "bits": 11,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 7.84741144414169,
+        "bits": 11,
+        "residual": true
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 7.669773635153129,
+        "bits": 10,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 7.741935483870968,
+        "bits": 10,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 7.917525773195877,
+       "block": 512,
+       "bits": 11,
+       "residual": true
+      },
+      "lzma": {
+       "ratio": 7.84741144414169,
+       "block": 512,
+       "bits": 11,
+       "residual": true
+      },
+      "search_ms": 42.245469987392426
+     }
+    },
+    "1e-04": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 4.470314318975553,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 4.5,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 4.5823389021479715,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 4.56418383518225,
+        "bits": 17,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 4.5823389021479715,
+       "block": 1024,
+       "bits": 17,
+       "residual": true
+      },
+      "lzma": {
+       "ratio": 4.56418383518225,
+       "block": 1024,
+       "bits": 17,
+       "residual": true
+      },
+      "search_ms": 79.62450900231488
+     }
+    }
+   }
+  },
+  "N_p": {
+   "n": 1435,
+   "targets": {
+    "1e-02": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 7.459389213775179,
+        "bits": 10,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 7.612732095490716,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 7.321428571428571,
+        "bits": 10,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 7.552631578947368,
+        "bits": 10,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 7.459389213775179,
+       "block": 512,
+       "bits": 10,
+       "residual": true
+      },
+      "lzma": {
+       "ratio": 7.612732095490716,
+       "block": 512,
+       "bits": 10,
+       "residual": true
+      },
+      "search_ms": 58.88568999944255
+     }
+    },
+    "1e-04": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 4.458252427184466,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 4.477379095163807,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 4.533965244865719,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 4.533965244865719,
+        "bits": 17,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 4.533965244865719,
+       "block": 1024,
+       "bits": 17,
+       "residual": true
+      },
+      "lzma": {
+       "ratio": 4.533965244865719,
+       "block": 1024,
+       "bits": 17,
+       "residual": true
+      },
+      "search_ms": 79.52691899845377
+     }
+    }
+   }
+  },
+  "P_dyn": {
+   "n": 1440,
+   "targets": {
+    "1e-02": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 7.634194831013916,
+        "bits": 10,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 7.762803234501348,
+        "bits": 10,
+        "residual": true
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 7.674883411059294,
+        "bits": 10,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 7.762803234501348,
+        "bits": 10,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 7.674883411059294,
+       "block": 1024,
+       "bits": 10,
+       "residual": true
+      },
+      "lzma": {
+       "ratio": 7.762803234501348,
+       "block": 512,
+       "bits": 10,
+       "residual": true
+      },
+      "search_ms": 42.712298993137665
+     }
+    },
+    "1e-04": {
+     "ladder": {
+      "512": {
+       "zstd": {
+        "ratio": 4.274582560296846,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 4.343891402714932,
+        "bits": 17,
+        "residual": true
+       }
+      },
+      "1024": {
+       "zstd": {
+        "ratio": 4.258780036968576,
+        "bits": 17,
+        "residual": true
+       },
+       "lzma": {
+        "ratio": 4.330827067669173,
+        "bits": 17,
+        "residual": true
+       }
+      }
+     },
+     "best": {
+      "zstd": {
+       "ratio": 4.274582560296846,
+       "block": 512,
+       "bits": 17,
+       "residual": true
+      },
+      "lzma": {
+       "ratio": 4.343891402714932,
+       "block": 512,
+       "bits": 17,
+       "residual": true
+      },
+      "search_ms": 68.13933901139535
+     }
+    }
+   }
+  }
+ }
+}

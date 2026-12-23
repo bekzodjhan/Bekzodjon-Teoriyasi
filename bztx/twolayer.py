@@ -118,7 +118,9 @@ def encode(x, bits: int = 14, block: int = 1024, *, planes: bool = True,
     err = np.abs(u_hat - u) * rng[np.minimum(np.arange(n) // block, len(lo) - 1)]
     idx = np.flatnonzero(err > rel_tol * rng[np.minimum(np.arange(n) // block, len(lo) - 1)])
     res_blob = b""
+    nres = 0
     if residual and idx.size:
+        nres = int(idx.size)
         res_codes = bzt32_encode(np.clip(u[idx], 0.0, 1.0))
         payload = bytearray()
         for i in idx:
@@ -127,11 +129,69 @@ def encode(x, bits: int = 14, block: int = 1024, *, planes: bool = True,
         res_blob = b"".join([struct.pack("!I", idx.size), bytes(payload)])
 
     head = bytearray(MAGIC)
-    head += struct.pack("!BQQQiIIB", VERSION, n, block, len(lo), bits, len(idx), planes, 1)
+    head += struct.pack("!BQQQiIIB", VERSION, n, block, len(lo), bits, nres, planes, 1)
     head += lo.astype("<f8").tobytes()
     head += hi.astype("<f8").tobytes()
     head += struct.pack("!I", zlib.crc32(base + res_blob) & 0xFFFFFFFF)
     return bytes(head) + base + res_blob
+
+
+def _base_u_bound(bits):
+    """Worst-case base error in u-space (u is normalised to the block range).
+
+    rel_tol in encode() is also u-space, so the two compare directly. Mixing in an
+    absolute block range here is what made the first version of the block search
+    return a 42 % error: it compared metres with metres-per-metre.
+    """
+    mbits = bits - 1 - EBITS
+    return 2.0 ** -(mbits + 1)
+
+
+def encode_best(x, rel_tol, blocks=(512, 1024, 2048, 4096, 8192, 16384),
+                bits_range=range(9, 19), wrap=None):
+    """Search block size, bits and residual use; return the smallest stream that meets rel_tol.
+
+    Block size matters more than anything else the encoder controls (whitepaper 6.9):
+    16384 wins on smooth telemetry, 1024 on a counter-like ramp, 512 on short real
+    channels, so it is searched rather than guessed. `wrap` (e.g. zstd) makes the
+    search score the bytes that actually ship.
+
+    Every candidate is decoded and checked, because the analytic bound is only
+    worst-case: on a smooth ramp a 9-bit base stays inside a 1 % tolerance even
+    though the bound says it cannot, and pruning on the bound cost 15 % there.
+    The cost is roughly 20 encodes per candidate block size, once per stream.
+    """
+    x = np.ascontiguousarray(np.asarray(x, dtype=np.float64).ravel())
+    n = x.size
+    scale = float(np.ptp(x)) or 1.0
+    measure = (lambda b: len(wrap(b))) if wrap else len
+
+    def candidate(block, bits, residual):
+        blob = encode(x, bits=bits, block=block, residual=residual,
+                      rel_tol=rel_tol if residual else 0.0)
+        rec, _ = decode(blob)
+        if float(np.max(np.abs(rec - x))) / scale > rel_tol * 1.0000001:
+            return None
+        return measure(blob), blob
+
+    best = None
+    for block in blocks:
+        if block > n:
+            continue
+        for bits in bits_range:                     # residual-free: first pass is cheapest
+            got = candidate(block, bits, False)
+            if got is not None:
+                if best is None or got[0] < best[0]:
+                    best = (got[0], got[1], block, bits, False)
+                break
+        for bits in bits_range:                     # with residuals: any width can win
+            got = candidate(block, bits, True)
+            if got is not None and (best is None or got[0] < best[0]):
+                best = (got[0], got[1], block, bits, True)
+    if best is None:
+        raise ValueError("no configuration meets the tolerance")
+    _, blob, block, bits, residual = best
+    return blob, {"block": block, "bits": bits, "residual": residual}
 
 
 def _put_varint(out: bytearray, n: int):

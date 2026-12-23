@@ -1,6 +1,6 @@
 # BZT-X
 
-**Universal Adaptive Numerical Computing — verification report (v1.3)**
+**Universal Adaptive Numerical Computing — verification report (v1.4)**
 
 Xudoyberdiyev Bekzodjon Xamroqul o'g'li · 2026-12-23 · MIT
 
@@ -365,6 +365,76 @@ values** against the reference on every run. Anyone porting this format must do 
 * Block size and base width are chosen by a linear sweep, not analysed.
 * LZMA is a ratio-first wrapper; a zstd-level-3 mode is measured but not tuned.
 
+### 6.9 Block size is the encoder's biggest lever
+
+The block is the unit that shares one `lo`/`hi` pair, so it decides how much range
+each value has to be coded against and how many 16-byte block headers are paid. Until
+v1.3 the encoder fixed it at 1024 and searched only `bits`. Searching the block as
+well (`encode_best` in `bztx/twolayer.py`) changes the result by more than any other
+knob — up to a factor of two.
+
+Target error 1 % of range, ratio mode (lzma-6), 100 000 values unless stated:
+
+| Data | 512 | 1024 | 2048 | 4096 | 8192 | 16384 | chosen | gain vs 1024 |
+|---|---|---|---|---|---|---|---|---|
+| telemetry | 15.20 | 18.91 | 22.73 | 26.76 | 31.39 | 31.89 | **16384** | +69 % |
+| random | 7.67 | 7.90 | 8.04 | 8.17 | 8.22 | 8.27 | **16384** | +5 % |
+| weights | 8.23 | 8.55 | 8.75 | 9.00 | 9.15 | 9.24 | **16384** | +8 % |
+| sparse | 19.69 | 20.60 | 19.64 | 21.26 | 26.83 | 26.11 | **8192** | +30 % |
+| gps | 13.30 | 15.34 | 18.06 | 21.24 | 25.80 | 32.39 | **16384** | +111 % |
+| counter | 719.42 | 781.25 | 412.37 | 448.43 | 420.17 | 409.00 | **1024** | +0 % |
+| Bz_GSM | 7.85 | 7.74 | — | — | — | — | **512** | +1 % |
+| N_p | 7.61 | 7.55 | — | — | — | — | **512** | +1 % |
+| P_dyn | 7.76 | 7.76 | — | — | — | — | **512** | +0 % |
+
+Same at 0.01 % of range:
+
+| Data | 512 | 1024 | 2048 | 4096 | 8192 | 16384 | chosen | gain vs 1024 |
+|---|---|---|---|---|---|---|---|---|
+| telemetry | 7.01 | 8.11 | 9.12 | 9.99 | 10.79 | 10.90 | **16384** | +34 % |
+| random | 4.68 | 4.79 | 4.88 | 4.95 | 5.01 | 5.05 | **16384** | +6 % |
+| weights | 4.70 | 4.80 | 4.88 | 4.95 | 5.01 | 5.07 | **16384** | +6 % |
+| sparse | 14.12 | 14.97 | 15.77 | 16.25 | 16.68 | 16.92 | **16384** | +13 % |
+| gps | 13.30 | 15.21 | 17.26 | 18.62 | 20.25 | 22.90 | **16384** | +51 % |
+| counter | 355.24 | 366.97 | 383.88 | 414.94 | 402.41 | 409.00 | **4096** | +13 % |
+| Bz_GSM | 4.50 | 4.56 | — | — | — | — | **1024** | +0 % |
+| N_p | 4.48 | 4.53 | — | — | — | — | **1024** | +0 % |
+| P_dyn | 4.34 | 4.33 | — | — | — | — | **512** | +0 % |
+
+Three readings:
+
+* Long smooth series want **large** blocks (telemetry and gps peak at 16384, sparse at
+  8192). The per-block header was the cost, not the range: at 16384 there are six
+  headers for 100 000 values.
+* A counter-like ramp wants **small** blocks (1024) because its per-block range grows
+  with the block and the codes stop repeating.
+* The short OMNI2 channels (1440 values) only admit 512 or 1024, so the search buys
+  1–2 % there. They are too short to profit from any of this.
+
+The search costs time: 2–15 s for 100 000 values (it decodes every candidate, see
+below), which is offline encoder work and changes nothing in the decoder — `block` was
+always in the header.
+
+#### Two hypotheses that did not survive measurement
+
+*Per-block bit width (format v2).* The obvious next step is to give every block its
+own `bits`, the way ZFP gives every block its own exponent. Measured as an upper bound
+by splitting the series into segments and coding each one independently, it is **worse**
+on the channel it was meant to fix: flow pressure 6.04× (4 segments) and 8 segments
+fail the tolerance outright, against 7.76× for one stream. The header and per-segment
+normalisation cost more than the adaptivity gains. Not implemented.
+
+*An 8-bit base.* Lowering the floor from 9 to 8 bits makes flow pressure worse, not
+better — 4.05× versus 7.76× — because the residual layer has to carry everything the
+base drops, and residuals cost 5–7 bytes each.
+
+#### Where ZFP still wins
+
+Flow pressure at 1 % error: ZFP 9.11×, BZT-2L 7.76× (−17 %). At 0.01 % the two are
+level (ZFP 4.33×, BZT-2L 4.34×). This is the one channel where a per-block exponent,
+not a per-block bit width, would help; we do not have it and the measurements above
+say the cheap approximation of it does not work.
+
 ## 7. Vectors and memory
 
 **Vectors** (`bztx/vector.py`, 4 000 × 128-dim, 100 queries, cosine, recall@10 against exact):
@@ -575,8 +645,27 @@ measured comparison against posit32, linear/linear-log takum32 and float32/16/8.
 - **Tuzatilgan da'vo:** v1.2 dagi "5–20× sekin kodlaydi" faqat LZMA rejimiga tegishli edi.
   zstd-3 bilan farq 8–13 % (ikki to'plamda), uchinchisida esa biz tezroqmiz.
 
-**Keyingi qadam (P4):** SIMD intrinsics (qadoqlash xotiraga bog'liq, shuning uchun foyda cheklangan);
-SPICE orbital ma'lumot + SatNOGS; qoldiq chegarasini blok bo'yicha tanlash.
+**P4 (blok o'lchami) bajarildi:**
+
+- **Blok — eng katta tutqich.** Kodlovchi endi blokni ham qidiradi (`encode_best`), 1024 da
+  qotib qolmaydi. 1 % xatoda: telemetriya 18.91 → **31.89×** (+69 %), gps 15.34 → **32.39×**
+  (+111 %), sparse 20.60 → **26.83×** (+30 %), weights +8 %, random +5 %. Uzun silliq
+  qatorlar 16384 ni, counter kabi rampalar 1024 ni, qisqa OMNI2 kanallari 512 ni tanlaydi.
+  Narxi: 100k qiymat uchun 2–15 s qidiruv (oflayn, dekoder o'zgarmaydi).
+- **Rad etilgan ikkita gipoteza, raqamlar bilan:**
+  (1) *per-blok bit kengligi* (format v2) — segmentlash bilan yuqori chegara o'lchandi:
+  oqim bosimi 7.76 → 6.04× (**yomonroq**), 8 segment umuman chegaraga sig'madi. Sarlavha va
+  segment normalizatsiyasi adaptivlik yutug'idan qimmat. Qilinmadi.
+  (2) *8-bitli baza* — 7.76 → 4.05× (**yomonroq**), qoldiqlar portlaydi.
+- **Yangi xato topildi va tuzatildi:** `residual=False` bo'lganda sarlavha `nres` yozardi-yu,
+  qoldiq yozilmasdi → dekoder "truncated residual header" berardi. Bu xato `try/except` ostida
+  yashiringan edi; endi test bilan qulflangan.
+- **Ochiq qolgan:** oqim bosimi (P_dyn) 1 % da ZFP 9.11× vs biz 7.76× (−17 %); 0.01 % da teng
+  (4.33 vs 4.34). Buni faqat per-blok eksponent hal qiladi — bizda yo'q.
+
+**Keyingi qadam (P5):** SPICE orbital ma'lumot + SatNOGS (avval NAIF yo'lini topish); SIMD
+profillash (qadoqlash xotiraga bog'liq, foyda cheklangan bo'lishi mumkin); P_dyn uchun per-blok
+eksponentni tadqiq qilish.
 
 ---
 

@@ -362,6 +362,11 @@ Two shipping modes, same target error (0.1 % of range), 4 threads:
 Decode beats ZFP in every case; encode is within 8-13 % on two of three sets and faster on the
 third.
 
+The encoder also searches the **block size** (`encode_best`), which turned out to be its biggest
+lever: at 1 % error telemetry goes 18.91x -> 31.89x (+69 %), gps 15.34x -> 32.39x (+111 %),
+sparse 20.60x -> 26.83x (+30 %); long smooth series pick 16384, a counter-like ramp picks 1024.
+Per-block bit width was measured and rejected: on the channel it targets it is 22 % worse.
+
 What did **not** survive: the `10^9x` accumulation claim (≈3x in a realistic pipeline, and
 stochastic rounding reaches the same order), the drift claim (bit-identical to float32 below ½),
 and BZT-FY does not beat ZFP or int8 where the boundary is irrelevant. Three defects were found

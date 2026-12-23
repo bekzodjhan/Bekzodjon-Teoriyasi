@@ -203,3 +203,35 @@ def test_native_threads_do_not_change_the_stream():
         assert native.encode(x, bits=14) == serial
     assert serial == py_encode(x, bits=14)
     native.set_threads(1)
+
+
+def test_residual_off_still_decodes():
+    from bztx.twolayer import decode, encode
+    x = np.linspace(0, 20, 5000)
+    blob = encode(x, bits=10, residual=False, rel_tol=1e-9)   # needs residuals, refused
+    rec, info = decode(blob)
+    assert info["residual_count"] == 0
+    assert rec.shape == x.shape
+    assert np.max(np.abs(rec - x)) > 1e-6          # bound is not claimed without them
+
+
+def test_encode_best_respects_the_bound_and_beats_a_fixed_block():
+    from bztx.twolayer import decode, encode, encode_best
+    x = 7000 + 300 * np.sin(np.linspace(0, 40, 20_000)) + 5 * np.sin(np.linspace(0, 900, 20_000))
+    span = float(np.ptp(x))
+    blob, info = encode_best(x, 1e-2)
+    rec, _ = decode(blob)
+    assert float(np.max(np.abs(rec - x))) / span <= 1e-2 * 1.0000001
+    assert info["block"] in (512, 1024, 2048, 4096, 8192, 16384)
+    fixed = encode(x, bits=10, block=1024, residual=True, rel_tol=1e-2)
+    assert len(blob) <= len(fixed)
+
+
+def test_encode_best_rejects_impossible_target():
+    from bztx.twolayer import encode_best
+    x = np.linspace(0, 1, 500)
+    try:
+        encode_best(x, 1e-12, bits_range=range(9, 12))
+    except ValueError:
+        return
+    raise AssertionError("expected ValueError for an unreachable tolerance")

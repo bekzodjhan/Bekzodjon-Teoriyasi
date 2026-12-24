@@ -1,6 +1,6 @@
 # BZT-X
 
-**Universal Adaptive Numerical Computing — verification report (v1.6)**
+**Universal Adaptive Numerical Computing — verification report (v1.7)**
 
 Xudoyberdiyev Bekzodjon Xamroqul o'g'li · 2026-12-23 · MIT
 
@@ -448,11 +448,25 @@ search, tolerance as a fraction of the channel span, median over the 30 channels
 | 1e-06 | 1.71 | 3.16 | **0.54×** |
 | 1e-07 | 1.69 | 2.72 | **0.62×** |
 
-That is the operating envelope, and it has a crossover: **BZT-2L wins for allowed errors
-of 10⁻⁴ and looser; ZFP wins below 10⁻⁵.** The reason is structural. Our base layer
-spends bits uniformly over the block range, so at 10⁻⁵ and tighter it needs 20+ bits per
-value and the residual layer - which stores float32 corrections - costs more than it
-saves; ZFP shares one exponent per 4-value block and degrades gracefully.
+That is the operating envelope, and it has **no crossover**: BZT-2L is smaller than
+ZFP at every tolerance measured, from 1 % down to 10⁻⁷.
+
+| Allowed error | BZT-2L | ZFP | BZT-2L / ZFP |
+|---|---|---|---|
+| 1e-02 | 19.37 | 7.31 | **2.65×** |
+| 1e-03 | 10.77 | 5.78 | **1.86×** |
+| 1e-04 | 6.50 | 4.67 | **1.39×** |
+| 1e-05 | 4.97 | 3.78 | **1.32×** |
+| 1e-06 | 4.01 | 3.16 | **1.27×** |
+| 1e-07 | 3.20 | 2.72 | **1.18×** |
+
+This contradicts what v1.5 published, and the correction is the point of §6.11. That
+version reported a crossover between 10⁻⁴ and 10⁻⁵ and explained it structurally - "our
+base spends bits uniformly, so it needs 20+ bits and the residual layer costs more than
+it saves". The explanation was wrong. The encoder's search stopped at 18 bits and the
+format at 25, so the search never reached the point where a wide base replaces the
+residual layer entirely. Raise the cap to 40 and bisect instead of scanning, and the
+crossover disappears: ISS.X meets 10⁻⁷ at 27 bits and 3.16×, against ZFP's 2.60×.
 
 #### Equal allowed error is not equal achieved error
 
@@ -464,9 +478,10 @@ is a contractual limit or a target.
 
 #### Against float32
 
-At float32's own error BZT-2L needs **0.86×** of float32's bytes and 0.69× of ZFP's. So
-BZT-2L is not a drop-in float32 replacement: it is a codec for lossy budgets of 10⁻⁴ and
-looser, where it beats ZFP by 1.4-2.7× and float32 by 5-6×.
+At float32's own error BZT-2L needs **0.69×** of float32's bytes (31 % fewer) and 0.82× of
+ZFP's. That is a different claim from v1.5, which reported 0.86× of float32 and
+said BZT-2L was not a float32 replacement. With the wide base it is one - on smooth
+state vectors, at float32's precision, for 31 % fewer bytes.
 
 #### OMNI2, one channel at a time
 
@@ -549,11 +564,71 @@ unimplemented:
 * *An 8-bit base*: 5.15× against 7.16× at 9 bits and 10.32×
   residual-free at 9 bits.
 
-What the accounting does point to, and what is **not** implemented: at 10⁻⁵ and tighter
-the residual layer should stop storing float32 corrections and instead add a second,
-dense refinement of the base - the exponent stream is nearly constant there and could be
-run-length coded away. That is a format v2 with its own tests; until it exists, the
-envelope in §6.10 is what we claim.
+**3. The search could not reach the answer, and the format forbade it.** The accounting
+above says the residual layer dominates at tight tolerance. The obvious response is
+"then widen the base until no residual is needed" - but `encode_best` scanned bits 9-18
+and `encode` rejected anything above 25, so the widest base the search could even try
+carried a quantum of 2⁻²⁰ of the range. Everything below that fell into the residual
+layer by construction. The v1.5 explanation for the crossover - "our base spends bits
+uniformly, so the residual layer costs more than it saves" - described a limit of the
+search, not of the codec.
+
+The search now bisects the residual-free width up to 40 bits (the error is monotone in
+`bits`), checks the neighbours, and tries residuals in a short window below that point.
+On a 400-sample Moon arc it returns the same configuration as an exhaustive scan over
+every block, width and residual flag. The format accepts 8-40 bits; streams with ≤25 bits
+decode exactly as before, so nothing published earlier is invalidated.
+
+The result is the envelope in §6.10 with no crossover, and a residual layer that is
+simply not used once a wide base is cheaper: at 10⁻⁷ on ISS.X the encoder picks 27 bits,
+no residuals, 3.16× against ZFP's 2.60×.
+
+The accounting still points at one unimplemented idea - run-length coding the exponent
+stream, which is nearly constant at tight tolerances - but with the cap lifted the
+residual layer is no longer the bottleneck, so it is a refinement, not a fix.
+
+### 6.12 Gaps and attitude
+
+Two conditions the envelope did not cover.
+
+**Ground-station gaps.** A station sees a satellite in passes, so the archive has holes.
+Real ISS state vectors are decimated in bursts - keep ten samples, drop the rest - and
+nothing is interpolated; the holes stay holes. ISS.X, ratio at 1 %, 0.1 %, 0.01 %
+(BZT-2L, ZFP in brackets):
+
+| Pattern | Samples | 1 % | 0.1 % | 0.01 % |
+|---|---|---|---|---|
+| keep10_drop0 | 8641 | 19.86 (7.39) | 10.75 (5.87) | 6.49 (4.39) |
+| keep10_drop10 | 4321 | 12.78 (7.13) | 8.07 (5.62) | 5.36 (4.23) |
+| keep10_drop30 | 2161 | 11.03 (6.99) | 7.24 (5.53) | 5.01 (4.18) |
+| keep5_drop25 | 1441 | 9.30 (6.35) | 6.45 (5.00) | 4.58 (3.84) |
+| keep3_drop27 | 865 | 7.72 (5.77) | 5.71 (4.53) | 4.21 (3.53) |
+
+Gaps cost ratio, as they must: 19.86× continuous down to 7.72× at 90 % loss. The lead
+over ZFP narrows from 2.69× to 1.34× for the same reason - the smoothness we exploit is
+what the gaps destroy. Both codecs degrade; neither collapses.
+
+**Attitude.** The LVLH frame is what flight software points in, and its quaternion is a
+normalised four-vector - a shape the position/velocity channels never exercise. It is
+derived here from the same real ISS position and velocity (no invented data), and the
+norm is checked to 10⁻¹² before coding:
+
+| Channel | 1 % | 0.1 % | 0.01 % |
+|---|---|---|---|
+| qw | 24.04 (7.22) | 13.07 (5.39) | 7.38 (4.43) |
+| qx | 20.00 (7.82) | 11.16 (5.70) | 6.65 (4.70) |
+| qy | 18.04 (7.11) | 10.26 (5.68) | 6.37 (4.35) |
+| qz | 28.85 (7.81) | 15.38 (5.72) | 8.06 (4.72) |
+
+That is the strongest result in the paper, and the easiest to overstate. This attitude is
+LVLH-to-inertial for a stable nadir-pointing satellite, so three of the four channels are
+nearly constant and the fourth is a slow sinusoid; a slew-heavy profile would be harder.
+What it does show is that a normalised four-vector is nothing special to the codec - it
+codes like any other smooth channel, with no special handling and no constraint
+violation.
+
+**Not covered:** attitude with slews, star-tracker noise, and time-tagged event records.
+Those need a data source we do not have.
 
 ## 7. Vectors and memory
 
@@ -822,8 +897,28 @@ measured comparison against posit32, linear/linear-log takum32 and float32/16/8.
   qatlam** bilan almashtirish kerak (format v2, hali yozilmagan). Shu sababli 10⁻⁵ dan pastda
   da'vo qilmaymiz.
 
-**Keyingi qadam (P7):** format v2 (ikkinchi zich qatlam + eksponent oqimi); o'zgaruvchan kadens
-(ground station uzilishlari); attitude/kvaternion kanallari.
+**P7 (qidiruv chegarasi, bo'shliqlar, kvaternionlar) bajarildi:**
+
+- **Uchinchi xato — va eng kattasi:** `encode_best` bitni 9–18 da qidirardi, format esa 25 dan
+  yuqorisini rad etardi. Ya'ni "keng baza" varianti **umuman sinalmagan**. 25 bitning kvanti
+  2⁻²⁰ — undan qattiqroq hamma narsa qoldiq qatlamiga tushardi. v1.5 dagi "kesishish" va uning
+  "strukturaviy sababi" — bu kodekning emas, **qidiruvning** chegarasi edi.
+- **Tuzatish:** chegara 40 bitga ko'tarildi, qidiruv esa **bisection** (xato bitga monoton) +
+  qo'shnilarni tekshirish + qoldiq oynasi. 400 nuqtali Oy yoyida **to'liq brute-force bilan
+  aynan bir xil** konfiguratsiyani topadi. ≤25 bitli eski oqimlar avvalgidek dekodlanadi.
+- **Yangi diapazon (30 kanal medianasi):** 10⁻² da 2.65×, 10⁻³ da 1.86×, 10⁻⁴ da 1.39×,
+  10⁻⁵ da **1.32×**, 10⁻⁶ da **1.27×**, 10⁻⁷ da **1.18×** — **kesishish yo'q**, hamma joyda
+  yutamiz. float32 ning o'z xatosida **0.69×** (ya'ni 31 % kichik) — endi float32 o'rnini
+  bosa olamiz.
+- **Bo'shliqlar (real ISS, 10 s):** uzluksiz 19.86× → 50 % yo'qotishda 12.78× → 90 % da 7.72×.
+  ZFP ustidagi farq 2.69× dan 1.34× ga tushadi — silliqlikni yo'qotish ikkalasiga ham tegadi.
+- **Kvaternionlar (real ISS holatidan LVLH, |q| = 1 ± 10⁻¹²):** 1 % da 18–29×, ZFP 7–8×.
+  **Ochiq aytaman:** bu nadir-pointing apparat uchun deyarli statik orientatsiya, ya'ni oson
+  holat; slew-li profil qiyinroq bo'lardi. Ko'rsatilgani — normalangan 4-vektor kodek uchun
+  alohida holat emas.
+
+**Keyingi qadam (P8):** slew-li attitude profili (yoki star-tracker) ma'lumoti; eksponent
+oqimini run-length qilish (endi bu optimallashtirish, tuzatish emas); ko'p yillik OMNI2.
 
 ---
 
@@ -920,6 +1015,7 @@ implementation audited below).
 | M12 | block min/max decoded to half the block range (`frexp(0)`) | bit accounting at 10⁻⁷ | extremes coded at the top of the taper, property test added |
 | M13 | mantissa carry moved to the smaller octave (0.4995 → 0.125) | property test over 240 cases | carry steps down in Python and C |
 | M14 | two benchmark paths disagreed on P_dyn (8.89× vs 10.32×) | cross-check of block_search against realdat | both now call `encode_best`, lzma-6 |
+| M15 | the v1.5 "crossover" was an artefact: search stopped at 18 bits, format at 25 | asked why a wide base was never tried | search bisects to 40 bits; envelope has no crossover |
 
 ### Low
 | # | Issue | Evidence | Proposed fix |

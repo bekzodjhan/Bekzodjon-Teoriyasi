@@ -2,7 +2,7 @@
   "blocks": 40,
   "size": 4096,
   "mean_gap": 0.8731179918931329,
-  "mean_select_ms": 0.0013732502338825725,
+  "mean_select_ms": 0.0011769996490329504,
   "by_kind": {
     "smooth": {
       "mean_gap": 1.0,
@@ -39,7 +39,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0024699984351173043,
+      "select_ms": 0.0018999999156221747,
       "features": {
         "byte_entropy": 7.181900793732893,
         "sparsity": 0.0,
@@ -56,7 +56,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.002710003172978759,
+      "select_ms": 0.001739994331728667,
       "features": {
         "byte_entropy": 7.615547931864184,
         "sparsity": 0.0,
@@ -73,7 +73,7 @@
       "oracle_bytes": 3992,
       "oracle_codec": "lzma_raw",
       "gap": 1.0,
-      "select_ms": 0.0010700023267418146,
+      "select_ms": 0.0008200004231184721,
       "features": {
         "byte_entropy": 1.2278625687116294,
         "sparsity": 0.899169921875,
@@ -90,7 +90,7 @@
       "oracle_bytes": 5652,
       "oracle_codec": "lzma_raw",
       "gap": 0.5260120986505351,
-      "select_ms": 0.0013200042303651571,
+      "select_ms": 0.0013600001693703234,
       "features": {
         "byte_entropy": 3.7652154790324963,
         "sparsity": 0.000244140625,
@@ -107,7 +107,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 0.5665314262137258,
-      "select_ms": 0.0015699988580308855,
+      "select_ms": 0.0015599944163113832,
       "features": {
         "byte_entropy": 7.461016903789352,
         "sparsity": 0.0,
@@ -124,7 +124,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0013399985618889332,
+      "select_ms": 0.0008999995770864189,
       "features": {
         "byte_entropy": 7.181900793732893,
         "sparsity": 0.0,
@@ -141,7 +141,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0012300006346777081,
+      "select_ms": 0.0012000018614344299,
       "features": {
         "byte_entropy": 7.620470181022403,
         "sparsity": 0.0,
@@ -158,7 +158,7 @@
       "oracle_bytes": 4344,
       "oracle_codec": "lzma_raw",
       "gap": 1.0,
-      "select_ms": 0.0007400012691505253,
+      "select_ms": 0.0009299983503296971,
       "features": {
         "byte_entropy": 1.3425712965493457,
         "sparsity": 0.888671875,
@@ -175,7 +175,7 @@
       "oracle_bytes": 5652,
       "oracle_codec": "lzma_raw",
       "gap": 0.5260120986505351,
-      "select_ms": 0.0013399985618889332,
+      "select_ms": 0.0013799945008940995,
       "features": {
         "byte_entropy": 3.7652154790324963,
         "sparsity": 0.000244140625,
@@ -192,7 +192,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0015500045265071094,
+      "select_ms": 0.0014300021575763822,
       "features": {
         "byte_entropy": 7.468210953232822,
         "sparsity": 0.0,
@@ -209,7 +209,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0014600009308196604,
+      "select_ms": 0.0014399993233382702,
       "features": {
         "byte_entropy": 7.181900793732893,
         "sparsity": 0.0,
@@ -226,7 +226,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.001619999238755554,
+      "select_ms": 0.0013800017768517137,
       "features": {
         "byte_entropy": 7.620134986886935,
         "sparsity": 0.0,
@@ -243,7 +243,7 @@
       "oracle_bytes": 4124,
       "oracle_codec": "lzma_raw",
       "gap": 1.0,
-      "select_ms": 0.0013200042303651571,
+      "select_ms": 0.0008599963621236384,
       "features": {
         "byte_entropy": 1.260382726322407,
         "sparsity": 0.896240234375,
@@ -260,7 +260,7 @@
       "oracle_bytes": 5652,
       "oracle_codec": "lzma_raw",
       "gap": 0.5260120986505351,
-      "select_ms": 0.0017799975466914475,
+      "select_ms": 0.0015300029190257192,
       "features": {
         "byte_entropy": 3.7652154790324963,
         "sparsity": 0.000244140625,
@@ -277,7 +277,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 0.5723565374461581,
-      "select_ms": 0.0014699980965815485,
+      "select_ms": 0.0011600059224292636,
       "features": {
         "byte_entropy": 7.454446805897085,
         "sparsity": 0.0,
@@ -294,7 +294,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0012300006346777081,
+      "select_ms": 0.0009200011845678091,
       "features": {
         "byte_entropy": 7.181900793732893,
         "sparsity": 0.0,
@@ -311,7 +311,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0013700046110898256,
+      "select_ms": 0.0011800002539530396,
       "features": {
         "byte_entropy": 7.615886656071964,
         "sparsity": 0.0,
@@ -328,7 +328,7 @@
       "oracle_bytes": 4004,
       "oracle_codec": "lzma_raw",
       "gap": 1.0,
-      "select_ms": 0.0009799987310543656,
+      "select_ms": 0.0012200034689158201,
       "features": {
         "byte_entropy": 1.2256667326046455,
         "sparsity": 0.8994140625,
@@ -345,7 +345,7 @@
       "oracle_bytes": 5652,
       "oracle_codec": "lzma_raw",
       "gap": 0.5260120986505351,
-      "select_ms": 0.001109998265746981,
+      "select_ms": 0.0015699988580308855,
       "features": {
         "byte_entropy": 3.7652154790324963,
         "sparsity": 0.000244140625,
@@ -362,7 +362,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 0.57773492286115,
-      "select_ms": 0.0015500045265071094,
+      "select_ms": 0.0014699980965815485,
       "features": {
         "byte_entropy": 7.461877154900522,
         "sparsity": 0.0,
@@ -379,7 +379,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0020099978428333998,
+      "select_ms": 0.0012699965736828744,
       "features": {
         "byte_entropy": 7.181900793732893,
         "sparsity": 0.0,
@@ -396,7 +396,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0014600009308196604,
+      "select_ms": 0.0010599978850223124,
       "features": {
         "byte_entropy": 7.618046326196309,
         "sparsity": 0.0,
@@ -413,7 +413,7 @@
       "oracle_bytes": 3704,
       "oracle_codec": "lzma_raw",
       "gap": 1.0,
-      "select_ms": 0.0007400012691505253,
+      "select_ms": 0.0006500049494206905,
       "features": {
         "byte_entropy": 1.1399889639835041,
         "sparsity": 0.9072265625,
@@ -430,7 +430,7 @@
       "oracle_bytes": 5652,
       "oracle_codec": "lzma_raw",
       "gap": 0.5260120986505351,
-      "select_ms": 0.0012800010154023767,
+      "select_ms": 0.0012200034689158201,
       "features": {
         "byte_entropy": 3.7652154790324963,
         "sparsity": 0.000244140625,
@@ -447,7 +447,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0013799945008940995,
+      "select_ms": 0.0011700030881911516,
       "features": {
         "byte_entropy": 7.500781741833035,
         "sparsity": 0.0,
@@ -464,7 +464,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0012499949662014842,
+      "select_ms": 0.0010200019460171461,
       "features": {
         "byte_entropy": 7.181900793732893,
         "sparsity": 0.0,
@@ -481,7 +481,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0012699965736828744,
+      "select_ms": 0.0008400020305998623,
       "features": {
         "byte_entropy": 7.617890145678279,
         "sparsity": 0.0,
@@ -498,7 +498,7 @@
       "oracle_bytes": 4040,
       "oracle_codec": "lzma_raw",
       "gap": 1.0,
-      "select_ms": 0.0008599963621236384,
+      "select_ms": 0.0005100009730085731,
       "features": {
         "byte_entropy": 1.2326952103372086,
         "sparsity": 0.8984375,
@@ -515,7 +515,7 @@
       "oracle_bytes": 5652,
       "oracle_codec": "lzma_raw",
       "gap": 0.5260120986505351,
-      "select_ms": 0.0014499964891001582,
+      "select_ms": 0.0013899989426136017,
       "features": {
         "byte_entropy": 3.7652154790324963,
         "sparsity": 0.000244140625,
@@ -532,7 +532,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0012500022421590984,
+      "select_ms": 0.0010599978850223124,
       "features": {
         "byte_entropy": 7.5301990327197785,
         "sparsity": 0.0,
@@ -549,7 +549,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0012500022421590984,
+      "select_ms": 0.0010000003385357559,
       "features": {
         "byte_entropy": 7.181900793732893,
         "sparsity": 0.0,
@@ -566,7 +566,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0012700038496404886,
+      "select_ms": 0.001219996192958206,
       "features": {
         "byte_entropy": 7.623455601349898,
         "sparsity": 0.0,
@@ -583,7 +583,7 @@
       "oracle_bytes": 3888,
       "oracle_codec": "lzma_raw",
       "gap": 1.0,
-      "select_ms": 0.0009299983503296971,
+      "select_ms": 0.0007099952199496329,
       "features": {
         "byte_entropy": 1.1948290190002908,
         "sparsity": 0.902099609375,
@@ -600,7 +600,7 @@
       "oracle_bytes": 5652,
       "oracle_codec": "lzma_raw",
       "gap": 0.5260120986505351,
-      "select_ms": 0.0012700038496404886,
+      "select_ms": 0.0009599971235729754,
       "features": {
         "byte_entropy": 3.7652154790324963,
         "sparsity": 0.000244140625,
@@ -617,7 +617,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0015800032997503877,
+      "select_ms": 0.0011899974197149277,
       "features": {
         "byte_entropy": 7.405415245403365,
         "sparsity": 0.0,
@@ -634,7 +634,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0015999976312741637,
+      "select_ms": 0.001309999788645655,
       "features": {
         "byte_entropy": 7.181900793732893,
         "sparsity": 0.0,
@@ -651,7 +651,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.0012800010154023767,
+      "select_ms": 0.0010799994925037026,
       "features": {
         "byte_entropy": 7.614035963958234,
         "sparsity": 0.0,
@@ -668,7 +668,7 @@
       "oracle_bytes": 4296,
       "oracle_codec": "lzma_raw",
       "gap": 1.0,
-      "select_ms": 0.0010000003385357559,
+      "select_ms": 0.0006299960659816861,
       "features": {
         "byte_entropy": 1.3153963068542402,
         "sparsity": 0.89111328125,
@@ -685,7 +685,7 @@
       "oracle_bytes": 5652,
       "oracle_codec": "lzma_raw",
       "gap": 0.5260120986505351,
-      "select_ms": 0.0011500014807097614,
+      "select_ms": 0.0010200019460171461,
       "features": {
         "byte_entropy": 3.7652154790324963,
         "sparsity": 0.000244140625,
@@ -702,7 +702,7 @@
       "oracle_bytes": 16477,
       "oracle_codec": "bzt_fy_lossy",
       "gap": 1.0,
-      "select_ms": 0.00141999771585688,
+      "select_ms": 0.001820000761654228,
       "features": {
         "byte_entropy": 7.4676682124046705,
         "sparsity": 0.0,

@@ -103,7 +103,7 @@
        "bits": 10,
        "residual": false
       },
-      "search_ms": 1728.407259004598
+      "search_ms": 1818.7928670013207
      }
     },
     "1e-04": {
@@ -194,7 +194,7 @@
        "bits": 17,
        "residual": false
       },
-      "search_ms": 6233.59529699519
+      "search_ms": 6930.241971000214
      }
     }
    }
@@ -290,7 +290,7 @@
        "bits": 10,
        "residual": false
       },
-      "search_ms": 3638.125763995049
+      "search_ms": 4761.508637995576
      }
     },
     "1e-04": {
@@ -381,7 +381,7 @@
        "bits": 17,
        "residual": false
       },
-      "search_ms": 14525.076527999772
+      "search_ms": 15887.677824997809
      }
     }
    }
@@ -477,7 +477,7 @@
        "bits": 10,
        "residual": false
       },
-      "search_ms": 3249.7961619956186
+      "search_ms": 4513.441493996652
      }
     },
     "1e-04": {
@@ -568,7 +568,7 @@
        "bits": 17,
        "residual": false
       },
-      "search_ms": 15275.930903997505
+      "search_ms": 15911.670793000667
      }
     }
    }
@@ -664,7 +664,7 @@
        "bits": 10,
        "residual": false
       },
-      "search_ms": 4565.341138004442
+      "search_ms": 5800.574806999066
      }
     },
     "1e-04": {
@@ -755,7 +755,7 @@
        "bits": 17,
        "residual": false
       },
-      "search_ms": 15314.79013399803
+      "search_ms": 17798.263174998283
      }
     }
    }
@@ -840,18 +840,18 @@
      },
      "best": {
       "zstd": {
-       "ratio": 31.826861871419478,
+       "ratio": 49.552479172473596,
        "block": 16384,
-       "bits": 9,
+       "bits": 8,
        "residual": false
       },
       "lzma": {
-       "ratio": 35.609365263064184,
+       "ratio": 56.171885971071475,
        "block": 16384,
-       "bits": 9,
+       "bits": 8,
        "residual": false
       },
-      "search_ms": 5345.832024002448
+      "search_ms": 4904.8430459952215
      }
     },
     "1e-04": {
@@ -931,18 +931,18 @@
      },
      "best": {
       "zstd": {
-       "ratio": 31.826861871419478,
+       "ratio": 46.467051955972465,
        "block": 16384,
-       "bits": 9,
-       "residual": false
+       "bits": 8,
+       "residual": true
       },
       "lzma": {
-       "ratio": 35.609365263064184,
+       "ratio": 53.41880341880342,
        "block": 16384,
-       "bits": 9,
-       "residual": false
+       "bits": 8,
+       "residual": true
       },
-      "search_ms": 5262.399125000229
+      "search_ms": 4951.94964500115
      }
     }
    }
@@ -1027,18 +1027,18 @@
      },
      "best": {
       "zstd": {
-       "ratio": 839.4543546694648,
-       "block": 8192,
-       "bits": 9,
+       "ratio": 1056.8031704095113,
+       "block": 16384,
+       "bits": 8,
        "residual": false
       },
       "lzma": {
-       "ratio": 869.5652173913044,
-       "block": 8192,
-       "bits": 9,
+       "ratio": 1052.6315789473683,
+       "block": 16384,
+       "bits": 8,
        "residual": false
       },
-      "search_ms": 1747.5933780006017
+      "search_ms": 2012.7635940007167
      }
     },
     "1e-04": {
@@ -1129,7 +1129,7 @@
        "bits": 9,
        "residual": false
       },
-      "search_ms": 9512.261479001609
+      "search_ms": 7778.48594399984
      }
     }
    }
@@ -1177,7 +1177,7 @@
        "bits": 10,
        "residual": false
       },
-      "search_ms": 33.5241290013073
+      "search_ms": 36.08159700524993
      }
     },
     "1e-04": {
@@ -1220,7 +1220,7 @@
        "bits": 17,
        "residual": false
       },
-      "search_ms": 79.43547899776604
+      "search_ms": 86.84242400340736
      }
     }
    }
@@ -1268,7 +1268,7 @@
        "bits": 10,
        "residual": false
       },
-      "search_ms": 31.02053899783641
+      "search_ms": 33.8331980019575
      }
     },
     "1e-04": {
@@ -1311,7 +1311,7 @@
        "bits": 17,
        "residual": false
       },
-      "search_ms": 76.39015900349477
+      "search_ms": 85.58126400021138
      }
     }
    }
@@ -1348,18 +1348,18 @@
      },
      "best": {
       "zstd": {
-       "ratio": 10.434782608695652,
+       "ratio": 12.59016393442623,
        "block": 1024,
-       "bits": 9,
+       "bits": 8,
        "residual": false
       },
       "lzma": {
-       "ratio": 10.32258064516129,
+       "ratio": 12.25531914893617,
        "block": 1024,
-       "bits": 9,
+       "bits": 8,
        "residual": false
       },
-      "search_ms": 30.80543899704935
+      "search_ms": 30.129658000078052
      }
     },
     "1e-04": {
@@ -1402,7 +1402,7 @@
        "bits": 14,
        "residual": false
       },
-      "search_ms": 62.479318999976385
+      "search_ms": 73.97174499783432
      }
     }
    }

@@ -10,6 +10,19 @@
 > [mathematical core, 12 theorems in English](docs/en/MATH_CORE_en.md) ·
 > [where to send and ready-to-use emails](docs/en/OUTREACH.md)
 
+> ### 🔬 BZT-2L — a codec for real spacecraft telemetry (separate section, 2026-12)
+>
+> This direction is kept **separate** — its own README, its own results, its own PDF:
+>
+> - 📗 [English README](bztx/README.md) · 📘 [O'zbekcha README](bztx/README.uz.md)
+> - 📄 [Full report, 29 pages (PDF)](docs/en/BZT_X_FULL.pdf) ·
+>   [audit — including every rejected idea](docs/en/BZT_X_AUDIT.md)
+>
+> Measured: 30 real spacecraft channels, **ten years of OMNI2** (~87 000 samples per
+> channel), one-year and ten-year Horizons series. At 1 % error **2.65×** over ZFP,
+> **1.44–11.45×** with the object container, **0.69×** of `float32`'s bytes.
+> Six ideas that lost are documented with their numbers.
+
 > ### 🆕 Format benchmark — BZT-R32 vs float32 / float64 / posit (2026-12)
 >
 > One question, measured: **when a number approaches 1, what survives in 32 bits?**

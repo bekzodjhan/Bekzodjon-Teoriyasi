@@ -14,6 +14,19 @@ realizatsiyasi.**
 > [matematik yadro, ingliz tilida, 12 teorema](docs/en/MATH_CORE_en.md) ·
 > [qayerga yuborish va tayyor xatlar](docs/en/OUTREACH.md)
 
+> ### 🔬 BZT-2L — haqiqiy kosmik telemetriya kodeki (alohida bo'lim, 2026-12)
+>
+> Bu yo'nalish **alohida** yuritiladi — o'z README si, o'z natijalari, o'z PDF i bilan:
+>
+> - 📘 [O'zbekcha README](bztx/README.uz.md) · 📗 [English README](bztx/README.md)
+> - 📄 [To'liq hisobot, 29 sahifa (PDF)](docs/en/BZT_X_FULL.pdf) ·
+>   [audit — rad etilgan g'oyalar ham](docs/en/BZT_X_AUDIT.md)
+>
+> O'lchangan: 30 real kosmik kanal, **10 yillik OMNI2** (~87 000 namuna/kanal),
+> bir yillik va o'n yillik Horizons qatorlari. 1 % xatoda ZFP dan **2.65×**,
+> obyekt-konteynerda **1.44–11.45×**, `float32` hajmining **0.69×** i.
+> Yo'qotgan 6 g'oya ham raqamlari bilan yozilgan.
+
 > ### 🆕 Format benchmark — BZT-R32 vs float32 / float64 / posit (2026-12)
 >
 > Bitta savol, o'lchangan: **son 1 ga yaqinlashganda 32 bitda nima saqlanib qoladi?**

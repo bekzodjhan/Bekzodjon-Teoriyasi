@@ -1,0 +1,15 @@
+{
+ "target": "Moon_long",
+ "spec": {
+  "command": "301",
+  "center": "500@399",
+  "start": "2024-01-01",
+  "stop": "2025-01-01",
+  "step": "1 h",
+  "note": "geocentric, 1 h, 1 year"
+ },
+ "points": 8785,
+ "retrieved": "2026-12-24T01:48:25Z",
+ "sha256": "c042b11c1a478c3a6348217c2498a4479212167bc12d7902e5ed4e0159ea3fd0",
+ "bytes": 1719525
+}

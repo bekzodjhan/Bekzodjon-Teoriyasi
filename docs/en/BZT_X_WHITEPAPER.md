@@ -565,9 +565,11 @@ The result is the envelope in §6.10 with no crossover, and a residual layer tha
 simply not used once a wide base is cheaper: at 10⁻⁷ on ISS.X the encoder picks 27 bits,
 no residuals, 3.16× against ZFP's 2.60×.
 
-The accounting still points at one unimplemented idea - run-length coding the exponent
-stream, which is nearly constant at tight tolerances - but with the cap lifted the
-residual layer is no longer the bottleneck, so it is a refinement, not a fix.
+The accounting left one idea open: run-length coding the exponent stream, on the
+assumption that the exponent is nearly constant at tight tolerances. §6.14 measures that
+assumption and it is false - the exponent planes are the *largest* part of the base
+(2 964 of 3 384 bytes on ISS.X at 1 %), because `d` sweeps the whole taper within a
+block. Splitting the stream makes every case worse. The idea is dead, not pending.
 
 ### 6.12 Gaps and attitude
 
@@ -659,6 +661,67 @@ We do not have real slew telemetry, and the first attempt to fill that gap was a
 synthetic held-then-slew profile - which compressed to 250× and told us nothing except
 that LZMA likes piecewise-constant signals. It was deleted rather than published. The
 claim stands where the data is: real-derived, near-static attitude only.
+
+### 6.14 Long spacecraft series, and the exponent stream that should not exist
+
+**Year and decade.** Every orbital channel in §6.10 is a 24-hour window, so nothing there
+says how the ratio behaves over a cruise. Three longer real series, same codec, same
+search, tolerance as a fraction of each channel's span (X channel, ZFP in brackets):
+
+| Series | Points | Step | 1 % | 0.01 % | 10⁻⁶ |
+|---|---|---|---|---|---|
+| Parker | 8785 | 1 h | 25.69 (7.77) | 7.81 (4.74) | 4.50 (3.19) |
+| Moon | 8785 | 1 h | 17.84 (7.12) | 6.16 (4.61) | 3.89 (3.06) |
+| Voyager1 | 3654 | 1 d | 66.44 (6.21) | 38.06 (4.08) | 10.65 (3.17) |
+
+Two readings, one of them a warning to ourselves. Parker over a full year holds 25.69×
+at 1 % and 7.81× at 0.01 % - in line with its 24-hour window, so a year of heliocentric
+motion does not change the picture. Voyager 1 over **ten years** reads 66.44×, and that
+number is real but easy: at one-day steps a deep-space cruise is a near-linear ramp, the
+easiest signal in the paper. It is quoted to show that length helps both codecs (ZFP goes
+from 7.3× to 6.2× while we go from 19.4× to 66.4×) and not as a typical result.
+
+**The exponent stream, measured and rejected.** §6.11 assumed the exponent field is
+nearly constant at tight tolerance, and that separating it into its own run-length-coded
+stream would therefore be nearly free. The assumption is testable without writing a
+format: unpack the codes, re-pack side / exponent / mantissa as three blobs, compress
+each, and compare the sum with the compressed whole.
+
+| Channel | Tolerance | Whole base | Split | Exponent part | Split vs whole |
+|---|---|---|---|---|---|
+| ISS.X | 1e-02 | 3384 | 3600 | 2964 | +6.4 % |
+| ISS.X | 1e-03 | 6320 | 6532 | 4608 | +3.4 % |
+| ISS.X | 1e-05 | 13864 | 13968 | 5464 | +0.8 % |
+| GOES16.X | 1e-02 | 824 | 984 | 708 | +19.4 % |
+| GOES16.X | 1e-03 | 1344 | 1512 | 936 | +12.5 % |
+| GOES16.X | 1e-05 | 2588 | 2720 | 964 | +5.1 % |
+| Moon.X | 1e-02 | 892 | 1048 | 756 | +17.5 % |
+| Moon.X | 1e-03 | 1420 | 1580 | 964 | +11.3 % |
+| Moon.X | 1e-05 | 2708 | 2840 | 992 | +4.9 % |
+| Voyager1.X | 1e-02 | 376 | 524 | 340 | +39.4 % |
+| Voyager1.X | 1e-03 | 580 | 740 | 432 | +27.6 % |
+| Voyager1.X | 1e-05 | 1276 | 1452 | 592 | +13.8 % |
+
+Every row is *worse*, from +0.8 % to +39.4 %. The reason is in the third column: the
+exponent is not constant at all. `d` sweeps the whole taper inside a block - some values
+sit near the hull and need a large `k`, others sit mid-range and need a small one - so
+the exponent planes carry 2 964 of the 3 384 base bytes on ISS.X at 1 %, more than the
+mantissa. There is nothing to run-length code away, and splitting only costs the three
+streams their separate overheads and their shared context.
+
+So the last open idea from the bit accounting is closed, and closed by measurement. The
+format stays as it is.
+
+**Real attitude: still blocked, and now for a stated reason.** A real slew profile needs
+mission attitude telemetry. What was tried: ESA Swarm (dissemination host unreachable
+from this environment, and the archive requires EO Sign-In), GFZ ISDC (redirects to a
+registration wall), and NAIF SPICE. NAIF is reachable and a planetary orientation kernel
+is small enough to ship, but a planetary body is not a slew either - the Moon turns
+0.55°/h with libration of ±0.03°. A spacecraft CK with manoeuvres exists for missions
+like MRO or LRO, but each needs a per-mission kernel chain of tens to hundreds of
+megabytes plus a SPICE install, and none of it is in this repository. Until that lands,
+§6.12's attitude claim stays limited to what real state vectors imply, and this paper
+makes no claim about slew-heavy profiles.
 
 ## 7. Vectors and memory
 
@@ -963,9 +1026,26 @@ measured comparison against posit32, linear/linear-log takum32 and float32/16/8.
   yaxshi ko'rishini ko'rsatdi, xolos. U **o'chirildi**, chop etilmadi. Da'vo faqat
   ma'lumot bor joyda: real holat-vektorlardan olingan, deyarli statik LVLH orientatsiyasi.
 
-**Keyingi qadam (P9):** real slew/star-tracker telemetriyasi topilsa — attitude bo'yicha
-da'vo; ko'p yillik kosmik apparat qatorlari (bir yildan uzoq); eksponent oqimini
-run-length qilish (endi optimallashtirish, tuzatish emas).
+**P9 (uzoq kosmik qatorlar, eksponent oqimi, attitude blokeri) bajarildi:**
+
+- **Yil va o'n yillik qatorlar:** Parker 2024 (1 soat, 8785 nuqta) 1 % da **25.69×**
+  (zfp 7.77), 0.01 % da 7.81×; Oy 2024 1 soat **17.84×** (zfp 7.12); Voyager 1
+  **2015–2025, kunlik** 1 % da **66.44×** (zfp 6.21). Oxirgisi **haqiqiy, lekin oson** —
+  kunlik qadamda chuqur kosmos qatori deyarli chiziqli; uni tipik natija deb ko'rsatmayman.
+  Yil bo'yi Parker 24 soatlik oynasi bilan bir xil — uzunlik rasmni o'zgartirmaydi.
+- **Eksponent oqimi rad etildi (o'lchov bilan):** "eksponent deyarli doimiy" degan taxmin
+  **noto'g'ri** chiqdi. Blok ichida `d` butun taxirlikni bosib o'tadi, shuning uchun
+  eksponent tekisliklari bazaning **eng katta** qismi (ISS.X 1 % da 3384 baytdan 2964).
+  Ajratish **hamma holatda yomonroq**: +0.8 % … +39.4 %. Format o'zgarmaydi.
+- **Real attitude — bloklangan va sababi aniq yozildi:** ESA Swarm (host bu muhitdan
+  javob bermaydi, arxiv EO Sign-In talab qiladi), GFZ ISDC (ro'yxatga olish devori),
+  NAIF SPICE (ochiq, lekin sayyora orientatsiyasi slew emas; apparat CK zanjirlari
+  o'nlab-yuzlab MB). Shu sababli slew haqida **hech qanday da'vo yo'q** — bu
+  to'qima emas, ochiq yozilgan chegara.
+
+**Keyingi qadam (P10):** apparat CK zanjiri bilan haqiqiy slew (MRO/LRO) — yoki bu band
+umuman yopilmaydi; real telemetriya bilan attitude; `lzma` o'rniga `zstd`/`brotli` bilan
+nisbat solishtiruvi.
 
 ---
 

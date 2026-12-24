@@ -1,0 +1,15 @@
+{
+ "target": "Voyager1_long",
+ "spec": {
+  "command": "-31",
+  "center": "500@10",
+  "start": "2015-01-01",
+  "stop": "2025-01-01",
+  "step": "1 d",
+  "note": "heliocentric, 1 d, 10 years"
+ },
+ "points": 3654,
+ "retrieved": "2026-12-24T01:48:33Z",
+ "sha256": "04c74f1bba0760550d2b1b006fec9292406747c2ddb71e4e6baab336188ec3e7",
+ "bytes": 720060
+}

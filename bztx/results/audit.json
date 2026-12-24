@@ -1,23 +1,23 @@
 {
   "files_by_kind": {
     "Markdown": 88,
-    "Python": 90,
+    "Python": 92,
     "C": 2,
     "C++": 3,
     "Shell": 6
   },
   "lines_by_kind": {
-    "Markdown": 13308,
-    "Python": 14286,
+    "Markdown": 13478,
+    "Python": 14462,
     "C": 480,
     "C++": 868,
     "Shell": 382
   },
-  "total_files": 189,
-  "total_lines": 29324,
+  "total_files": 191,
+  "total_lines": 29670,
   "tests": {
     "test_files": 10,
-    "test_functions": 125,
+    "test_functions": 127,
     "paths": [
       "bench/test_formats.py",
       "bztx/countertests.py",
@@ -102,14 +102,14 @@
     {
       "path": "docs/en/BZT_X_FULL.md",
       "kind": "Markdown",
-      "lines": 1444,
-      "sha256": "f2a1cc193b69bceb"
+      "lines": 1526,
+      "sha256": "c8c2d5e0aaa6fd21"
     },
     {
       "path": "docs/en/BZT_X_WHITEPAPER.md",
       "kind": "Markdown",
-      "lines": 987,
-      "sha256": "50bcc2fe1b08da1b"
+      "lines": 1067,
+      "sha256": "fb317935eceb85d8"
     },
     {
       "path": "hpc/bzt_hpc.cpp",
@@ -150,8 +150,8 @@
     {
       "path": "README.md",
       "kind": "Markdown",
-      "lines": 401,
-      "sha256": "8ec4fca3d7d03685"
+      "lines": 407,
+      "sha256": "6a262bab9fdc13c4"
     },
     {
       "path": "docs/en/BZT_R32_BENCHMARK.md",

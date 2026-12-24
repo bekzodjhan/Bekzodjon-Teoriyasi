@@ -360,3 +360,27 @@ def test_the_ten_year_omni2_npz_matches_its_metadata():
             assert z[ch].size == n, (ch, z[ch].size, n)
             assert int(np.isfinite(z[ch]).sum()) == m["valid_per_channel"][ch]
     assert len(m["sha256_raw"]) == 10
+
+
+def test_split_cost_adds_up_and_is_never_a_win():
+    """The exponent-stream idea is rejected by this measurement, so pin it."""
+    import lzma
+
+    from bztx.bitplanes import split_cost
+    from bztx.orbital import load
+    from bztx.twolayer import encode_best
+    try:
+        x = load("Moon")["X"]
+    except FileNotFoundError:
+        return
+    blob, _ = encode_best(x, 1e-2, wrap=lambda b: lzma.compress(b, preset=6))
+    cost = split_cost(blob)
+    assert cost["split"] == cost["side"] + cost["expo"] + cost["mant"]
+    assert cost["split"] >= cost["whole"]
+
+
+def test_long_series_specs_are_real_horizons_requests():
+    from bztx.orbital_long import LONG
+    for name, cfg in LONG.items():
+        assert set(cfg) >= {"command", "center", "start", "stop", "step"}, name
+        assert cfg["start"] < cfg["stop"]

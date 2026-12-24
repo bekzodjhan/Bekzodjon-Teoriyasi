@@ -1,0 +1,144 @@
+{
+ "channels": {
+  "ISS.X": {
+   "1e-02": {
+    "whole": 3384,
+    "split": 3600,
+    "side": 124,
+    "expo": 2964,
+    "mant": 512,
+    "bits": 10,
+    "mbits": 4,
+    "block": 2048,
+    "residual": false
+   },
+   "1e-03": {
+    "whole": 6320,
+    "split": 6532,
+    "side": 124,
+    "expo": 4608,
+    "mant": 1800,
+    "bits": 13,
+    "mbits": 7,
+    "block": 2048,
+    "residual": false
+   },
+   "1e-05": {
+    "whole": 13864,
+    "split": 13968,
+    "side": 124,
+    "expo": 5464,
+    "mant": 8380,
+    "bits": 20,
+    "mbits": 14,
+    "block": 2048,
+    "residual": false
+   }
+  },
+  "GOES16.X": {
+   "1e-02": {
+    "whole": 824,
+    "split": 984,
+    "side": 80,
+    "expo": 708,
+    "mant": 196,
+    "bits": 10,
+    "mbits": 4,
+    "block": 1024,
+    "residual": false
+   },
+   "1e-03": {
+    "whole": 1344,
+    "split": 1512,
+    "side": 80,
+    "expo": 936,
+    "mant": 496,
+    "bits": 13,
+    "mbits": 7,
+    "block": 1024,
+    "residual": false
+   },
+   "1e-05": {
+    "whole": 2588,
+    "split": 2720,
+    "side": 80,
+    "expo": 964,
+    "mant": 1676,
+    "bits": 20,
+    "mbits": 14,
+    "block": 1024,
+    "residual": false
+   }
+  },
+  "Moon.X": {
+   "1e-02": {
+    "whole": 892,
+    "split": 1048,
+    "side": 80,
+    "expo": 756,
+    "mant": 212,
+    "bits": 10,
+    "mbits": 4,
+    "block": 1024,
+    "residual": false
+   },
+   "1e-03": {
+    "whole": 1420,
+    "split": 1580,
+    "side": 80,
+    "expo": 964,
+    "mant": 536,
+    "bits": 13,
+    "mbits": 7,
+    "block": 1024,
+    "residual": false
+   },
+   "1e-05": {
+    "whole": 2708,
+    "split": 2840,
+    "side": 80,
+    "expo": 992,
+    "mant": 1768,
+    "bits": 20,
+    "mbits": 14,
+    "block": 1024,
+    "residual": false
+   }
+  },
+  "Voyager1.X": {
+   "1e-02": {
+    "whole": 376,
+    "split": 524,
+    "side": 80,
+    "expo": 340,
+    "mant": 104,
+    "bits": 9,
+    "mbits": 3,
+    "block": 512,
+    "residual": false
+   },
+   "1e-03": {
+    "whole": 580,
+    "split": 740,
+    "side": 80,
+    "expo": 432,
+    "mant": 228,
+    "bits": 12,
+    "mbits": 6,
+    "block": 512,
+    "residual": false
+   },
+   "1e-05": {
+    "whole": 1276,
+    "split": 1452,
+    "side": 80,
+    "expo": 592,
+    "mant": 780,
+    "bits": 20,
+    "mbits": 14,
+    "block": 1024,
+    "residual": false
+   }
+  }
+ }
+}

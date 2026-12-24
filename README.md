@@ -380,6 +380,12 @@ a full solar cycle: Bz_GSM 13.73x, N_p 13.48x, V_sw 13.85x, P_dyn 18.07x at 1 % 
 past the taper's 2^-32 floor: it costs exactly one bit per value and returns identical
 sizes, so it is rejected.
 
+Long spacecraft series (Parker and the Moon over a year at 1 h, Voyager 1 over ten years
+at 1 d) hold the same picture: 25.69x / 17.84x / 66.44x at 1 % error against ZFP's
+7.77x / 7.12x / 6.21x - the last one an easy near-linear ramp and labelled as such. The
+exponent-stream idea from the bit accounting was measured too: splitting the base makes
+every case 0.8-39 % worse, because the exponent is the largest part of it, not a constant.
+
 Bit accounting (`bztx/bitacct.py`) on those streams found two real defects in the tapered
 hull code: block extremes decoded to half the block range (`frexp(0)`) and the mantissa
 carry stepped into the smaller octave (0.4995 decoded as 0.125). Both are fixed in Python

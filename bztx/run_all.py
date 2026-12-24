@@ -36,7 +36,8 @@ def main():
                  "bztx.orbital"]
     if not a.quick and not a.no_slow:
         mods += ["bztx.rate_distortion", "bztx.realdat", "bztx.block_search",
-                 "bztx.orbital_rd", "bztx.mission", "bztx.bitacct", "bztx.native"]
+                 "bztx.orbital_rd", "bztx.mission", "bztx.bitacct", "bztx.bitplanes",
+                 "bztx.native"]
     runs = [_run(m) for m in mods]
     files = sorted(p.name for p in OUT.glob("*.json"))
     summary = {"quick": a.quick, "runs": runs, "result_files": files}

@@ -3,33 +3,33 @@
   "d": 128,
   "queries": 100,
   "k": 10,
-  "exact_query_ms": 0.021696700059692375,
+  "exact_query_ms": 0.023482599999624654,
   "float32": {
     "bytes_per_vec": 512,
     "bits_per_dim": 32.0,
     "recall_at_k": 1.0,
     "norm_rel_err": 0.0,
-    "query_ms": 0.2259908799896948
+    "query_ms": 0.22780049999710172
   },
   "bzt16": {
     "bytes_per_vec": 288,
     "bits_per_dim": 18.0,
     "recall_at_k": 0.9990000000000001,
     "norm_rel_err": 9.646907654673148e-05,
-    "query_ms": 0.22933398999157362
+    "query_ms": 0.22875079000186815
   },
   "int8": {
     "bytes_per_vec": 128,
     "bits_per_dim": 8.0,
     "recall_at_k": 0.9880000000000001,
     "norm_rel_err": 0.0005864507428874916,
-    "query_ms": 0.20302288001403213
+    "query_ms": 0.20556598999974085
   },
   "pq8x256": {
     "bytes_per_vec": 8,
     "bits_per_dim": 0.5,
     "recall_at_k": 0.21,
     "norm_rel_err": 0.2804657867376931,
-    "query_ms": 0.22565337996638846
+    "query_ms": 0.2290253000046505
   }
 }

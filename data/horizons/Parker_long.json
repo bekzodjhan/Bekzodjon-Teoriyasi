@@ -1,0 +1,15 @@
+{
+ "target": "Parker_long",
+ "spec": {
+  "command": "-96",
+  "center": "500@10",
+  "start": "2024-01-01",
+  "stop": "2025-01-01",
+  "step": "1 h",
+  "note": "heliocentric, 1 h, 1 year"
+ },
+ "points": 8785,
+ "retrieved": "2026-12-24T01:48:17Z",
+ "sha256": "78a18bedea38e86d8837c801eb2836dbb426de2a2bcbe7088318f78cb8676e78",
+ "bytes": 1721731
+}

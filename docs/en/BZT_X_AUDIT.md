@@ -74,6 +74,8 @@ implementation audited below).
 | M15 | the v1.5 "crossover" was an artefact: search stopped at 18 bits, format at 25 | asked why a wide base was never tried | search bisects to 40 bits; envelope has no crossover |
 | M16 | a synthetic slew profile made the codec look 250× better | it compressed a piecewise-constant signal, nothing about missions | deleted, not published; no attitude claim without real telemetry |
 | M17 | 6-bit exponent field proposed as the way past the 2⁻³² floor | measured on ISS.X at four tolerances | +1 bit per value, identical size: rejected |
+| M18 | "the exponent is nearly constant, so run-length it" | split the base into side/exponent/mantissa and compressed each | assumption false: exponent is the largest part; split is 0.8-39 % worse |
+| M19 | Voyager 10-year ratio (66.4×) could be read as typical | the series is a daily-sampled near-linear ramp | labelled easy case in the text, not a headline |
 
 ### Low
 | # | Issue | Evidence | Proposed fix |

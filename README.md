@@ -386,6 +386,12 @@ at 1 d) hold the same picture: 25.69x / 17.84x / 66.44x at 1 % error against ZFP
 exponent-stream idea from the bit accounting was measured too: splitting the base makes
 every case 0.8-39 % worse, because the exponent is the largest part of it, not a constant.
 
+Backends and containers: brotli-11 beats the published LZMA-6 envelope by 4 % (20.09x vs
+19.37x at 1 % error) and zlib-9 is 3-20x faster for 8 % less, so the published numbers are
+conservative. Putting all six channels of one object in a single compressed container is
+worth +22-67 % for both codecs - ISS 29.16x, Voyager 41.40x - and leaves us 1.44-4.36x
+ahead of ZFP with the same container advantage.
+
 Bit accounting (`bztx/bitacct.py`) on those streams found two real defects in the tapered
 hull code: block extremes decoded to half the block range (`frexp(0)`) and the mantissa
 carry stepped into the smaller octave (0.4995 decoded as 0.125). Both are fixed in Python

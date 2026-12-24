@@ -76,6 +76,9 @@ implementation audited below).
 | M17 | 6-bit exponent field proposed as the way past the 2⁻³² floor | measured on ISS.X at four tolerances | +1 bit per value, identical size: rejected |
 | M18 | "the exponent is nearly constant, so run-length it" | split the base into side/exponent/mantissa and compressed each | assumption false: exponent is the largest part; split is 0.8-39 % worse |
 | M19 | Voyager 10-year ratio (66.4×) could be read as typical | the series is a daily-sampled near-linear ramp | labelled easy case in the text, not a headline |
+| M20 | all published ratios use LZMA-6, never justified | five backends on the same streams | brotli-11 is 4 % better, zlib-9 3-20x faster; LZMA-6 numbers stand as conservative |
+| M21 | per-channel files may not be the right container | concatenated six channels, gave ZFP the same 6×N advantage | one container per object: +22-67 %, lead 1.44-4.36x, both codecs |
+| M22 | real attitude could be claimed from a downloaded CK | spiceypy needs SCLK_DATA_TYPE_85, absent from NAIF's LRO area; record length varies 5/7/8 | no slew claim; the blocker is recorded with the evidence |
 
 ### Low
 | # | Issue | Evidence | Proposed fix |

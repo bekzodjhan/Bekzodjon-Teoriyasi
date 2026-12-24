@@ -15,13 +15,14 @@
 > This direction is kept **separate** — its own README, its own results, its own PDF:
 >
 > - 📗 [English README](bztx/README.md) · 📘 [O'zbekcha README](bztx/README.uz.md)
-> - 📄 [Full report, 29 pages (PDF)](docs/en/BZT_X_FULL.pdf) ·
+> - 📄 [Full report, 30 pages (PDF)](docs/en/BZT_X_FULL.pdf) ·
 >   [audit — including every rejected idea](docs/en/BZT_X_AUDIT.md)
 >
-> Measured: 30 real spacecraft channels, **ten years of OMNI2** (~87 000 samples per
-> channel), one-year and ten-year Horizons series. At 1 % error **2.65×** over ZFP,
-> **1.44–11.45×** with the object container, **0.69×** of `float32`'s bytes.
-> Six ideas that lost are documented with their numbers.
+> **v2.0 (final):** 30 real spacecraft channels, **ten years of OMNI2** (~87 000 samples
+> per channel), one-year and ten-year Horizons series. At 1 % error **2.65×** over ZFP;
+> **the object container is shipped** (`bztx/container.py`, with a CLI) for **2.03–10.17×**;
+> **0.69×** of `float32`'s bytes. Six ideas that lost are documented with their numbers.
+> The real-slew item is **closed** (no public reader) — no claim and no estimate.
 
 > ### 🆕 Format benchmark — BZT-R32 vs float32 / float64 / posit (2026-12)
 >

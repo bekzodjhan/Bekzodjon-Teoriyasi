@@ -65,30 +65,30 @@
   "source": "ISS",
   "channel": "X",
   "tol": 1e-05,
-  "ratio": 2.8967482400268185,
-  "bytes": 23864,
-  "err": 0.08706023007516706,
-  "block": 8192,
-  "bits": 18,
+  "ratio": 4.949026345933563,
+  "bytes": 13968,
+  "err": 0.06634167755669296,
+  "block": 2048,
+  "bits": 20,
   "sections": {
    "header": {
-    "raw": 78,
-    "lzma": 128
+    "raw": 126,
+    "lzma": 176
    },
    "base": {
-    "raw": 19443,
-    "lzma": 12000
+    "raw": 21603,
+    "lzma": 13864
    },
    "residual": {
-    "raw": 15559,
-    "lzma": 12128
+    "raw": 0,
+    "lzma": 0
    }
   },
-  "sections_sum": 24256,
+  "sections_sum": 14040,
   "share": {
-   "header": 0.0053637277908146165,
-   "base": 0.5028494803888702,
-   "residual": 0.5082132081796848
+   "header": 0.012600229095074456,
+   "base": 0.9925544100801833,
+   "residual": 0.0
   },
   "zfp_ratio": 3.638315789473684
  },
@@ -96,30 +96,30 @@
   "source": "ISS",
   "channel": "X",
   "tol": 1e-07,
-  "ratio": 1.7643695763144462,
-  "bytes": 39180,
-  "err": 0.0005570216490013991,
-  "block": 8192,
-  "bits": 9,
+  "ratio": 3.1932742054693275,
+  "bytes": 21648,
+  "err": 0.000519257672749518,
+  "block": 2048,
+  "bits": 27,
   "sections": {
    "header": {
-    "raw": 78,
-    "lzma": 128
+    "raw": 126,
+    "lzma": 176
    },
    "base": {
-    "raw": 9722,
-    "lzma": 2764
+    "raw": 29164,
+    "lzma": 21556
    },
    "residual": {
-    "raw": 51692,
-    "lzma": 37820
+    "raw": 0,
+    "lzma": 0
    }
   },
-  "sections_sum": 40712,
+  "sections_sum": 21732,
   "share": {
-   "header": 0.003266972945380296,
-   "base": 0.07054619703930577,
-   "residual": 0.9652884124553344
+   "header": 0.008130081300813009,
+   "base": 0.995750184774575,
+   "residual": 0.0
   },
   "zfp_ratio": 2.602710843373494
  },
@@ -189,30 +189,30 @@
   "source": "ISS",
   "channel": "VX",
   "tol": 1e-05,
-  "ratio": 2.9361196058443766,
-  "bytes": 23544,
-  "err": 9.769439543338976e-05,
-  "block": 2048,
-  "bits": 18,
+  "ratio": 4.976101353296862,
+  "bytes": 13892,
+  "err": 7.461975724964987e-05,
+  "block": 1024,
+  "bits": 20,
   "sections": {
    "header": {
-    "raw": 126,
-    "lzma": 176
+    "raw": 190,
+    "lzma": 228
    },
    "base": {
-    "raw": 19443,
-    "lzma": 11764
+    "raw": 21603,
+    "lzma": 13740
    },
    "residual": {
-    "raw": 15333,
-    "lzma": 11752
+    "raw": 0,
+    "lzma": 0
    }
   },
-  "sections_sum": 23692,
+  "sections_sum": 13968,
   "share": {
-   "header": 0.007475365273530411,
-   "base": 0.499660210669385,
-   "residual": 0.49915052667346244
+   "header": 0.01641232363950475,
+   "base": 0.9890584509069968,
+   "residual": 0.0
   },
   "zfp_ratio": 3.603419516263553
  },
@@ -220,30 +220,30 @@
   "source": "ISS",
   "channel": "VX",
   "tol": 1e-07,
-  "ratio": 1.696642450422148,
-  "bytes": 40744,
-  "err": 1.46057713701353e-07,
-  "block": 8192,
-  "bits": 9,
+  "ratio": 3.1985933740514527,
+  "bytes": 21612,
+  "err": 5.820135767775625e-07,
+  "block": 1024,
+  "bits": 27,
   "sections": {
    "header": {
-    "raw": 78,
-    "lzma": 128
+    "raw": 190,
+    "lzma": 228
    },
    "base": {
-    "raw": 9722,
-    "lzma": 2684
+    "raw": 29164,
+    "lzma": 21464
    },
    "residual": {
-    "raw": 51698,
-    "lzma": 37216
+    "raw": 0,
+    "lzma": 0
    }
   },
-  "sections_sum": 40028,
+  "sections_sum": 21692,
   "share": {
-   "header": 0.0031415668564696644,
-   "base": 0.06587473002159827,
-   "residual": 0.9134105635185549
+   "header": 0.010549694614103275,
+   "base": 0.9931519526189154,
+   "residual": 0.0
   },
   "zfp_ratio": 2.6927391710813335
  },
@@ -313,30 +313,30 @@
   "source": "Parker",
   "channel": "X",
   "tol": 1e-05,
-  "ratio": 2.9655172413793105,
-  "bytes": 7772,
-  "err": 952.6644651740789,
+  "ratio": 5.599611273080661,
+  "bytes": 4116,
+  "err": 726.5148714110255,
   "block": 2048,
-  "bits": 18,
+  "bits": 20,
   "sections": {
    "header": {
     "raw": 78,
-    "lzma": 128
+    "lzma": 124
    },
    "base": {
-    "raw": 6483,
-    "lzma": 3352
+    "raw": 7203,
+    "lzma": 4060
    },
    "residual": {
-    "raw": 6094,
-    "lzma": 4448
+    "raw": 0,
+    "lzma": 0
    }
   },
-  "sections_sum": 7928,
+  "sections_sum": 4184,
   "share": {
-   "header": 0.016469377251672673,
-   "base": 0.43129181677817807,
-   "residual": 0.5723108594956253
+   "header": 0.03012633624878523,
+   "base": 0.9863945578231292,
+   "residual": 0.0
   },
   "zfp_ratio": 3.935792349726776
  },
@@ -344,30 +344,30 @@
   "source": "Parker",
   "channel": "X",
   "tol": 1e-07,
-  "ratio": 1.7950155763239874,
-  "bytes": 12840,
-  "err": 1.4192513450980186,
-  "block": 2048,
-  "bits": 10,
+  "ratio": 3.530637254901961,
+  "bytes": 6528,
+  "err": 9.463289111852646,
+  "block": 512,
+  "bits": 25,
   "sections": {
    "header": {
-    "raw": 78,
-    "lzma": 128
+    "raw": 142,
+    "lzma": 192
    },
    "base": {
-    "raw": 3602,
-    "lzma": 940
+    "raw": 9004,
+    "lzma": 6416
    },
    "residual": {
-    "raw": 17127,
-    "lzma": 11916
+    "raw": 0,
+    "lzma": 0
    }
   },
-  "sections_sum": 12984,
+  "sections_sum": 6608,
   "share": {
-   "header": 0.009968847352024923,
-   "base": 0.07320872274143302,
-   "residual": 0.9280373831775701
+   "header": 0.029411764705882353,
+   "base": 0.9828431372549019,
+   "residual": 0.0
   },
   "zfp_ratio": 2.875249500998004
  },
@@ -437,30 +437,30 @@
   "source": "Moon",
   "channel": "X",
   "tol": 1e-05,
-  "ratio": 2.699909338168631,
-  "bytes": 4412,
-  "err": 7.655989276594482,
+  "ratio": 4.309696092619392,
+  "bytes": 2764,
+  "err": 5.852348926156992,
   "block": 1024,
-  "bits": 18,
+  "bits": 20,
   "sections": {
    "header": {
     "raw": 78,
-    "lzma": 128
+    "lzma": 124
    },
    "base": {
-    "raw": 3351,
-    "lzma": 2332
+    "raw": 3723,
+    "lzma": 2708
    },
    "residual": {
-    "raw": 2338,
-    "lzma": 2100
+    "raw": 0,
+    "lzma": 0
    }
   },
-  "sections_sum": 4560,
+  "sections_sum": 2832,
   "share": {
-   "header": 0.02901178603807797,
-   "base": 0.528558476881233,
-   "residual": 0.4759746146872167
+   "header": 0.04486251808972504,
+   "base": 0.9797395079594791,
+   "residual": 0.0
   },
   "zfp_ratio": 3.7039800995024876
  },
@@ -468,30 +468,30 @@
   "source": "Moon",
   "channel": "X",
   "tol": 1e-07,
-  "ratio": 1.696866096866097,
-  "bytes": 7020,
-  "err": 0.07562778890132904,
-  "block": 1024,
-  "bits": 11,
+  "ratio": 2.9839679358717435,
+  "bytes": 3992,
+  "err": 0.06464091598172672,
+  "block": 512,
+  "bits": 26,
   "sections": {
    "header": {
-    "raw": 78,
-    "lzma": 128
+    "raw": 94,
+    "lzma": 144
    },
    "base": {
-    "raw": 2048,
-    "lzma": 1068
+    "raw": 4840,
+    "lzma": 3916
    },
    "residual": {
-    "raw": 8724,
-    "lzma": 7356
+    "raw": 0,
+    "lzma": 0
    }
   },
-  "sections_sum": 8552,
+  "sections_sum": 4060,
   "share": {
-   "header": 0.018233618233618232,
-   "base": 0.15213675213675212,
-   "residual": 1.047863247863248
+   "header": 0.036072144288577156,
+   "base": 0.9809619238476954,
+   "residual": 0.0
   },
   "zfp_ratio": 2.7472324723247232
  },
@@ -561,30 +561,30 @@
   "source": "Voyager1",
   "channel": "X",
   "tol": 1e-05,
-  "ratio": 3.027979274611399,
-  "bytes": 3860,
-  "err": 456.1926021575928,
+  "ratio": 8.774774774774775,
+  "bytes": 1332,
+  "err": 348.4900379180908,
   "block": 1024,
-  "bits": 18,
+  "bits": 20,
   "sections": {
    "header": {
     "raw": 78,
     "lzma": 124
    },
    "base": {
-    "raw": 3288,
-    "lzma": 1028
+    "raw": 3653,
+    "lzma": 1276
    },
    "residual": {
-    "raw": 3688,
-    "lzma": 2832
+    "raw": 0,
+    "lzma": 0
    }
   },
-  "sections_sum": 3984,
+  "sections_sum": 1400,
   "share": {
-   "header": 0.03212435233160622,
-   "base": 0.26632124352331604,
-   "residual": 0.7336787564766839
+   "header": 0.09309309309309309,
+   "base": 0.9579579579579579,
+   "residual": 0.0
   },
   "zfp_ratio": 3.2180616740088106
  },
@@ -592,30 +592,30 @@
   "source": "Voyager1",
   "channel": "X",
   "tol": 1e-07,
-  "ratio": 1.8048177887584929,
-  "bytes": 6476,
-  "err": 4.562654495239258,
+  "ratio": 5.020618556701031,
+  "bytes": 2328,
+  "err": 5.434187889099121,
   "block": 1024,
-  "bits": 9,
+  "bits": 26,
   "sections": {
    "header": {
     "raw": 78,
     "lzma": 124
    },
    "base": {
-    "raw": 1644,
-    "lzma": 400
+    "raw": 4749,
+    "lzma": 2272
    },
    "residual": {
-    "raw": 8604,
-    "lzma": 6104
+    "raw": 0,
+    "lzma": 0
    }
   },
-  "sections_sum": 6628,
+  "sections_sum": 2396,
   "share": {
-   "header": 0.019147621988882025,
-   "base": 0.06176652254478073,
-   "residual": 0.942557134033354
+   "header": 0.05326460481099656,
+   "base": 0.9759450171821306,
+   "residual": 0.0
   },
   "zfp_ratio": 2.5452961672473866
  }

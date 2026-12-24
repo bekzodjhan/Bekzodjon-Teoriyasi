@@ -96,8 +96,8 @@ def encode(x, bits: int = 14, block: int = 1024, *, planes: bool = True,
     x = np.asarray(x, dtype=np.float64).ravel()
     if not np.all(np.isfinite(x)):
         raise ValueError("BZT-2L needs finite values")
-    if bits < 8 or bits > 25:
-        raise ValueError("bits must be in [8,25]")
+    if bits < 8 or bits > 40:
+        raise ValueError("bits must be in [8,40]")
     if block < 1:
         raise ValueError("block must be positive")
     n = x.size
@@ -153,25 +153,36 @@ def _base_u_bound(bits):
 
 
 def encode_best(x, rel_tol, blocks=(512, 1024, 2048, 4096, 8192, 16384),
-                bits_range=range(9, 19), wrap=None):
+                bits_range=range(8, 38), wrap=None):
     """Search block size, bits and residual use; return the smallest stream that meets rel_tol.
 
-    Block size matters more than anything else the encoder controls (whitepaper 6.9):
-    16384 wins on smooth telemetry, 1024 on a counter-like ramp, 512 on short real
-    channels, so it is searched rather than guessed. `wrap` (e.g. zstd) makes the
-    search score the bytes that actually ship.
+    Three things are searched, in order of measured impact: the block (§6.9), the base
+    width, and whether to spend a residual layer at all.
 
-    Every candidate is decoded and checked, because the analytic bound is only
-    worst-case: on a smooth ramp a 9-bit base stays inside a 1 % tolerance even
-    though the bound says it cannot, and pruning on the bound cost 15 % there.
-    The cost is roughly 20 encodes per candidate block size, once per stream.
+    The base width is found by bisection on the residual-free error, which is monotone
+    in `bits` up to 37: the taper's exponent field is EBITS = 5 bits, so a value at the
+    hull is pinned at 2^-32 of the range and wider mantissas buy nothing beyond that.
+    The bisection therefore stops at 37 (mbits = 31); `encode` still accepts up to 40 for
+    callers who want the raw format, but the search will not waste bytes there. Widening
+    the exponent field is a format change with its own tests, not a knob.
+
+    The base width is found by bisection on the residual-free error, which is monotone
+    in `bits`; the old linear scan stopped at 18 and the format at 25, so the search
+    could never reach the point where a wide base beats residuals. That cap, not the
+    codec, is what made this look like it lost below 1e-5 (§6.10): at 27 bits the ISS
+    downrange channel meets 1e-7 at 3.16x, against ZFP's 2.60x.
+
+    Residual candidates are tried in a short window just below the residual-free
+    threshold, where the optimum sits when corrections are still cheap. Every candidate
+    is decoded and checked, because the analytic bound is worst-case only.
     """
     x = np.ascontiguousarray(np.asarray(x, dtype=np.float64).ravel())
     n = x.size
     scale = float(np.ptp(x)) or 1.0
     measure = (lambda b: len(wrap(b))) if wrap else len
+    top = bits_range[-1]
 
-    def candidate(block, bits, residual):
+    def attempt(block, bits, residual):
         blob = encode(x, bits=bits, block=block, residual=residual,
                       rel_tol=rel_tol if residual else 0.0)
         rec, _ = decode(blob)
@@ -183,15 +194,25 @@ def encode_best(x, rel_tol, blocks=(512, 1024, 2048, 4096, 8192, 16384),
     for block in blocks:
         if block > n:
             continue
-        for bits in bits_range:                     # residual-free: first pass is cheapest
-            got = candidate(block, bits, False)
-            if got is not None:
-                if best is None or got[0] < best[0]:
+        free = None                                  # smallest residual-free width that fits
+        if attempt(block, top, False) is not None:
+            lo, hi = 8, top
+            while lo < hi:
+                mid = (lo + hi) // 2
+                if attempt(block, mid, False) is not None:
+                    hi = mid
+                else:
+                    lo = mid + 1
+            free = lo
+        if free is not None:
+            for bits in (max(8, free - 1), free, min(top, free + 1)):
+                got = attempt(block, bits, False)
+                if got and (best is None or got[0] < best[0]):
                     best = (got[0], got[1], block, bits, False)
-                break
-        for bits in bits_range:                     # with residuals: any width can win
-            got = candidate(block, bits, True)
-            if got is not None and (best is None or got[0] < best[0]):
+        floor = 8 if free is None else max(8, free - 8)
+        for bits in range(floor, (free if free is not None else top) + 1):
+            got = attempt(block, bits, True)
+            if got and (best is None or got[0] < best[0]):
                 best = (got[0], got[1], block, bits, True)
     if best is None:
         raise ValueError("no configuration meets the tolerance")

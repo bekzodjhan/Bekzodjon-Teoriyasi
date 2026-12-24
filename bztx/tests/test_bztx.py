@@ -291,3 +291,57 @@ def test_residual_free_error_stays_inside_the_documented_bound():
             rec, _ = decode(blob)
             span = float(np.ptp(x)) or 1.0
             assert float(np.max(np.abs(rec - x))) / span <= bound * 1.05
+
+
+def test_a_wide_base_replaces_the_residual_layer():
+    """Below 2^-20 the old cap forced residuals; with 40 bits it must not."""
+    from bztx.twolayer import decode, encode_best
+    t = np.linspace(0, 1, 2000)
+    x = np.sin(6.0 * t) + 0.01 * t
+    blob, info = encode_best(x, 1e-7, blocks=(512, 2000))
+    rec, _ = decode(blob)
+    assert float(np.max(np.abs(rec - x))) / float(np.ptp(x)) <= 1e-7 * 1.0000001
+    assert info["residual"] is False and info["bits"] > 20
+
+
+def test_wide_streams_round_trip_and_keep_the_bound():
+    from bztx.twolayer import decode, encode
+    rng = np.random.default_rng(3)
+    x = np.cumsum(rng.standard_normal(600)) + 100.0
+    for bits in (26, 31, 36):
+        blob = encode(x, bits=bits, block=256, residual=False, rel_tol=0.0)
+        rec, _ = decode(blob)
+        bound = 2.0 ** -((bits - 6) + 1)
+        assert float(np.max(np.abs(rec - x))) / float(np.ptp(x)) <= bound * 1.05
+
+
+def test_the_taper_floor_is_two_to_the_minus_32():
+    """EBITS = 5 pins a hull value at 2^-32 of the range; wider mantissas cannot help."""
+    from bztx.twolayer import decode, encode
+    x = np.linspace(-1.0, 1.0, 500)
+    wide = encode(x, bits=40, block=500, residual=False, rel_tol=0.0)
+    rec, _ = decode(wide)
+    err = float(np.max(np.abs(rec - x))) / 2.0
+    assert 2.0 ** -33 <= err <= 2.0 ** -31.5
+
+
+def test_lvlh_quaternion_from_a_real_orbit_is_normalised():
+    from bztx.mission import lvlh_quaternion
+    from bztx.orbital import load
+    try:
+        iss = load("ISS")
+    except FileNotFoundError:
+        return
+    pos = np.stack([iss["X"], iss["Y"], iss["Z"]], axis=1)[:200]
+    vel = np.stack([iss["VX"], iss["VY"], iss["VZ"]], axis=1)[:200]
+    q = lvlh_quaternion(pos, vel)
+    assert q.shape == (200, 4)
+    assert np.allclose(np.linalg.norm(q, axis=1), 1.0, atol=1e-12)
+
+
+def test_decimate_keeps_bursts_and_drops_the_rest():
+    from bztx.mission import decimate
+    x = np.arange(100.0)
+    g = decimate(x, 10, 30)
+    assert list(g[:10]) == list(range(10))
+    assert g[10] == 40.0 and g.size == 30

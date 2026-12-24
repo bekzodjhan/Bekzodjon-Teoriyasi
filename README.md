@@ -369,9 +369,10 @@ Per-block bit width was measured and rejected: on the channel it targets it is 2
 
 **Real spacecraft** (JPL Horizons for Parker/Voyager 1/Moon, SatNOGS TLE + SGP4 for ISS and
 GOES-16), 30 channels, median ratio against ZFP: 2.65x at 1 % allowed error, 1.86x at 0.1 %,
-1.39x at 0.01 %, then 0.76x at 0.001 % - the crossover is between 1e-4 and 1e-5, and below it
-ZFP wins. At float32's own error we are 0.86x of float32, so BZT-2L is a codec for lossy
-budgets of 1e-4 and looser, not a float32 replacement.
+1.39x at 0.01 %, 1.32x at 0.001 %, 1.18x at 1e-7 - no crossover. At float32's own error we
+need 0.69x of its bytes. With ground-station gaps (keep 10, drop 30) the ratio falls to 11.03x
+at 1 % against ZFP's 6.99x, and LVLH attitude quaternions derived from the same real state
+vectors code at 18-29x at 1 %.
 
 Bit accounting (`bztx/bitacct.py`) on those streams found two real defects in the tapered
 hull code: block extremes decoded to half the block range (`frexp(0)`) and the mantissa
@@ -379,6 +380,12 @@ carry stepped into the smaller octave (0.4995 decoded as 0.125). Both are fixed 
 and in the C kernel, with the kernel still byte-identical, and they are worth +48 % at 1 %
 error - telemetry 18.91x -> 38.28x at block 1024, flow pressure 7.76x -> 10.32x, which
 ended ZFP's last 1 % win on OMNI2.
+
+The third defect was in the search, not the codec: `encode_best` scanned 9-18 bits and the
+format rejected anything above 25, so a wide base was never tried and everything below 2^-20
+fell into the residual layer by construction. The v1.5 crossover was that limit, not a
+property of the codec. The search now bisects to 40 bits (verified against brute force) and
+the envelope has no crossover.
 
 What did **not** survive: the `10^9x` accumulation claim (≈3x in a realistic pipeline, and
 stochastic rounding reaches the same order), the drift claim (bit-identical to float32 below ½),

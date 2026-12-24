@@ -193,7 +193,7 @@ int bzt2l_max_threads(void) {
 /* Returns bytes written, or -1 on error. */
 long bzt2l_encode(const double *x, long n, int bits, long block, int planes,
                   int residual, double rel_tol, uint8_t *out, long cap) {
-    if (!x || n <= 0 || bits < 8 || bits > 25 || block < 1) return -1;
+    if (!x || n <= 0 || bits < 8 || bits > 40 || block < 1) return -1;
     int mbits = bits - 1 - EBITS;
     if (mbits < 1) return -1;
     int width = 1 + EBITS + mbits;
@@ -312,7 +312,7 @@ long bzt2l_decode(const uint8_t *blob, long len, double *out, long n_out) {
     long nres = (long)get_be(blob + 33, 4);
     int planes = (int)get_be(blob + 37, 4);
     (void)planes;
-    if (n <= 0 || n > n_out || block <= 0 || bits < 8 || bits > 25) return -4;
+    if (n <= 0 || n > n_out || block <= 0 || bits < 8 || bits > 40) return -4;
     if (nblocks != (n + block - 1) / block) return -5;
     int mbits = bits - 1 - EBITS;
     int width = 1 + EBITS + mbits;

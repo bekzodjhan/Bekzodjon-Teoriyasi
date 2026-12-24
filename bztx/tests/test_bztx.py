@@ -419,3 +419,53 @@ def test_multi_channel_container_is_never_larger_than_the_parts():
     z = lambda b: lzma.compress(b, preset=6)  # noqa: E731
     blobs = [encode_best(ch[c], 1e-2, wrap=z)[0] for c in ("X", "Y", "Z", "VX", "VY", "VZ")]
     assert len(z(b"".join(blobs))) <= sum(len(z(b)) for b in blobs)
+
+
+def test_container_roundtrip_respects_every_channel_bound():
+    from bztx.container import decode_object, encode_object
+    from bztx.orbital import load
+    try:
+        chans = load("Moon")
+    except FileNotFoundError:
+        return
+    for tol in (1e-2, 1e-3):
+        blob = encode_object(chans, tol)
+        back, info = decode_object(blob)
+        assert sorted(back) == sorted(chans)
+        assert info["tol"] == tol
+        for name, x in chans.items():
+            err = float(np.max(np.abs(back[name] - x))) / (float(np.ptp(x)) or 1.0)
+            assert err <= tol, (name, tol, err)
+
+
+def test_container_is_smaller_than_the_channels_coded_alone():
+    import lzma
+
+    from bztx.container import decode_object, encode_object
+    from bztx.orbital import load
+    from bztx.twolayer import encode_best
+    try:
+        chans = load("Moon")
+    except FileNotFoundError:
+        return
+    z = lambda b: lzma.compress(b, preset=6)  # noqa: E731
+    together = len(encode_object(chans, 1e-2))
+    separate = sum(len(z(encode_best(x, 1e-2, wrap=z)[0])) for x in chans.values())
+    assert together < separate
+    assert len(decode_object(encode_object(chans, 1e-2))[0]) == len(chans)
+
+
+def test_container_rejects_foreign_and_truncated_bytes():
+    import pytest
+
+    from bztx.container import decode_object, encode_object
+    from bztx.orbital import load
+    try:
+        chans = load("Moon")
+    except FileNotFoundError:
+        return
+    blob = encode_object(chans, 1e-2)
+    with pytest.raises(ValueError):
+        decode_object(b"not a container at all")
+    with pytest.raises(ValueError):
+        decode_object(blob[:-8])

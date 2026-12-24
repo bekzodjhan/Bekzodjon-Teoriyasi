@@ -1,8 +1,8 @@
 # BZT-X
 
-**Universal Adaptive Numerical Computing — verification report (v1.10)**
+**Universal Adaptive Numerical Computing — verification report (v2.0)**
 
-Xudoyberdiyev Bekzodjon Xamroqul o'g'li · 2026-12-24 · MIT
+Xudoyberdiyev Bekzodjon Xamroqul o'g'li · 2026-12 · MIT
 
 ## Contents
 
@@ -805,6 +805,48 @@ So the data exists, is verified real, and is one kernel short of usable. That is
 honest state: **no slew claim**, and a reproducible note of what would unblock it (an
 `SCLK_DATA_TYPE_85` kernel for LRO, or any mission whose NAIF area ships its SCLK).
 
+**This item is now closed.** Three sessions tried three routes - Swarm, GFZ and NAIF - and
+the last one produced verified real quaternions but no reader. Nothing further is planned
+unless a mission ships its SCLK next to its CK; the paper does not claim, imply or
+estimate anything about slew-heavy attitude.
+
+### 6.16 The container, shipped
+
+§6.15 measured the container as an experiment. It is now a file format -
+`bztx/container.py`, with a CLI:
+
+```
+python3 -m bztx.container encode data/orbital/ISS.npz -o iss.bzto --tol 1e-2
+python3 -m bztx.container decode iss.bzto -o iss.npz
+```
+
+The layout before compression is `"BZTO" | version | channels | tolerance | header |
+payload`, where the header carries each channel's name, sample count, span and stream
+length, and the payload is the streams back to back. The whole thing is compressed once,
+so the backend sees every channel. Tolerance is relative to each channel's own span,
+which is the only way one number can mean anything across km and km/s.
+
+Measured through the shipped path (best of LZMA-6 and brotli-11, ZFP's 6×N call in
+brackets):
+
+| Object | 1 % | 0.1 % | 0.01 % |
+|---|---|---|---|
+| ISS | **29.20** (6.69) | **13.70** (5.14) | **7.48** (3.78) |
+| GOES16 | **21.15** (6.91) | **11.83** (5.28) | **7.20** (3.97) |
+| Parker | **31.13** (7.60) | **15.91** (5.91) | **9.24** (4.41) |
+| Moon | **16.48** (8.11) | **9.56** (6.02) | **6.24** (4.42) |
+| Voyager1 | **36.72** (3.61) | **19.35** (3.11) | **12.59** (2.62) |
+
+These are 0.1-6 % below the numbers in §6.15, and the difference is the container's own
+JSON header sitting inside the compressed stream: for GOES-16 at 1 % the stream is about
+2 kB, so a 400-byte header costs 5 %. That is the honest price of a self-describing file,
+and it is still a large win over per-channel files.
+
+The format also checks itself: `encode_object` decodes every channel before returning and
+raises if any value broke its bound, and `decode_object` refuses a foreign magic, an
+unknown version, a truncated payload or a channel whose sample count does not match the
+header. Three tests in `tests/` cover the roundtrip, the bound and the rejections.
+
 ## 7. Vectors and memory
 
 **Vectors** (`bztx/vector.py`, 4 000 × 128-dim, 100 queries, cosine, recall@10 against exact):
@@ -1145,9 +1187,23 @@ measured comparison against posit32, linear/linear-log takum32 and float32/16/8.
   15.7 % yaroqli yozuv berdi. Shuning uchun **slew haqida da'vo yo'q** va nima kerakligi
   aniq yozilgan.
 
-**Keyingi qadam (P11):** `SCLK_DATA_TYPE_85` (yoki SCLK si bor missiya) bilan haqiqiy
-slew; konteyner spetsifikatsiyasini (obyekt = 6 oqim) formatga kiritish; ko'p kanalli
-rejimni OMNI2 va TLE qatorlarida ham o'lchash.
+**P11 (konteyner kodda, slew yopildi, v2.0) bajarildi:**
+
+- **Konteyner endi format:** `bztx/container.py` — `"BZTO" | versiya | kanallar | talab |
+  sarlavha | payload`, hammasi bir marta siqiladi; CLI: `encode` / `decode` / `bench`.
+  Chiqarilgan yo'l bo'yicha o'lchandi (LZMA-6 va brotli-11 dan yaxshisi, qavsda ZFP 6×N):
+  ISS **29.20** (6.69), Parker 31.13 (7.60), Voyager1 36.72 (3.61), Oy 16.48 (8.11),
+  GOES-16 21.15 (6.91) — 1 % da. §6.15 raqamlaridan 0.1–6 % past, chunki **sarlavha ham
+  siqilgan oqim ichida** — o'z-o'zini tavsiflovchi faylning halol narxi.
+  Format o'zini tekshiradi: inkod har bir kanalni qayta o'qib, chegara buzilsa xato
+  ko'taradi; dekod notanish magic/versiya/kesilgan payload ni rad etadi. 3 yangi test.
+- **Slew bandi yopildi:** uch sessiya, uch yo'l (Swarm, GFZ, NAIF). Oxirgisi haqiqiy
+  kvaternionlarni berdi, o'quvchini bermadi. Boshqa reja yo'q; maqola slew haqida hech
+  narsa da'vo qilmaydi, taxmin ham qilmaydi.
+- **v2.0:** PDF, zip, `v2.0` teg va release; README ikki tilda (o'zbekcha + inglizcha)
+  yangilandi.
+
+**Keyingi yo'nalish (P12):** yangi ish — bu yo'nalish yopilgan deb hisoblanadi.
 
 ---
 
@@ -1252,6 +1308,8 @@ implementation audited below).
 | M20 | all published ratios use LZMA-6, never justified | five backends on the same streams | brotli-11 is 4 % better, zlib-9 3-20x faster; LZMA-6 numbers stand as conservative |
 | M21 | per-channel files may not be the right container | concatenated six channels, gave ZFP the same 6×N advantage | one container per object: +22-67 %, lead 1.44-4.36x, both codecs |
 | M22 | real attitude could be claimed from a downloaded CK | spiceypy needs SCLK_DATA_TYPE_85, absent from NAIF's LRO area; record length varies 5/7/8 | no slew claim; the blocker is recorded with the evidence |
+| M23 | the container was only a recommendation in 6.15 | implemented it (bztx/container.py) and re-measured through the shipped path | 0.1-6 % below the experiment because the header is inside the compressed stream; still a large win |
+| M24 | the attitude item could stay open forever | closed after three routes and three sessions | no further work planned; nothing is claimed or estimated about slews |
 
 ### Low
 | # | Issue | Evidence | Proposed fix |

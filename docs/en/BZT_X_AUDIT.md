@@ -79,6 +79,8 @@ implementation audited below).
 | M20 | all published ratios use LZMA-6, never justified | five backends on the same streams | brotli-11 is 4 % better, zlib-9 3-20x faster; LZMA-6 numbers stand as conservative |
 | M21 | per-channel files may not be the right container | concatenated six channels, gave ZFP the same 6×N advantage | one container per object: +22-67 %, lead 1.44-4.36x, both codecs |
 | M22 | real attitude could be claimed from a downloaded CK | spiceypy needs SCLK_DATA_TYPE_85, absent from NAIF's LRO area; record length varies 5/7/8 | no slew claim; the blocker is recorded with the evidence |
+| M23 | the container was only a recommendation in 6.15 | implemented it (bztx/container.py) and re-measured through the shipped path | 0.1-6 % below the experiment because the header is inside the compressed stream; still a large win |
+| M24 | the attitude item could stay open forever | closed after three routes and three sessions | no further work planned; nothing is claimed or estimated about slews |
 
 ### Low
 | # | Issue | Evidence | Proposed fix |

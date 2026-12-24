@@ -19,13 +19,14 @@ realizatsiyasi.**
 > Bu yo'nalish **alohida** yuritiladi — o'z README si, o'z natijalari, o'z PDF i bilan:
 >
 > - 📘 [O'zbekcha README](bztx/README.uz.md) · 📗 [English README](bztx/README.md)
-> - 📄 [To'liq hisobot, 29 sahifa (PDF)](docs/en/BZT_X_FULL.pdf) ·
+> - 📄 [To'liq hisobot, 30 sahifa (PDF)](docs/en/BZT_X_FULL.pdf) ·
 >   [audit — rad etilgan g'oyalar ham](docs/en/BZT_X_AUDIT.md)
 >
-> O'lchangan: 30 real kosmik kanal, **10 yillik OMNI2** (~87 000 namuna/kanal),
-> bir yillik va o'n yillik Horizons qatorlari. 1 % xatoda ZFP dan **2.65×**,
-> obyekt-konteynerda **1.44–11.45×**, `float32` hajmining **0.69×** i.
-> Yo'qotgan 6 g'oya ham raqamlari bilan yozilgan.
+> **v2.0 (yakuniy):** 30 real kosmik kanal, **10 yillik OMNI2** (~87 000 namuna/kanal),
+> bir yillik va o'n yillik Horizons qatorlari. 1 % xatoda ZFP dan **2.65×**;
+> **obyekt-konteyner kodda** (`bztx/container.py`, CLI bilan) — **2.03–10.17×**;
+> `float32` hajmining **0.69×** i. Yo'qotgan 6 g'oya ham raqamlari bilan yozilgan.
+> Real slew bandi **yopilgan** (ochiq o'quvchi yo'q) — da'vo ham, taxmin ham yo'q.
 
 > ### 🆕 Format benchmark — BZT-R32 vs float32 / float64 / posit (2026-12)
 >

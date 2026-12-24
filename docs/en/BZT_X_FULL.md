@@ -1,6 +1,6 @@
 # BZT-X
 
-**Universal Adaptive Numerical Computing — verification report (v1.9)**
+**Universal Adaptive Numerical Computing — verification report (v1.10)**
 
 Xudoyberdiyev Bekzodjon Xamroqul o'g'li · 2026-12-24 · MIT
 
@@ -741,6 +741,70 @@ megabytes plus a SPICE install, and none of it is in this repository. Until that
 §6.12's attitude claim stays limited to what real state vectors imply, and this paper
 makes no claim about slew-heavy profiles.
 
+### 6.15 The backend, and one container per object
+
+Two knobs that sit outside the codec and were never measured until now.
+
+**The entropy backend.** Every ratio in this paper uses LZMA preset 6. Five backends on
+the same streams (ISS.X at 1 %: LZMA-6 19.86× in 2.5 ms, LZMA-9 19.86× in 35.7 ms,
+zlib-9 17.73× in 0.7 ms, zstd-19 19.41× in 2.9 ms, brotli-11 20.00× in 16.2 ms) make the
+choice look close. The envelope over 30 channels says the same, with one surprise:
+
+| Backend | 1 % | 0.1 % | 10⁻⁵ |
+|---|---|---|---|
+| lzma6 | 19.37 | 10.77 | 4.97 |
+| zlib9 | 17.80 | 9.85 | 4.72 |
+| brotli11 | 20.09 | 10.84 | 4.97 |
+
+brotli-11 is the best and LZMA-6 is within 4 % of it, which is why the published numbers
+are safe. zlib-9 is *worse* than LZMA-6 on the median even though it won on three of the
+four single channels tested - a reminder that four channels is not a sample. Nothing here
+changes the format; it changes which library an embedder should reach for: zlib-9 when
+throughput matters more than the last 4 %, brotli-11 when it does not.
+
+**One container per object.** Each of the six channels of an object is currently its own
+stream with its own header, compressed separately. Concatenating them and compressing
+once costs nothing at the format level and lets the backend see all six:
+
+| Object | 1 % BZT (ZFP) | 0.1 % BZT (ZFP) | 0.01 % BZT (ZFP) | Lead at 1 % / 0.1 % / 0.01 % |
+|---|---|---|---|---|
+| ISS | 29.16 (6.69) | 13.61 (5.14) | 7.47 (3.78) | 4.36× | 2.65× | 1.98× |
+| GOES16 | 22.33 (6.91) | 12.26 (5.28) | 7.33 (3.97) | 3.23× | 2.32× | 1.84× |
+| Parker | 32.71 (7.60) | 16.32 (5.91) | 9.36 (4.41) | 4.30× | 2.76× | 2.12× |
+| Moon | 17.45 (8.11) | 9.82 (6.02) | 6.36 (4.42) | 2.15× | 1.63× | 1.44× |
+| Voyager1 | 41.40 (3.61) | 20.40 (3.11) | 13.05 (2.62) | 11.45× | 6.56× | 4.98× |
+
+Per-channel numbers become object numbers: ISS 29.16× instead of 20.37×, Voyager 41.40×
+instead of 24.83×. Two things keep this honest. First, ZFP is given the same advantage -
+the 6×N array is compressed in one call with each channel normalised to its own span,
+which is the only way a single tolerance is meaningful across channels measured in km and
+km/s. ZFP gains from it too (Moon 7.55× → 8.11×). Second, the gain is not uniform: it is
+largest where the channels are correlated (Voyager, +67 %) and smallest where they are
+not (Moon, +22 %).
+
+The recommendation is therefore a container change, not a codec change: **one object, one
+compressed container of six streams**. It is worth 22-67 % over per-channel files for
+both codecs, and more for us than for ZFP.
+
+**Attitude: the LRO kernel, and exactly where it stops.** The previous attempt stopped at
+"no public slew telemetry". It got further than that this time:
+
+* `lrolc_2009173_2009182_v05.bc` (4.67 MB) and `lro_frames_2014049_v01.tf` (46 KB) were
+  downloaded from NAIF and opened with spiceypy 8.4.
+* The file is a real CK: six segments, instruments −85600 / −85610 / −85620, reference
+  frame code 3, and unit-norm quaternion records - the first one reads
+  q = (0.9998949, −0.0143481, 7.197×10⁻⁵, −0.0020936), |q| = 1 to 10⁻¹².
+* The official reader fails: `ckgpav` raises CSPICE(KERNELVARNOTFOUND) for
+  `SCLK_DATA_TYPE_85`. NAIF's LRO area ships only `ck/`, `fk/` and `ik/` - there is no
+  `sclk/`, and the PDS mirror paths tried return 404.
+* Reading the records without SCLK is not safe either: the record length differs between
+  segments (5, 7 and 8 doubles), so a heuristic extractor produced only 15.7 % valid
+  records.
+
+So the data exists, is verified real, and is one kernel short of usable. That is the
+honest state: **no slew claim**, and a reproducible note of what would unblock it (an
+`SCLK_DATA_TYPE_85` kernel for LRO, or any mission whose NAIF area ships its SCLK).
+
 ## 7. Vectors and memory
 
 **Vectors** (`bztx/vector.py`, 4 000 × 128-dim, 100 queries, cosine, recall@10 against exact):
@@ -1061,9 +1125,29 @@ measured comparison against posit32, linear/linear-log takum32 and float32/16/8.
   o'nlab-yuzlab MB). Shu sababli slew haqida **hech qanday da'vo yo'q** — bu
   to'qima emas, ochiq yozilgan chegara.
 
-**Keyingi qadam (P10):** apparat CK zanjiri bilan haqiqiy slew (MRO/LRO) — yoki bu band
-umuman yopilmaydi; real telemetriya bilan attitude; `lzma` o'rniga `zstd`/`brotli` bilan
-nisbat solishtiruvi.
+**P10 (backend, ko'p kanalli konteyner, LRO kerneli) bajarildi:**
+
+- **Backend solishtiruvi (30 kanal medianasi):** 1 % da LZMA-6 **19.37×**, zlib-9 17.80×,
+  brotli-11 **20.09×**; 10⁻⁵ da 4.97 / 4.72 / 4.97. Ya'ni chop etilgan LZMA-6 raqamlari
+  **xavfsiz** (eng yaxshisidan 4 % past). Amaliy xulosa: tezlik kerak bo'lsa zlib-9
+  (LZMA-6 dan 3–20× tez), sifat kerak bo'lsa brotli-11.
+- **Bitta obyekt — bitta konteyner:** 6 kanalni birga siqish **+22…+67 %** beradi
+  (ISS 20.37 → **29.16×**, Voyager 24.83 → **41.40×**). ZFP ga ham xuddi shu imtiyoz
+  berildi (6×N massiv, har bir kanal o'z oralig'iga normallangan): u ham yutadi
+  (Oy 7.55 → 8.11×), lekin biz baribir **1.44–4.36×** oldindamiz. Bu kodek emas,
+  **konteyner** o'zgarishi.
+- **Attitude: LRO kerneli bilan ancha ilgarilandi, lekin to'xtadi.** NAIF dan
+  `lrolc_2009173_2009182_v05.bc` (4.67 MB) va FK yuklandi, spiceypy 8.4 bilan ochildi:
+  6 segment, asboblar −85600/−85610/−85620, **|q| = 1 (10⁻¹² gacha)** haqiqiy kvaternionlar.
+  Lekin rasmiy o'quvchi `ckgpav` **SCLK_DATA_TYPE_85** ni talab qiladi
+  (CSPICE(KERNELVARNOTFOUND)), NAIF ning LRO papkasida esa `sclk/` **yo'q**, PDS yo'llari
+  404. SCLK siz o'qish xavfli: yozuv uzunligi segmentlar bo'ylab 5/7/8 — evristika faqat
+  15.7 % yaroqli yozuv berdi. Shuning uchun **slew haqida da'vo yo'q** va nima kerakligi
+  aniq yozilgan.
+
+**Keyingi qadam (P11):** `SCLK_DATA_TYPE_85` (yoki SCLK si bor missiya) bilan haqiqiy
+slew; konteyner spetsifikatsiyasini (obyekt = 6 oqim) formatga kiritish; ko'p kanalli
+rejimni OMNI2 va TLE qatorlarida ham o'lchash.
 
 ---
 
@@ -1165,6 +1249,9 @@ implementation audited below).
 | M17 | 6-bit exponent field proposed as the way past the 2⁻³² floor | measured on ISS.X at four tolerances | +1 bit per value, identical size: rejected |
 | M18 | "the exponent is nearly constant, so run-length it" | split the base into side/exponent/mantissa and compressed each | assumption false: exponent is the largest part; split is 0.8-39 % worse |
 | M19 | Voyager 10-year ratio (66.4×) could be read as typical | the series is a daily-sampled near-linear ramp | labelled easy case in the text, not a headline |
+| M20 | all published ratios use LZMA-6, never justified | five backends on the same streams | brotli-11 is 4 % better, zlib-9 3-20x faster; LZMA-6 numbers stand as conservative |
+| M21 | per-channel files may not be the right container | concatenated six channels, gave ZFP the same 6×N advantage | one container per object: +22-67 %, lead 1.44-4.36x, both codecs |
+| M22 | real attitude could be claimed from a downloaded CK | spiceypy needs SCLK_DATA_TYPE_85, absent from NAIF's LRO area; record length varies 5/7/8 | no slew claim; the blocker is recorded with the evidence |
 
 ### Low
 | # | Issue | Evidence | Proposed fix |

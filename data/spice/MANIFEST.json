@@ -1,0 +1,27 @@
+{
+ "note": "LRO kernels tried for a real slew profile (blocked: no SCLK kernel in NAIF's LRO area)",
+ "kernels": {
+  "lro_frames_2014049_v01.tf": {
+   "bytes": 46535,
+   "sha256": "76389ed6184e7bb4b7bf45cb123db19b3d0f1e052446ab9bb854f01643776b8a"
+  },
+  "lrolc_2009173_2009182_v05.bc": {
+   "bytes": 4675584,
+   "sha256": "1688b112740a90ef3b93d5e8a9582e98391f6f7692457e11c8d7a6426d65e1a0"
+  },
+  "mro_v16.tf": {
+   "bytes": 117324,
+   "sha256": "221d3bebc84e3c1ee84a7a51419c827043a793cd87d06e5d090d8c17a3391470"
+  },
+  "naif0012.tls": {
+   "bytes": 5257,
+   "sha256": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b"
+  }
+ },
+ "urls": {
+  "lrolc_2009173_2009182_v05.bc": "https://naif.jpl.nasa.gov/pub/naif/LRO/kernels/ck/lrolc_2009173_2009182_v05.bc",
+  "lro_frames_2014049_v01.tf": "https://naif.jpl.nasa.gov/pub/naif/LRO/kernels/fk/lro_frames_2014049_v01.tf",
+  "naif0012.tls": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls"
+ },
+ "blocker": "spiceypy 8.4 ckgpav -> CSPICE(KERNELVARNOTFOUND): SCLK_DATA_TYPE_85. NAIF /pub/naif/LRO/kernels/ ships ck/, fk/, ik/ only - no sclk/. PDS mirror paths tried return 404. Record length differs per segment (5/7/8 doubles), so a heuristic extractor yielded only 15.7 % unit-norm records."
+}

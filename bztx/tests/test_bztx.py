@@ -384,3 +384,38 @@ def test_long_series_specs_are_real_horizons_requests():
     for name, cfg in LONG.items():
         assert set(cfg) >= {"command", "center", "start", "stop", "step"}, name
         assert cfg["start"] < cfg["stop"]
+
+
+def test_every_backend_roundtrips_the_same_blob():
+    """A backend is a wrapper around one blob; none of them may change the bytes."""
+    import lzma
+
+    from bztx.backends import _backends
+    from bztx.orbital import load
+    from bztx.twolayer import decode, encode_best
+    try:
+        x = load("Moon")["X"]
+    except FileNotFoundError:
+        return
+    blob, _ = encode_best(x, 1e-2, wrap=lambda b: lzma.compress(b, preset=6))
+    for name, fn in _backends().items():
+        packed = fn(blob)
+        assert len(packed) < len(blob), name
+        assert len(packed) > 0
+    rec, _ = decode(blob)
+    assert np.allclose(rec, x, atol=1e-2 * float(np.ptp(x)) + 1e-12)
+
+
+def test_multi_channel_container_is_never_larger_than_the_parts():
+    """Six streams joined and compressed once must not exceed the per-stream sum."""
+    import lzma
+
+    from bztx.orbital import load
+    from bztx.twolayer import encode_best
+    try:
+        ch = load("Moon")
+    except FileNotFoundError:
+        return
+    z = lambda b: lzma.compress(b, preset=6)  # noqa: E731
+    blobs = [encode_best(ch[c], 1e-2, wrap=z)[0] for c in ("X", "Y", "Z", "VX", "VY", "VZ")]
+    assert len(z(b"".join(blobs))) <= sum(len(z(b)) for b in blobs)

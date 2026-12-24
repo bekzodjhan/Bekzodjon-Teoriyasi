@@ -14,9 +14,28 @@ realizatsiyasi.**
 > [matematik yadro, ingliz tilida, 12 teorema](docs/en/MATH_CORE_en.md) ·
 > [qayerga yuborish va tayyor xatlar](docs/en/OUTREACH.md)
 
-> ### 🔬 BZT-2L — haqiqiy kosmik telemetriya kodeki (alohida bo'lim, 2026-12)
+## 📚 Ishlar indeksi — bitta repoda
+
+Har bir yo'nalish o'z papkasida, o'z README si va o'z o'lchovlari bilan. Raqamlar faqat
+o'lchangan joyda yozilgan.
+
+| Yo'nalish | Nima | Holat |
+|---|---|---|
+| [**BZT-2L** — kosmik telemetriya kodeki](bztx/README.uz.md) | ikki qatlamli taxirlik kodeki: ZFP dan 1.18–2.65×, obyekt-konteyner 2.03–10.17×, 10 yillik OMNI2 | **v2.0, yakunlangan** |
+| [**BZT-R32** — 32-bit format benchmark](bench/README.md) | binary32 / binary64 / posit bilan bir xil savol, bir xil vazifalar | o'lchangan |
+| [**BZT-30 / BZT-L / BZT-QHCP**](codecs/README.md) | uchta kichik, bog'liqliksiz kodek | ishlaydi |
+| [**BZT-30 HPC**](hpc/README.md) | auditdan o'tgan, race-free, bayt-bayt aniq realizatsiya | ishlaydi |
+| [**BZT-R** — yadro va halqalar](v2-yadro-halqa/README.md) | 2-nashr: son = yadro + halqa | nazariya |
+| [**6-nashr — «Yagona jild»**](v6-kitob/README.md) | 1–5 nashrlarning to'liq jamlanmasi | kitob |
+| [**BZT-GNS**](gns/README.md) | geometrik tarmoq sanoq tizimi, prototip | eksperimental |
+| [**impl**](impl/README.md) | sof Python kodek (Termux/Android) | ishlaydi |
+| [**Eksperiment protokoli**](experiments/README.md) | har bir natija o'lchangan, takrorlanadigan, hisobotli | qoida |
+| [**Nazariya hujjatlari**](docs/) | tushuncha → maqsad → matematik asos → yangi sonlar | hujjat |
+| [**Taqrizchi uchun**](docs/en/SUMMARY_FOR_PROFESSORS.pdf) | bir betlik xulosa, matematik yadro (12 teorema) | PDF |
+
+> ### 🔬 BZT-2L — haqiqiy kosmik telemetriya kodeki (2026-12)
 >
-> Bu yo'nalish **alohida** yuritiladi — o'z README si, o'z natijalari, o'z PDF i bilan:
+> Bitta repoda — o'z README si, o'z natijalari, o'z PDF i bilan:
 >
 > - 📘 [O'zbekcha README](bztx/README.uz.md) · 📗 [English README](bztx/README.md)
 > - 📄 [To'liq hisobot, 30 sahifa (PDF)](docs/en/BZT_X_FULL.pdf) ·

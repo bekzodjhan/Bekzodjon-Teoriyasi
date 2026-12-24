@@ -10,9 +10,28 @@
 > [mathematical core, 12 theorems in English](docs/en/MATH_CORE_en.md) ·
 > [where to send and ready-to-use emails](docs/en/OUTREACH.md)
 
-> ### 🔬 BZT-2L — a codec for real spacecraft telemetry (separate section, 2026-12)
+## 📚 Index of works — one repository
+
+Each direction lives in its own folder, with its own README and its own measurements.
+Numbers appear only where something was measured.
+
+| Direction | What it is | State |
+|---|---|---|
+| [**BZT-2L** — spacecraft telemetry codec](bztx/README.md) | two-layer taper codec: 1.18–2.65× over ZFP, object container 2.03–10.17×, ten years of OMNI2 | **v2.0, complete** |
+| [**BZT-R32** — 32-bit format benchmark](bench/README.md) | the same question against binary32 / binary64 / posit, same tasks | measured |
+| [**BZT-30 / BZT-L / BZT-QHCP**](codecs/README.md) | three small, dependency-light codecs | working |
+| [**BZT-30 HPC**](hpc/README.md) | audited, race-free, byte-exact implementation | working |
+| [**BZT-R** — core and ring](v2-yadro-halqa/README.md) | second edition: number = core + ring | theory |
+| [**6th edition — "Single volume"**](v6-kitob/README.md) | full compilation of editions 1–5 | book |
+| [**BZT-GNS**](gns/README.md) | geometric network number system, prototype | experimental |
+| [**impl**](impl/README.md) | pure-Python codec (Termux/Android) | working |
+| [**Experiment protocol**](experiments/README.md) | every result measured, reproducible, reported | rule |
+| [**Theory documents**](docs/) | concept → goal → mathematical basis → new numbers | documents |
+| [**For reviewers**](docs/en/SUMMARY_FOR_PROFESSORS.pdf) | one-page summary, mathematical core (12 theorems) | PDF |
+
+> ### 🔬 BZT-2L — a codec for real spacecraft telemetry (2026-12)
 >
-> This direction is kept **separate** — its own README, its own results, its own PDF:
+> In this same repository — its own README, its own results, its own PDF:
 >
 > - 📗 [English README](bztx/README.md) · 📘 [O'zbekcha README](bztx/README.uz.md)
 > - 📄 [Full report, 30 pages (PDF)](docs/en/BZT_X_FULL.pdf) ·

@@ -6,15 +6,15 @@
       "rc": 0,
       "sec": 0.1,
       "tail": [
-        "  Python         89 files   14150 lines",
+        "  Python         90 files   14286 lines",
         "  Shell           6 files     382 lines",
-        "tests: 10 files, 124 functions"
+        "tests: 10 files, 125 functions"
       ]
     },
     {
       "module": "bztx.mathcheck",
       "rc": 0,
-      "sec": 0.4,
+      "sec": 0.3,
       "tail": [
         " M12 PASS         BZT-R32 keeps the residual where the BZT-R interface loses it",
         " M13 PASS         the 32-bit code can be used as a monotone sort key",
@@ -24,7 +24,7 @@
     {
       "module": "bztx.thresholds",
       "rc": 0,
-      "sec": 0.3,
+      "sec": 0.2,
       "tail": [
         "takum64        3.60e-15   4.19e-16   4.86e-17   0.00e+00",
         "lin_takum32    7.72e-08   1.74e-08   1.72e-09   1.98e-09",
@@ -34,7 +34,7 @@
     {
       "module": "bztx.countertests",
       "rc": 0,
-      "sec": 10.1,
+      "sec": 9.8,
       "tail": [
         "bzt32               2.39e-07    5.44e-06    6.49e-04",
         "bzt32_wide          1.66e-12    1.99e-12    5.37e-11",
@@ -64,6 +64,7 @@
     "memory_peaked.json",
     "mission.json",
     "native.json",
+    "omni_long.json",
     "orbital.json",
     "rate_distortion.json",
     "realdat.json",

@@ -345,3 +345,18 @@ def test_decimate_keeps_bursts_and_drops_the_rest():
     g = decimate(x, 10, 30)
     assert list(g[:10]) == list(range(10))
     assert g[10] == 40.0 and g.size == 30
+
+
+def test_the_ten_year_omni2_npz_matches_its_metadata():
+    import json
+    import pathlib
+    root = pathlib.Path(__file__).resolve().parents[2]
+    npz, meta = root / "data/omni2_2015_2024.npz", root / "data/omni2_2015_2024.json"
+    if not (npz.exists() and meta.exists()):
+        return
+    m = json.loads(meta.read_text(encoding="utf-8"))
+    with np.load(npz) as z:
+        for ch, n in m["hours_per_channel"].items():
+            assert z[ch].size == n, (ch, z[ch].size, n)
+            assert int(np.isfinite(z[ch]).sum()) == m["valid_per_channel"][ch]
+    assert len(m["sha256_raw"]) == 10

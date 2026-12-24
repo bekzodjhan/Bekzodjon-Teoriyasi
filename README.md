@@ -374,6 +374,12 @@ need 0.69x of its bytes. With ground-station gaps (keep 10, drop 30) the ratio f
 at 1 % against ZFP's 6.99x, and LVLH attitude quaternions derived from the same real state
 vectors code at 18-29x at 1 %.
 
+Ten years of OMNI2 (2015-2024, ~87k hourly samples per channel) hold the same lead across
+a full solar cycle: Bz_GSM 13.73x, N_p 13.48x, V_sw 13.85x, P_dyn 18.07x at 1 % error
+(ZFP 7.59 / 8.26 / 6.02 / 8.84). A 6-bit exponent field was built and measured as the way
+past the taper's 2^-32 floor: it costs exactly one bit per value and returns identical
+sizes, so it is rejected.
+
 Bit accounting (`bztx/bitacct.py`) on those streams found two real defects in the tapered
 hull code: block extremes decoded to half the block range (`frexp(0)`) and the mantissa
 carry stepped into the smaller octave (0.4995 decoded as 0.125). Both are fixed in Python

@@ -72,6 +72,8 @@ implementation audited below).
 | M13 | mantissa carry moved to the smaller octave (0.4995 → 0.125) | property test over 240 cases | carry steps down in Python and C |
 | M14 | two benchmark paths disagreed on P_dyn (8.89× vs 10.32×) | cross-check of block_search against realdat | both now call `encode_best`, lzma-6 |
 | M15 | the v1.5 "crossover" was an artefact: search stopped at 18 bits, format at 25 | asked why a wide base was never tried | search bisects to 40 bits; envelope has no crossover |
+| M16 | a synthetic slew profile made the codec look 250× better | it compressed a piecewise-constant signal, nothing about missions | deleted, not published; no attitude claim without real telemetry |
+| M17 | 6-bit exponent field proposed as the way past the 2⁻³² floor | measured on ISS.X at four tolerances | +1 bit per value, identical size: rejected |
 
 ### Low
 | # | Issue | Evidence | Proposed fix |

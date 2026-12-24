@@ -1,0 +1,35 @@
+{
+ "source": "NASA/GSFC SPDF OMNI2, hourly, 2015-2024",
+ "url": "https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2_YYYY.dat",
+ "retrieved": "2026-12-24T00:45:59Z",
+ "hours_per_channel": {
+  "Bz_GSM": 87672,
+  "N_p": 87672,
+  "V_sw": 87672,
+  "P_dyn": 87672
+ },
+ "valid_per_channel": {
+  "Bz_GSM": 87342,
+  "N_p": 86881,
+  "V_sw": 87022,
+  "P_dyn": 87672
+ },
+ "sha256_raw": {
+  "2015": "aaa291634e011715066ddcf59028e4db16d92495ebca88e4ac034edd1f0f4b19",
+  "2016": "9a2be4f3e975ff307fcfcca5fc1a5d4cb9f04942a0aae47d9c3529303b51c51e",
+  "2017": "b53494bc4fa719da1a5e6914c93307d2c9cfa1fa77abb3883e5925bfc9e0b3bc",
+  "2018": "2f4b43cc5106d856a4765581eaf277f10506c002d72d927b21eca85776ae0b04",
+  "2019": "8f4e57f313687b4fb86865dbb2df06adf414c7e496b99893b86013d91744b48e",
+  "2020": "11c2de98f1fd1ebe0156ca36c439fd4063d28c95e3706ec8752e7f59eea41700",
+  "2021": "c7a68a97abddd6842f26225b6ac5761cdb2f375aca2b5f53b752f7158ed2f211",
+  "2022": "413ac4895d24cab0af4861710c437f12efab44f3cd6c814a614815fa0f2c8d88",
+  "2023": "df74e09c22b126841835c0add8c46933b93118c33a1978f7e977f9488cf7d743",
+  "2024": "41f3b5891ce3f1220719d5c1ea808f3014f28a1704557d3363eefb5ee7c249b1"
+ },
+ "columns": {
+  "Bz_GSM": 17,
+  "N_p": 24,
+  "V_sw": 25,
+  "P_dyn": 29
+ }
+}

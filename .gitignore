@@ -21,3 +21,4 @@ bench/results/results_quick.csv
 
 bztx/native/libbzt2l.so
 bztx/native/bzt2l
+data/omni_cache/

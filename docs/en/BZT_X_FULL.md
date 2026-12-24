@@ -1,8 +1,8 @@
 # BZT-X
 
-**Universal Adaptive Numerical Computing — verification report (v1.7)**
+**Universal Adaptive Numerical Computing — verification report (v1.8)**
 
-Xudoyberdiyev Bekzodjon Xamroqul o'g'li · 2026-12-23 · MIT
+Xudoyberdiyev Bekzodjon Xamroqul o'g'li · 2026-12-24 · MIT
 
 ## Contents
 
@@ -630,6 +630,54 @@ violation.
 **Not covered:** attitude with slews, star-tracker noise, and time-tagged event records.
 Those need a data source we do not have.
 
+### 6.13 Ten years of solar wind, and an exponent field that earns nothing
+
+**Long horizon.** The 60-day OMNI2 sample says nothing about how the ratio behaves across
+solar minimum, solar maximum and the data gaps between them. `bztx/omni_long.py` pulls
+`omni2_2015..2024.dat` from SPDF (ten files, SHA-256 of each kept in
+`data/omni2_2015_2024.json`), extracts the same four channels and keeps one 543 kB npz.
+The raw 110 MB of text is cached and git-ignored, so the extraction is reproducible
+without shipping it.
+
+87229 hourly samples per channel, 2015-2024, ratio at 1 %, 0.1 %, 0.01 %
+(BZT-2L, ZFP in brackets):
+
+| Channel | Samples | 1 % | 0.1 % | 0.01 % | Block |
+|---|---|---|---|---|---|
+| Bz_GSM | 87342 | 13.73 (7.59) | 8.99 (5.60) | 5.73 (4.15) | 16384 |
+| N_p | 86881 | 13.48 (8.26) | 8.04 (5.94) | 5.66 (4.34) | 16384 |
+| V_sw | 87022 | 13.85 (6.02) | 8.48 (4.70) | 5.53 (3.85) | 16384 |
+| P_dyn | 87672 | 18.07 (8.84) | 10.91 (6.25) | 6.89 (4.84) | 16384 |
+
+The long series compresses *better* than the 60-day sample for both codecs - Bz_GSM goes
+from 9.03× to 13.73× at 1 % - because ten years hold far more repetition for LZMA. The
+lead over ZFP is 1.55-2.05× at 1 % and 1.38-1.55× at 0.01 %, in line with the spacecraft
+envelope and stable across a full solar cycle. Nothing degrades with length, which was
+the question worth asking.
+
+**An exponent field of 6 bits buys nothing.** §6.11 ends with a floor: EBITS = 5 pins a
+value at the block hull to 2⁻³² of the range, so widening the exponent field looks like
+the way to go deeper. It was built as a parallel module and measured on ISS.X:
+
+| Allowed error | EBITS = 5 | EBITS = 6 |
+|---|---|---|
+| 0.1 % | 10.52× (13 bits) | 10.49× (14 bits) |
+| 10⁻⁶ | 3.96× (23 bits) | 3.96× (24 bits) |
+| 10⁻⁷ | 3.17× (27 bits) | 3.17× (28 bits) |
+| 10⁻⁹ | 2.43× (33 bits) | 2.43× (34 bits) |
+
+Every row costs exactly one extra bit per value and returns the same compressed size.
+The floor is not what limits us at any tolerance anyone asked for: at 10⁻⁹ we are six
+binary orders above it. The change is therefore **rejected** - a format change that costs
+1 bit per value (~4 % at 25 bits) for a benefit no measurement shows. It stays a
+documented option for a future format that needs 10⁻¹² or finer, not a change to this one.
+
+**Attitude, honestly.** §6.12 reports LVLH quaternions derived from real state vectors.
+We do not have real slew telemetry, and the first attempt to fill that gap was a
+synthetic held-then-slew profile - which compressed to 250× and told us nothing except
+that LZMA likes piecewise-constant signals. It was deleted rather than published. The
+claim stands where the data is: real-derived, near-static attitude only.
+
 ## 7. Vectors and memory
 
 **Vectors** (`bztx/vector.py`, 4 000 × 128-dim, 100 queries, cosine, recall@10 against exact):
@@ -917,8 +965,25 @@ measured comparison against posit32, linear/linear-log takum32 and float32/16/8.
   holat; slew-li profil qiyinroq bo'lardi. Ko'rsatilgani — normalangan 4-vektor kodek uchun
   alohida holat emas.
 
-**Keyingi qadam (P8):** slew-li attitude profili (yoki star-tracker) ma'lumoti; eksponent
-oqimini run-length qilish (endi bu optimallashtirish, tuzatish emas); ko'p yillik OMNI2.
+**P8 (o'n yillik OMNI2, 6-bitli eksponent, attitude halolligi) bajarildi:**
+
+- **O'n yillik OMNI2** (2015–2024, har bir kanalda ~87 000 soat, SPDF, har bir faylning
+  SHA-256 si saqlangan): 1 % da Bz_GSM **13.73×** (zfp 7.59), N_p 13.48×, V_sw 13.85×,
+  P_dyn **18.07×** (zfp 8.84). Ustunlik 1.55–2.05× — to'liq quyosh sikli bo'ylab barqaror,
+  uzunlik bilan **yomonlashmaydi**. Uzoq qator ikkala kodek uchun ham yaxshiroq siqiladi
+  (Bz_GSM 60 kunda 9.03× → 10 yilda 13.73×), chunki takrorlanish ko'proq.
+- **6-bitli eksponent rad etildi (o'lchov bilan):** EBITS=5 → 6 har bir qiymatga **aynan
+  1 bit** qo'shadi va siqilgan hajmni **o'zgartirmaydi** (10.52→10.49, 3.96→3.96, 3.17→3.17).
+  Ya'ni 2⁻³² to'sig'i bizni hech qanday talabda cheklamaydi — 10⁻⁹ da undan olti ikkilik
+  tartib yuqoridamiz. Format o'zgartirilmaydi.
+- **Attitude halolligi:** real slew telemetriyasi yo'q. Birinchi urinish — sintetik
+  "ushla-keyin burilish" profili — **250×** berdi, ya'ni LZMA bo'lak-bo'lak doimiy signalni
+  yaxshi ko'rishini ko'rsatdi, xolos. U **o'chirildi**, chop etilmadi. Da'vo faqat
+  ma'lumot bor joyda: real holat-vektorlardan olingan, deyarli statik LVLH orientatsiyasi.
+
+**Keyingi qadam (P9):** real slew/star-tracker telemetriyasi topilsa — attitude bo'yicha
+da'vo; ko'p yillik kosmik apparat qatorlari (bir yildan uzoq); eksponent oqimini
+run-length qilish (endi optimallashtirish, tuzatish emas).
 
 ---
 
@@ -1016,6 +1081,8 @@ implementation audited below).
 | M13 | mantissa carry moved to the smaller octave (0.4995 → 0.125) | property test over 240 cases | carry steps down in Python and C |
 | M14 | two benchmark paths disagreed on P_dyn (8.89× vs 10.32×) | cross-check of block_search against realdat | both now call `encode_best`, lzma-6 |
 | M15 | the v1.5 "crossover" was an artefact: search stopped at 18 bits, format at 25 | asked why a wide base was never tried | search bisects to 40 bits; envelope has no crossover |
+| M16 | a synthetic slew profile made the codec look 250× better | it compressed a piecewise-constant signal, nothing about missions | deleted, not published; no attitude claim without real telemetry |
+| M17 | 6-bit exponent field proposed as the way past the 2⁻³² floor | measured on ISS.X at four tolerances | +1 bit per value, identical size: rejected |
 
 ### Low
 | # | Issue | Evidence | Proposed fix |

@@ -1,0 +1,203 @@
+{
+ "meta": {
+  "source": "NASA/GSFC SPDF OMNI2, hourly, 2015-2024",
+  "url": "https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2_YYYY.dat",
+  "retrieved": "2026-12-24T00:45:59Z",
+  "hours_per_channel": {
+   "Bz_GSM": 87672,
+   "N_p": 87672,
+   "V_sw": 87672,
+   "P_dyn": 87672
+  },
+  "valid_per_channel": {
+   "Bz_GSM": 87342,
+   "N_p": 86881,
+   "V_sw": 87022,
+   "P_dyn": 87672
+  },
+  "sha256_raw": {
+   "2015": "aaa291634e011715066ddcf59028e4db16d92495ebca88e4ac034edd1f0f4b19",
+   "2016": "9a2be4f3e975ff307fcfcca5fc1a5d4cb9f04942a0aae47d9c3529303b51c51e",
+   "2017": "b53494bc4fa719da1a5e6914c93307d2c9cfa1fa77abb3883e5925bfc9e0b3bc",
+   "2018": "2f4b43cc5106d856a4765581eaf277f10506c002d72d927b21eca85776ae0b04",
+   "2019": "8f4e57f313687b4fb86865dbb2df06adf414c7e496b99893b86013d91744b48e",
+   "2020": "11c2de98f1fd1ebe0156ca36c439fd4063d28c95e3706ec8752e7f59eea41700",
+   "2021": "c7a68a97abddd6842f26225b6ac5761cdb2f375aca2b5f53b752f7158ed2f211",
+   "2022": "413ac4895d24cab0af4861710c437f12efab44f3cd6c814a614815fa0f2c8d88",
+   "2023": "df74e09c22b126841835c0add8c46933b93118c33a1978f7e977f9488cf7d743",
+   "2024": "41f3b5891ce3f1220719d5c1ea808f3014f28a1704557d3363eefb5ee7c249b1"
+  },
+  "columns": {
+   "Bz_GSM": 17,
+   "N_p": 24,
+   "V_sw": 25,
+   "P_dyn": 29
+  }
+ },
+ "channels": {
+  "Bz_GSM": {
+   "n": 87342,
+   "rows": {
+    "1e-02": {
+     "bzt2l": {
+      "ratio": 13.730859927684326,
+      "block": 16384,
+      "bits": 10,
+      "residual": false,
+      "max_err": 0.007121598639455854
+     },
+     "zfp": {
+      "ratio": 7.587039610840861
+     }
+    },
+    "1e-03": {
+     "bzt2l": {
+      "ratio": 8.989501852614245,
+      "block": 16384,
+      "bits": 13,
+      "residual": false,
+      "max_err": 0.000890199829931858
+     },
+     "zfp": {
+      "ratio": 5.595617912742648
+     }
+    },
+    "1e-04": {
+     "bzt2l": {
+      "ratio": 5.72865903650018,
+      "block": 8192,
+      "bits": 17,
+      "residual": false,
+      "max_err": 5.5637489370709025e-05
+     },
+     "zfp": {
+      "ratio": 4.145915412730811
+     }
+    }
+   }
+  },
+  "N_p": {
+   "n": 86881,
+   "rows": {
+    "1e-02": {
+     "bzt2l": {
+      "ratio": 13.476190476190476,
+      "block": 16384,
+      "bits": 8,
+      "residual": true,
+      "max_err": 0.009846827133479171
+     },
+     "zfp": {
+      "ratio": 8.258650190114068
+     }
+    },
+    "1e-03": {
+     "bzt2l": {
+      "ratio": 8.038210667530185,
+      "block": 16384,
+      "bits": 12,
+      "residual": true,
+      "max_err": 0.000974425601750516
+     },
+     "zfp": {
+      "ratio": 5.943019358369246
+     }
+    },
+    "1e-04": {
+     "bzt2l": {
+      "ratio": 5.65649923500114,
+      "block": 16384,
+      "bits": 15,
+      "residual": true,
+      "max_err": 9.86534691830936e-05
+     },
+     "zfp": {
+      "ratio": 4.336677647998402
+     }
+    }
+   }
+  },
+  "V_sw": {
+   "n": 87022,
+   "rows": {
+    "1e-02": {
+     "bzt2l": {
+      "ratio": 13.85480019105238,
+      "block": 16384,
+      "bits": 10,
+      "residual": false,
+      "max_err": 0.007333333333333333
+     },
+     "zfp": {
+      "ratio": 6.022700532908852
+     }
+    },
+    "1e-03": {
+     "bzt2l": {
+      "ratio": 8.475480886291697,
+      "block": 16384,
+      "bits": 13,
+      "residual": false,
+      "max_err": 0.0009166666666666666
+     },
+     "zfp": {
+      "ratio": 4.695769479818692
+     }
+    },
+    "1e-04": {
+     "bzt2l": {
+      "ratio": 5.529594916600477,
+      "block": 16384,
+      "bits": 17,
+      "residual": false,
+      "max_err": 5.7291666666666666e-05
+     },
+     "zfp": {
+      "ratio": 3.8491684359518756
+     }
+    }
+   }
+  },
+  "P_dyn": {
+   "n": 87672,
+   "rows": {
+    "1e-02": {
+     "bzt2l": {
+      "ratio": 18.06552647846693,
+      "block": 16384,
+      "bits": 8,
+      "residual": true,
+      "max_err": 0.009911205602801381
+     },
+     "zfp": {
+      "ratio": 8.83968542044767
+     }
+    },
+    "1e-03": {
+     "bzt2l": {
+      "ratio": 10.909905425584869,
+      "block": 16384,
+      "bits": 10,
+      "residual": true,
+      "max_err": 0.000999327788894436
+     },
+     "zfp": {
+      "ratio": 6.252460419341036
+     }
+    },
+    "1e-04": {
+     "bzt2l": {
+      "ratio": 6.894620949984271,
+      "block": 16384,
+      "bits": 13,
+      "residual": true,
+      "max_err": 9.992789363431682e-05
+     },
+     "zfp": {
+      "ratio": 4.838143590309586
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,5 +1,8 @@
 # Bekzodjon Theory
 
+> 📌 **Current status, proofs and strategy (2026-12-27):** [English](docs/STATUS_EN.md) · [PDF](docs/STATUS_EN.pdf) · [O'zbekcha](docs/HOLAT_UZ.md) · [PDF](docs/HOLAT_UZ.pdf)
+
+
 [![CI](https://github.com/bekzodjhan/Bekzodjon-Teoriyasi/actions/workflows/ci.yml/badge.svg)](https://github.com/bekzodjhan/Bekzodjon-Teoriyasi/actions/workflows/ci.yml)
 
 **A theory of packing multi-digit numbers into a single cell — and its working implementation.**

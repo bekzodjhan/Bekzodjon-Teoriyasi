@@ -1,5 +1,8 @@
 # Bekzodjon Teoriyasi
 
+> 📌 **Joriy holat, isbotlar va strategiya (2026-12-27):** [o'zbekcha](docs/HOLAT_UZ.md) · [PDF](docs/HOLAT_UZ.pdf) · [English](docs/STATUS_EN.md) · [PDF](docs/STATUS_EN.pdf)
+
+
 [![CI](https://github.com/bekzodjhan/Bekzodjon-Teoriyasi/actions/workflows/ci.yml/badge.svg)](https://github.com/bekzodjhan/Bekzodjon-Teoriyasi/actions/workflows/ci.yml)
 
 **Ko'p xonali sonlarni bitta xonaga jamlash nazariyasi va uning ishlaydigan

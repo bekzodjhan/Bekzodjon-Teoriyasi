@@ -120,6 +120,31 @@ wrapped BZT against **raw** ZFP. With the same backend the lead over OMNI2 falls
 1.15–1.64× at 1 %, and at 0.01 % on `V_sw` ZFP is **21 % ahead**. Ten years does not rescue
 a codec; it only removes the excuse.
 
+And ten years is not a constant. Split back into the solar windows the file was built from
+(the split is checked against the calendar — 87 672 hourly records for 2015–2024):
+
+<!-- table:solar_windows begin -->
+| Channel | tol | 2015-2018 | 2019-2022 | 2023-2024 | spread |
+|---|---|---|---|---|---|
+| `Bz_GSM` | 1 % | 14.19× | 12.88× | 15.79× | 22.6 % |
+| `Bz_GSM` | 0.1 % | 8.85× | 8.72× | 9.16× | 5.0 % |
+| `Bz_GSM` | 0.01 % | 5.67× | 5.76× | 5.83× | 2.9 % |
+| `N_p` | 1 % | 13.92× | 12.66× | 12.49× | 11.5 % |
+| `N_p` | 0.1 % | 8.17× | 7.81× | 7.73× | 5.7 % |
+| `N_p` | 0.01 % | 5.86× | 5.38× | 5.43× | 8.9 % |
+| `V_sw` | 1 % | 13.64× | 13.71× | 13.55× | 1.2 % |
+| `V_sw` | 0.1 % | 8.35× | 8.46× | 8.30× | 1.9 % |
+| `V_sw` | 0.01 % | 5.49× | 5.51× | 5.44× | 1.2 % |
+| `P_dyn` | 1 % | 18.27× | 17.84× | 16.54× | 10.5 % |
+| `P_dyn` | 0.1 % | 10.86× | 11.39× | 9.58× | 18.8 % |
+| `P_dyn` | 0.01 % | 6.73× | 6.99× | 6.26× | 11.7 % |
+<!-- table:solar_windows end -->
+
+The ratio moves by up to **22.6 %** between windows (`Bz_GSM` at 1 %: 12.88× in the
+2019–2022 maximum, 15.77× in 2023–2024). The ten-year number is therefore an average of
+regimes, not a property of the channel, and any "N× on space weather" claim carries ±20 %
+depending on which years the reader would have picked.
+
 ### 2.4 Long spacecraft series
 
 <!-- table:long begin -->

@@ -110,3 +110,13 @@ def test_predictive_beats_the_plain_taper_on_a_smooth_channel():
     rivals = _load("rivals.json")
     row = rivals["channels"]["ISS"]["channels"]["X"]["rows"]["1e-02"]
     assert row["bzt2lp"]["ratio"] > 3 * row["bzt2l"]["ratio"]
+
+
+def test_solar_windows_are_measured_and_bounded():
+    """Ten years is an average of regimes: the spread must be measured, not assumed."""
+    d = _load("omni_long.json")
+    assert len(d["windows"]) == 3
+    total = sum(entry["n"] for entry in d["windows"]["2015-2018"].values())
+    assert total > 3 * 8000
+    worst = max(v["spread_pct"] for v in d["window_spread"].values())
+    assert 5.0 < worst < 40.0, f"window spread {worst:.1f} % is either untested or alarming"

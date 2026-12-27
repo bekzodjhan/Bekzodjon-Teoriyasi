@@ -256,6 +256,20 @@ def table_codec_choice() -> str:
     return "\n".join(out)
 
 
+def table_solar_windows() -> str:
+    """Is the ten-year ratio stable across the solar cycle, or an average of regimes?"""
+    d = _load("omni_long.json")
+    wins = list(d["windows"])
+    out = ["| Channel | tol | " + " | ".join(wins) + " | spread |",
+           "|---|---|" + "---|" * (len(wins) + 1)]
+    for ch, entry in d["windows"][wins[0]].items():
+        for tol in entry["rows"]:
+            cells = [f"{d['windows'][w][ch]['rows'][tol]['bzt2l']['ratio']:.2f}×" for w in wins]
+            sp = d["window_spread"][f"{ch}@{tol}"]["spread_pct"]
+            out.append(f"| `{ch}` | {_tol(tol)} | " + " | ".join(cells) + f" | {sp:.1f} % |")
+    return "\n".join(out)
+
+
 TABLES = {"envelope": table_envelope,
           "container": table_container,
           "object": table_object,
@@ -265,7 +279,8 @@ TABLES = {"envelope": table_envelope,
           "long": table_long,
           "rivals": table_rivals,
           "rival_summary": table_rival_summary,
-          "codec_choice": table_codec_choice}
+          "codec_choice": table_codec_choice,
+          "solar_windows": table_solar_windows}
 
 
 def render(text: str) -> str:

@@ -1,0 +1,4 @@
+# Extra dependencies of the book build in v6-kitob/ (docx + odf exports).
+python-docx==1.2.0
+odfpy==1.4.1
+reedsolo==1.7.0

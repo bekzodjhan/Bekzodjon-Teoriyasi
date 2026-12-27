@@ -71,8 +71,10 @@ def position_accumulation(steps_list=(10 ** 3, 10 ** 4, 10 ** 5), dt=1.0, target
                     v, c = kahan_add(v, c, inc_v)
                     x, c2 = kahan_add(x, 0.0, v * dt)
                 elif name == "f32_sr":
-                    v = sr32(v + inc_v, vdc(k)); k += 1
-                    x = sr32(x + v * dt, vdc(k)); k += 1
+                    v = sr32(v + inc_v, vdc(k))
+                    k += 1
+                    x = sr32(x + v * dt, vdc(k))
+                    k += 1
                 elif name == "f32_wide_state":
                     v = float(F32(v + F32(inc_v)))       # narrow arithmetic
                     x = x + float(F32(v * dt))           # wide state
@@ -111,7 +113,8 @@ def loss_accumulation(steps_list=(10 ** 3, 10 ** 4, 10 ** 5), p_target=1.0 - 1e-
                 elif name == "f32_kahan":
                     s, c = kahan_add(s, c, term)
                 elif name == "f32_sr":
-                    s = sr32(s + term, vdc(k)); k += 1
+                    s = sr32(s + term, vdc(k))
+                    k += 1
                 elif name == "f32_wide_state":
                     s = s + float(F32(term))
                 elif name == "bzt32":
@@ -121,7 +124,8 @@ def loss_accumulation(steps_list=(10 ** 3, 10 ** 4, 10 ** 5), p_target=1.0 - 1e-
                     stored = float(bzt32_decode(bzt32_encode(np.array([p[j]])))[0])
                     s = s + (-np.log(stored))          # wide accumulator
                 elif name == "f32_sr_wide":
-                    stored = sr32(p[j], vdc(k)); k += 1
+                    stored = sr32(p[j], vdc(k))
+                    k += 1
                     s = s + (-np.log(stored))          # wide accumulator
                 else:
                     s = s + term

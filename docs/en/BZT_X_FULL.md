@@ -447,14 +447,14 @@ same LZMA-6 stage applied. The symmetric column is the fair comparison; the publ
 so the prose cannot drift from the measurement again.
 
 <!-- table:envelope begin -->
-| Allowed error | BZT-2L | ZFP (raw) | published lead | ZFP + LZMA-6 | symmetric lead |
-|---|---|---|---|---|---|
-| 1 % | **19.37×** | 7.31× | 2.65× | 12.55× | **1.54×** |
-| 0.1 % | **10.77×** | 5.78× | 1.86× | 8.31× | **1.30×** |
-| 0.01 % | **6.50×** | 4.67× | 1.39× | 5.96× | **1.09×** |
-| 10⁻⁵ | **4.97×** | 3.78× | 1.32× | 4.42× | **1.12×** |
-| 10⁻⁶ | **4.01×** | 3.16× | 1.27× | 3.51× | **1.14×** |
-| 10⁻⁷ | **3.20×** | 2.72× | 1.18× | 2.95× | **1.09×** |
+| Allowed error | BZT-2L | ZFP (raw) | published lead | ZFP + LZMA-6 | symmetric lead | per channel: wins, median (worst) |
+|---|---|---|---|---|---|---|
+| 1 % | **19.37×** | 7.31× | 2.65× | 12.55× | **1.54×** | 30/30, 1.47× (1.04×) |
+| 0.1 % | **10.77×** | 5.78× | 1.86× | 8.31× | **1.30×** | 30/30, 1.26× (1.10×) |
+| 0.01 % | **6.50×** | 4.67× | 1.39× | 5.96× | **1.09×** | 27/30, 1.07× (0.89×) |
+| 10⁻⁵ | **4.97×** | 3.78× | 1.32× | 4.42× | **1.12×** | 25/30, 1.08× (0.95×) |
+| 10⁻⁶ | **4.01×** | 3.16× | 1.27× | 3.51× | **1.14×** | 28/30, 1.08× (0.97×) |
+| 10⁻⁷ | **3.20×** | 2.72× | 1.18× | 2.95× | **1.09×** | 25/30, 1.04× (0.94×) |
 <!-- table:envelope end -->
 
 That is the operating envelope, and it has **no crossover under either protocol**: BZT-2L is
@@ -1213,6 +1213,18 @@ measured comparison against posit32, linear/linear-log takum32 and float32/16/8.
 **Keyingi yo'nalish (P12):** yangi ish — bu yo'nalish yopilgan deb hisoblanadi.
 
 ---
+
+### 15.1 Provenance of every result file
+
+<!-- table:provenance begin -->
+| Result file | Producer | Python | numpy | zfpy | brotli |
+|---|---|---|---|---|---|
+| `backend_envelope.json` | `python3 -m bztx.backend_envelope` | 3.13.15 | 2.5.5 | 1.0.1 | 1.2.1 |
+| `container.json` | `python3 -m bztx.container bench` | ok | | | |
+| `multi_channel.json` | `python3 -m bztx.multi_channel` | ok | | | |
+| `omni_long.json` | `python3 -m bztx.omni_long` | ok | | | |
+| `orbital_long.json` | `python3 -m bztx.orbital_long` | ok | | | |
+<!-- table:provenance end -->
 
 ## 15. Reproduce
 

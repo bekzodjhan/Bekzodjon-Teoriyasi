@@ -45,14 +45,40 @@ def _load(name: str) -> dict:
 
 
 def table_envelope() -> str:
-    """30 channels, per-channel streams, published and symmetric protocol side by side."""
+    """30 channels, per-channel streams, published and symmetric protocol side by side.
+
+    The last column is the pairwise one: a median of ratios is not a ratio of medians, and
+    the win-rate with its sign test is the claim that survives a single bad channel.
+    """
     be = _load("backend_envelope.json")["zfp_symmetric"][BACKEND]
-    out = ["| Allowed error | BZT-2L | ZFP (raw) | published lead | ZFP + LZMA-6 | symmetric lead |",
-           "|---|---|---|---|---|---|"]
+    paired = _load("backend_envelope.json")["paired"][BACKEND]
+    out = ["| Allowed error | BZT-2L | ZFP (raw) | published lead | ZFP + LZMA-6 "
+           "| symmetric lead | per channel: wins, median (worst) |",
+           "|---|---|---|---|---|---|---|"]
     for tol in sorted(be, key=lambda t: -float(t)):
-        v = be[tol]
+        v, q = be[tol], paired[tol]
         out.append(f"| {_tol(tol)} | **{v['bzt']:.2f}×** | {v['zfp_raw']:.2f}× | "
-                   f"{v['lead_vs_raw_zfp']:.2f}× | {v['zfp']:.2f}× | **{v['lead']:.2f}×** |")
+                   f"{v['lead_vs_raw_zfp']:.2f}× | {v['zfp']:.2f}× | **{v['lead']:.2f}×** | "
+                   f"{q['wins']}/{q['n']}, {q['median']:.2f}× ({q['worst']:.2f}×) |")
+    return "\n".join(out)
+
+
+def table_provenance() -> str:
+    """Which module writes which result file, with the library versions behind it."""
+    be = _load("backend_envelope.json")["provenance"]
+    v = be["versions"]
+    out = ["| Result file | Producer | Python | numpy | zfpy | brotli |",
+           "|---|---|---|---|---|---|",
+           f"| `backend_envelope.json` | `{be['producer']}` | {v['python']} | {v['numpy']} "
+           f"| {v['zfpy']} | {v['brotli']} |"]
+    for name, producer in (
+        ("container.json", "python3 -m bztx.container bench"),
+        ("multi_channel.json", "python3 -m bztx.multi_channel"),
+        ("omni_long.json", "python3 -m bztx.omni_long"),
+        ("orbital_long.json", "python3 -m bztx.orbital_long"),
+    ):
+        exists = (RESULTS / name).exists()
+        out.append(f"| `{name}` | `{producer}` | {'ok' if exists else 'missing'} | | | |")
     return "\n".join(out)
 
 
@@ -91,9 +117,84 @@ def table_object() -> str:
     return "\n".join(out)
 
 
+def table_rejected() -> str:
+    """The rejected ideas, re-measured by `bztx/rejected.py` on a named anchor channel."""
+    r = _load("rejected.json")
+    a, w = r["anchor"], r["whole"]
+    out = [f"Anchor: **{a['object']}.{a['channel']}**, n = {a['n']:,}, "
+           f"relative tolerance {a['tol']:.0%}, LZMA-6 wrapper on every stream "
+           f"(`python3 -m bztx.rejected`).",
+           "",
+           "| Variant | Ratio | vs chosen | Delivered error | Residual layer |",
+           "|---|---|---|---|---|",
+           f"| one block, searched (**chosen**: block {w['block']}, base {w['bits']} bits) "
+           f"| **{w['ratio']:.2f}×** | — | {w['err'] * 100:.2f} % "
+           f"| {'yes' if w['residual'] else 'no'} |"]
+    for parts, v in r["segments"].items():
+        out.append(f"| {parts} segments, each searched | {v['ratio']:.2f}× "
+                   f"| {100 * (v['vs_whole'] - 1):+.0f} % | {v['err'] * 100:.2f} % | no |")
+    for bits, v in r["eight_bit"].items():
+        same = " (search refuses to waste bytes)" if int(bits) > w["bits"] else ""
+        out.append(f"| base forced to {bits} bits | {v['ratio']:.2f}× "
+                   f"| {100 * (v['ratio'] / w['ratio'] - 1):+.0f} % | {v['err'] * 100:.2f} % "
+                   f"| {'yes' if v['residual'] else 'no'}{same} |")
+    return "\n".join(out)
+
+
+def _cell(bzt: float, raw: float | None, sym: float | None) -> str:
+    """One tolerance, three numbers: the codec, the codec against raw ZFP, against wrapped."""
+    if not sym:
+        return f"**{bzt:.2f}×** ({raw:.2f}× raw)"
+    return (f"**{bzt:.2f}×** vs {sym:.2f}× = "
+            f"{'>' if bzt > sym else '<'}{max(bzt, sym) / min(bzt, sym):.2f}× "
+            f"[raw {raw:.2f}×]")
+
+
+def table_solar() -> str:
+    """Ten years of OMNI2: BZT-2L against ZFP under the symmetric protocol."""
+    om = _load("omni_long.json")
+    tols = ["1e-02", "1e-03", "1e-04"]
+    out = ["| Channel | Hours | " + " | ".join(f"{_tol(t)} BZT vs ZFP+LZMA" for t in tols)
+           + " |",
+           "|---|---|" + "---|" * len(tols)]
+    for ch, entry in om["channels"].items():
+        cells = []
+        for t in tols:
+            row = entry["rows"][t]
+            cells.append(_cell(row["bzt2l"]["ratio"],
+                               (row.get("zfp") or {}).get("ratio"),
+                               (row.get("zfp_wrapped") or {}).get("ratio")))
+        out.append(f"| `{ch}` | {entry['n']:,} | " + " | ".join(cells) + " |")
+    return "\n".join(out)
+
+
+def table_long() -> str:
+    """Parker / Moon / Voyager 1 over a year and a decade, same protocol."""
+    ol = _load("orbital_long.json")
+    tols = ["1e-02", "1e-04", "1e-06"]
+    out = ["| Series | Points | Step | " + " | ".join(f"{_tol(t)} BZT vs ZFP+LZMA"
+                                                       for t in tols) + " |",
+           "|---|---|---|" + "---|" * len(tols)]
+    for name, entry in ol["series"].items():
+        step = entry["spec"]["step"]
+        cells = []
+        for t in tols:
+            row = entry["rows"]["X"][t]
+            cells.append(_cell(row["bzt2l"]["ratio"],
+                               (row.get("zfp") or {}).get("ratio"),
+                               (row.get("zfp_wrapped") or {}).get("ratio")))
+        out.append(f"| {name.replace('_long', '').replace('1', ' 1')} | {entry['points']:,} "
+                   f"| {step} | " + " | ".join(cells) + " |")
+    return "\n".join(out)
+
+
 TABLES = {"envelope": table_envelope,
           "container": table_container,
-          "object": table_object}
+          "object": table_object,
+          "provenance": table_provenance,
+          "rejected": table_rejected,
+          "solar": table_solar,
+          "long": table_long}
 
 
 def render(text: str) -> str:

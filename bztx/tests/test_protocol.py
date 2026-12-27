@@ -71,3 +71,91 @@ def test_multi_channel_json_has_a_producer():
             assert row["bzt_multi"] > row["bzt_sep"], (
                 f"{name} {tol}: one container should beat per-channel streams")
             assert row["zfp_2d_normalised"] > 0
+
+
+# --------------------------------------------------------------- producers and drift
+
+def test_every_results_file_has_a_producer_that_run_all_runs():
+    """A results file nobody writes is a number no diff can catch (docs/GAPS.md G1)."""
+    import re
+
+    run_all = (ROOT / "bztx" / "run_all.py").read_text(encoding="utf-8")
+    scheduled = set(re.findall(r'"bztx\.(\w+)"', run_all))
+    assert "backend_envelope" in scheduled and "container" in scheduled
+
+    # audit.json is a census of the tree (refreshed by hand) and summary.json only exists
+    # with --write; both are documented exceptions, not silent ones.
+    exempt = {"audit", "summary"}
+    sources = {p.stem: p.read_text(encoding="utf-8") for p in (ROOT / "bztx").glob("*.py")}
+    for path in sorted((ROOT / "bztx" / "results").glob("*.json")):
+        stem = path.stem
+        if stem in exempt:
+            continue
+        producers = [mod for mod, src in sources.items()
+                     if f'{stem}.json' in src and "results" in src]
+        assert producers, f"{stem}.json has no producer anywhere in bztx/"
+        assert any(p in scheduled for p in producers), (
+            f"{stem}.json is written by {producers}, none of which run_all schedules")
+
+
+def test_translated_readmes_do_not_carry_numbers_without_markers():
+    """16 translations times 6 numbers is how the 1e-05 row went stale twice (GAPS.md G7)."""
+    import re
+
+    # The envelope ratios are the ones that moved twice; a stable size ratio (2.53x for the
+    # 13-digit grid) is not the risk this guards.
+    numeric = re.compile(r"\b(2\.65|1\.86|1\.39|1\.32|1\.27|1\.18|1\.54|1\.30)")
+    for path in sorted(ROOT.glob("README*.md")):
+        text = path.read_text(encoding="utf-8")
+        primary = {"README.md", "README.uz.md", "README.en.md"}   # maintained with bztx/README.md
+        if "<!-- table:" in text or path.name in primary:
+            continue
+        assert not numeric.search(text), (
+            f"{path.name} carries a hand-written ratio; link to the rendered table instead")
+
+
+def test_backend_envelope_records_versions_and_spread():
+    be = _load("backend_envelope.json")
+    prov = be["provenance"]
+    assert prov["versions"]["numpy"] and prov["versions"]["zfpy"]
+    assert prov["backends_missing"] == [], "a missing backend silently drops a column"
+    pair = be["paired"]["lzma6"]["1e-02"]
+    assert pair["wins"] == pair["n"] == 30
+    assert pair["sign_test_p"] < 1e-6
+    assert pair["worst"] > 1.0, "30/30 and a worst channel above 1.0 is the claim"
+
+
+def test_audit_spread_is_deterministic():
+    """The 95 % band is order statistics, not a bootstrap: the repository forbids RNG."""
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from bztx.backend_envelope import _percentile, _spread
+
+    vals = [1.0, 2.0, 3.0, 4.0, 5.0]
+    assert _percentile(vals, 0.5) == 3.0
+    assert _percentile(vals, 0.0) == 1.0 and _percentile(vals, 1.0) == 5.0
+    s = _spread(vals)
+    assert s["median"] == 3.0 and s["min"] == 1.0 and s["max"] == 5.0
+    assert s["n"] == 5 and s["p10"] < s["median"] < s["p90"]
+
+
+def test_long_series_carry_the_symmetric_zfp_column():
+    """The 10-year tables used to bracket raw ZFP against wrapped BZT (GAPS.md G17)."""
+    om = _load("omni_long.json")
+    for ch, entry in om["channels"].items():
+        for tol, row in entry["rows"].items():
+            assert row["zfp_wrapped"], f"OMNI2 {ch} {tol}: no wrapped ZFP"
+            assert row["bzt2l"]["ratio"] > 0
+    ol = _load("orbital_long.json")
+    for name, entry in ol["series"].items():
+        for chan, rows in entry["rows"].items():
+            for tol, row in rows.items():
+                assert row["zfp_wrapped"], f"{name} {chan} {tol}: no wrapped ZFP"
+
+
+def test_losses_are_published_not_hidden():
+    """A cell where ZFP wins must stay in the JSON: deleting it would be the old sin."""
+    om = _load("omni_long.json")
+    losses = [(ch, tol) for ch, e in om["channels"].items() for tol, r in e["rows"].items()
+              if r["zfp_wrapped"] and r["zfp_wrapped"]["ratio"] > r["bzt2l"]["ratio"]]
+    assert ("V_sw", "1e-04") in losses, "the V_sw 0.01 % loss must stay on the record"

@@ -14,8 +14,8 @@ from __future__ import annotations
 
 import json
 import lzma
-import statistics as s
 import pathlib
+import statistics as s
 import time
 
 import numpy as np

@@ -1,17 +1,84 @@
 {
+ "anchor": {
+  "object": "ISS",
+  "channel": "X",
+  "n": 8641,
+  "tol": 0.01,
+  "protocol": "LZMA-6 wrapper on every stream"
+ },
  "whole": {
-  "ratio": 10.32258064516129,
-  "block": 1024,
-  "bits": 9,
-  "residual": false
+  "bytes": 10928,
+  "ratio": 6.325768667642753,
+  "block": 2048,
+  "bits": 10,
+  "residual": false,
+  "err": 0.007793684851565825
  },
  "segments": {
-  "4": 6.713286713286713,
-  "8": null
+  "2": {
+   "bytes": 10958,
+   "ratio": 6.308450447161891,
+   "vs_whole": 0.9972622741376164,
+   "err": 0.0078083679866265895
+  },
+  "4": {
+   "bytes": 11114,
+   "ratio": 6.219902825265431,
+   "vs_whole": 0.9832643512686702,
+   "err": 0.007811017961216871
+  },
+  "8": {
+   "bytes": 11426,
+   "ratio": 6.050061263784351,
+   "vs_whole": 0.9564151934185191,
+   "err": 0.007808141061908751
+  }
  },
  "eight_bit": {
-  "8": 5.152057245080501,
-  "9": 7.164179104477612,
-  "10": 8.88888888888889
+  "8": {
+   "bytes": 24486,
+   "ratio": 2.823164257126521,
+   "err": 0.00998318681299854,
+   "block": 8192,
+   "bits": 8,
+   "residual": true,
+   "meets_tolerance": true
+  },
+  "9": {
+   "bytes": 16098,
+   "ratio": 4.294198037023233,
+   "err": 0.009963501061758254,
+   "block": 1024,
+   "bits": 9,
+   "residual": true,
+   "meets_tolerance": true
+  },
+  "10": {
+   "bytes": 10928,
+   "ratio": 6.325768667642753,
+   "err": 0.007793684851565825,
+   "block": 2048,
+   "bits": 10,
+   "residual": false,
+   "meets_tolerance": true
+  },
+  "11": {
+   "bytes": 10928,
+   "ratio": 6.325768667642753,
+   "err": 0.007793684851565825,
+   "block": 2048,
+   "bits": 10,
+   "residual": false,
+   "meets_tolerance": true
+  },
+  "12": {
+   "bytes": 10928,
+   "ratio": 6.325768667642753,
+   "err": 0.007793684851565825,
+   "block": 2048,
+   "bits": 10,
+   "residual": false,
+   "meets_tolerance": true
+  }
  }
 }

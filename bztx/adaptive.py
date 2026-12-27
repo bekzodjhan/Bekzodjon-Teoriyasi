@@ -48,7 +48,8 @@ def features(x: np.ndarray) -> dict:
     return {
         "byte_entropy": entropy,
         "sparsity": float(np.mean(x == 0)),
-        "autocorr1": float(np.corrcoef(x[:-1], x[1:])[0, 1]) if x.size > 2 and np.std(x) > 0 else 0.0,
+        "autocorr1": (float(np.corrcoef(x[:-1], x[1:])[0, 1])
+                      if x.size > 2 and np.std(x) > 0 else 0.0),
         "diff_rel": float(np.std(d) / denom),
         "distinct_ratio": float(len(np.unique(x)) / x.size),
     }
@@ -58,9 +59,11 @@ def choose(f: dict) -> tuple[str, str]:
     if f["sparsity"] > 0.5:
         return "lzma_raw", "sparse block: byte-level repetition dominates"
     if f["byte_entropy"] < 5.5 and f["diff_rel"] < 0.2:
-        return "bzt_fl_lossless", "smooth block (low byte entropy, small diffs): lossless XOR packing"
+        return ("bzt_fl_lossless",
+                "smooth block (low byte entropy, small diffs): lossless XOR packing")
     if f["autocorr1"] > 0.95 and f["diff_rel"] < 0.05:
-        return "bzt_fy_lossy", "highly correlated block: block range tiny, 32-bit hull is near-exact"
+        return ("bzt_fy_lossy",
+                "highly correlated block: block range tiny, 32-bit hull is near-exact")
     if f["byte_entropy"] > 7.5:
         return "bzt_fy_lossy", "white-noise-like block: only a bounded-lossy path wins"
     return "lzma_raw", "default: general-purpose entropy coder"

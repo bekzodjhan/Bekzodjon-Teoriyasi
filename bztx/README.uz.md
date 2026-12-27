@@ -49,20 +49,26 @@ Ikkalasini `python3 -m bztx.backend_envelope` o'lchaydi, jadvalni
 `python3 -m bztx.render_tables` yozadi.
 
 <!-- table:envelope begin -->
-| Allowed error | BZT-2L | ZFP (raw) | published lead | ZFP + LZMA-6 | symmetric lead |
-|---|---|---|---|---|---|
-| 1 % | **19.37×** | 7.31× | 2.65× | 12.55× | **1.54×** |
-| 0.1 % | **10.77×** | 5.78× | 1.86× | 8.31× | **1.30×** |
-| 0.01 % | **6.50×** | 4.67× | 1.39× | 5.96× | **1.09×** |
-| 10⁻⁵ | **4.97×** | 3.78× | 1.32× | 4.42× | **1.12×** |
-| 10⁻⁶ | **4.01×** | 3.16× | 1.27× | 3.51× | **1.14×** |
-| 10⁻⁷ | **3.20×** | 2.72× | 1.18× | 2.95× | **1.09×** |
+| Allowed error | BZT-2L | ZFP (raw) | published lead | ZFP + LZMA-6 | symmetric lead | per channel: wins, median (worst) |
+|---|---|---|---|---|---|---|
+| 1 % | **19.37×** | 7.31× | 2.65× | 12.55× | **1.54×** | 30/30, 1.47× (1.04×) |
+| 0.1 % | **10.77×** | 5.78× | 1.86× | 8.31× | **1.30×** | 30/30, 1.26× (1.10×) |
+| 0.01 % | **6.50×** | 4.67× | 1.39× | 5.96× | **1.09×** | 27/30, 1.07× (0.89×) |
+| 10⁻⁵ | **4.97×** | 3.78× | 1.32× | 4.42× | **1.12×** | 25/30, 1.08× (0.95×) |
+| 10⁻⁶ | **4.01×** | 3.16× | 1.27× | 3.51× | **1.14×** | 28/30, 1.08× (0.97×) |
+| 10⁻⁷ | **3.20×** | 2.72× | 1.18× | 2.95× | **1.09×** | 25/30, 1.04× (0.94×) |
 <!-- table:envelope end -->
 
 **Ikkala protokolda ham kesishish yo'q**: har bir talabda ikki qatlamli sxema kichikroq.
 Talab qat'iylashgan sari ustunlik torayadi, chunki 10⁻⁷ da ikkala kodek ham o'z formatining
 tubiga yaqin. 1 % da 2.65× — xom ZFP ga qarshi; ZFP ga ham entropiya bosqichi berilganda
 **1.54×** qoladi.
+
+Oxirgi ustun — taqrizchi so'raydigan raqam. Nisbatlar medianasi medianalar nisbati emas: 1 % da
+BZT-2L **30 kanalning 30 tasida** kichikroq, kanal bo'yicha mediana **1.47×**, **eng yomon kanal
+ham 1.04× bilan yutadi** (belgi testi p = 2 × 10⁻⁹). 0.1 % da ham 30/30. 0.01 % va undan pastda
+30 dan 25–28 tasida yutadi, eng yomon kanal 11 % gacha yutqazadi — da'vo shu yerda tugaydi va
+bu izohda emas, shu yerda yozilgan.
 
 ### 2.2 Obyekt konteyneri — v2.0 da **kodda**
 

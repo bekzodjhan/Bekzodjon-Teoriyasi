@@ -86,6 +86,12 @@ def load() -> dict:
         return {k: z[k] for k in z.files}
 
 
+def _zfp_cell(rows: dict, t: str) -> str:
+    """ZFP is optional: a missing zfpy must not crash the run that writes the JSON."""
+    zfp = rows[t].get("zfp")
+    return f"{zfp['ratio']:5.2f}" if zfp else "   --"
+
+
 def run():
     meta = build()
     data = load()
@@ -104,12 +110,14 @@ def run():
                 import zfpy
                 zb = zfpy.compress_numpy(x, tolerance=tol * float(np.ptp(x)))
                 row["zfp"] = {"ratio": x.nbytes / len(zb)}
+                row["zfp_wrapped"] = {"ratio": x.nbytes / len(lzma.compress(zb, preset=6))}
             except Exception:                        # noqa: BLE001
                 row["zfp"] = None
+                row["zfp_wrapped"] = None
             rows[f"{tol:.0e}"] = row
         res["channels"][ch] = {"n": int(x.size), "rows": rows}
         print(f"  {ch:<7} n={x.size:<7} " + "  ".join(
-            f"{t}: {rows[t]['bzt2l']['ratio']:6.2f} (zfp {rows[t]['zfp']['ratio']:5.2f})"
+            f"{t}: {rows[t]['bzt2l']['ratio']:6.2f} (zfp {_zfp_cell(rows, t)})"
             for t in rows), flush=True)
     OUT.mkdir(exist_ok=True)
     (OUT / "omni_long.json").write_text(json.dumps(res, indent=1), encoding="utf-8")

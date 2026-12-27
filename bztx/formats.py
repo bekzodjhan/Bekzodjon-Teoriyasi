@@ -18,9 +18,13 @@ import math
 
 import numpy as np
 
-from bench.formats import (bzt32_roundtrip,
-                           f32_roundtrip, f64_roundtrip, posit16_roundtrip,
-                           posit32_roundtrip)
+from bench.formats import (
+    bzt32_roundtrip,
+    f32_roundtrip,
+    f64_roundtrip,
+    posit16_roundtrip,
+    posit32_roundtrip,
+)
 
 F32 = np.float32
 U32 = np.uint32

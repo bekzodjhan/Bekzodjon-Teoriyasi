@@ -15,7 +15,6 @@ import lzma
 import pathlib
 import time
 
-
 from bztx.orbital import load
 from bztx.twolayer import encode_best
 

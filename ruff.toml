@@ -1,0 +1,12 @@
+# Lint scope: the research package `bztx/`. The older trees (glyph, hpc, bench, v6-kitob)
+# predate this config and are guarded by their own test suites.
+line-length = 100
+target-version = "py310"
+
+[lint]
+select = ["E", "F", "W", "B", "UP", "I"]
+# E731: two format lambdas are clearer inline (`WRAP = lambda b: lzma.compress(b, preset=6)`).
+ignore = ["E731"]
+
+[lint.per-file-ignores]
+"bztx/tests/*" = ["E501"]     # test assertions read better on one line

@@ -44,7 +44,7 @@ def threshold_table(ds=None):
         row = {"bytes": nbytes, "family": family, "levels": {}}
         for lvl in LEVELS:
             hit = None
-            for (d0, e0), (d1, e1) in zip(curve, curve[1:]):
+            for (d0, e0), (d1, e1) in zip(curve, curve[1:], strict=False):
                 if e0 <= lvl <= e1:                 # error grows as d shrinks
                     t = (lvl - e0) / (e1 - e0) if e1 > e0 else 0.0
                     hit = math.exp(math.log(d0) + t * (math.log(d1) - math.log(d0)))
@@ -81,7 +81,8 @@ def run():
     print(f"{'format':<12} {'1%':>10} {'10%':>10} {'100%':>10} {'floor':>10}")
     for name, row in res["thresholds"].items():
         lv = row["levels"]
-        fmt = lambda v: ("never" if v is None else f"{v:.2e}")
+        def fmt(v):
+            return "never" if v is None else f"{v:.2e}"
         print(f"{name:<12} {fmt(lv['1pct']):>10} {fmt(lv['10pct']):>10} "
               f"{fmt(lv['100pct']):>10} {row['floor_err']:>10.2e}")
     return res

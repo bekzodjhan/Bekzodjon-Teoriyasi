@@ -37,7 +37,8 @@ def bzt16_encode_block(v: np.ndarray):
     u = (v - lo) / rng
     side = (u > 0.5).astype(np.uint16)
     d = np.where(side.astype(bool), 1.0 - u, u).astype(np.float32)
-    code = (side << np.uint16(15)) | (_bf16(d) >> np.uint16(16)).astype(np.uint16) & np.uint16(0x7FFF)
+    mant = (_bf16(d) >> np.uint16(16)).astype(np.uint16) & np.uint16(0x7FFF)
+    code = (side << np.uint16(15)) | mant
     return code, lo, rng
 
 
@@ -58,9 +59,9 @@ def bzt16_encode(mat: np.ndarray, block: int = 32):
     rng = np.empty((n, nb))
     for i in range(n):
         for b in range(nb):
-            c, l, r = bzt16_encode_block(mm[i, b * block:(b + 1) * block])
+            c, lo_v, r = bzt16_encode_block(mm[i, b * block:(b + 1) * block])
             codes[i, b * block:(b + 1) * block] = c
-            lo[i, b] = l
+            lo[i, b] = lo_v
             rng[i, b] = r
     return codes[:, :d], lo, rng
 
@@ -139,7 +140,6 @@ def run(n=4000, d=128, nq=100, k=10, seed=7):
     base = rng.standard_normal((n, d))
     queries = rng.standard_normal((nq, d)) * 1.1 + 0.2
     t0_base = time.perf_counter()
-    exact = queries @ base.T                                  # cosine (unit-normed below)
     t_exact = time.perf_counter() - t0_base
     bn = base / np.linalg.norm(base, axis=1, keepdims=True)
     qn = queries / np.linalg.norm(queries, axis=1, keepdims=True)
@@ -153,7 +153,8 @@ def run(n=4000, d=128, nq=100, k=10, seed=7):
         dn = dec / np.linalg.norm(dec, axis=1, keepdims=True)
         top = np.argsort(-(qn @ dn.T), axis=1)[:, :k]
         dt = time.perf_counter() - t0
-        recall = float(np.mean([len(set(a) & set(b)) / k for a, b in zip(top, exact_top)]))
+        overlaps = [len(set(a) & set(b)) / k for a, b in zip(top, exact_top, strict=False)]
+        recall = float(np.mean(overlaps))
         rel = float(np.mean(np.abs(np.linalg.norm(dec, axis=1) - np.linalg.norm(base, axis=1))
                             / np.linalg.norm(base, axis=1)))
         out[name] = {"bytes_per_vec": bytes_per_vec + extra_bytes,

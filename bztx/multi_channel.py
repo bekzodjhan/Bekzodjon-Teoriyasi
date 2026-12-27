@@ -25,7 +25,7 @@ import statistics as st
 
 import numpy as np
 
-from bztx.orbital import TLES, TARGETS, load
+from bztx.orbital import TARGETS, TLES, load
 from bztx.twolayer import encode_best
 
 OUT = pathlib.Path(__file__).resolve().parent / "results"

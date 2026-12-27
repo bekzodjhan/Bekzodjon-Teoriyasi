@@ -48,20 +48,28 @@ ZFP; *symmetric lead* is the one to quote. Both come from
 `python3 -m bztx.backend_envelope`, rendered here by `python3 -m bztx.render_tables`.
 
 <!-- table:envelope begin -->
-| Allowed error | BZT-2L | ZFP (raw) | published lead | ZFP + LZMA-6 | symmetric lead |
-|---|---|---|---|---|---|
-| 1 % | **19.37×** | 7.31× | 2.65× | 12.55× | **1.54×** |
-| 0.1 % | **10.77×** | 5.78× | 1.86× | 8.31× | **1.30×** |
-| 0.01 % | **6.50×** | 4.67× | 1.39× | 5.96× | **1.09×** |
-| 10⁻⁵ | **4.97×** | 3.78× | 1.32× | 4.42× | **1.12×** |
-| 10⁻⁶ | **4.01×** | 3.16× | 1.27× | 3.51× | **1.14×** |
-| 10⁻⁷ | **3.20×** | 2.72× | 1.18× | 2.95× | **1.09×** |
+| Allowed error | BZT-2L | ZFP (raw) | published lead | ZFP + LZMA-6 | symmetric lead | per channel: wins, median (worst) |
+|---|---|---|---|---|---|---|
+| 1 % | **19.37×** | 7.31× | 2.65× | 12.55× | **1.54×** | 30/30, 1.47× (1.04×) |
+| 0.1 % | **10.77×** | 5.78× | 1.86× | 8.31× | **1.30×** | 30/30, 1.26× (1.10×) |
+| 0.01 % | **6.50×** | 4.67× | 1.39× | 5.96× | **1.09×** | 27/30, 1.07× (0.89×) |
+| 10⁻⁵ | **4.97×** | 3.78× | 1.32× | 4.42× | **1.12×** | 25/30, 1.08× (0.95×) |
+| 10⁻⁶ | **4.01×** | 3.16× | 1.27× | 3.51× | **1.14×** | 28/30, 1.08× (0.97×) |
+| 10⁻⁷ | **3.20×** | 2.72× | 1.18× | 2.95× | **1.09×** | 25/30, 1.04× (0.94×) |
 <!-- table:envelope end -->
 
-No crossover under either protocol: the two-layer scheme is smaller at every tolerance. The
+No crossover under either protocol at the median of the 30-channel envelope: the two-layer
+scheme is smaller at every tolerance (the long series in §2.3–2.4 do contain cells where the
+order flips, and they are printed there). The
 lead narrows as the tolerance tightens, because at 10⁻⁷ both codecs approach their format
 floor. The distance between the two lead columns is the entropy stage itself: 2.65× against
 raw ZFP is 1.54× once ZFP is allowed to be wrapped as well.
+
+The last column is the one a reviewer will ask for. A median of ratios is not a ratio of
+medians: at 1 % BZT-2L is smaller on **30 of 30 channels**, its median per-channel lead is
+1.47× and its **worst channel still wins at 1.04×** (sign test p = 2 × 10⁻⁹). At 0.1 % it is
+also 30/30. At 0.01 % and below it wins 25–28 of 30 and the worst channel loses up to 11 % —
+that is where the claim stops, and it is written here rather than in a footnote.
 
 ### 2.2 The object container — shipped in v2.0
 
@@ -93,28 +101,40 @@ python3 -m bztx.container decode iss.bzto -o iss.npz
 ### 2.3 Ten years of solar wind
 
 A 60-day sample says nothing across a solar cycle. Ten years of OMNI2, ~87 000 hourly
-samples per channel, ratio at 1 % / 0.1 % / 0.01 % (ZFP in brackets):
+samples per channel, one row per channel, one column per tolerance. Each cell is
+BZT-2L, then ZFP with the **same LZMA-6 wrapper** (the symmetric protocol of §2.1), then
+the ratio between them — `>` means BZT is smaller, `<` means it is not.
 
-| Channel | Samples | 1 % | 0.1 % | 0.01 % |
+<!-- table:solar begin -->
+| Channel | Hours | 1 % BZT vs ZFP+LZMA | 0.1 % BZT vs ZFP+LZMA | 0.01 % BZT vs ZFP+LZMA |
 |---|---|---|---|---|
-| `Bz_GSM` | 87 342 | **13.73** (7.59) | 8.99 (5.60) | 5.73 (4.15) |
-| `N_p` | 86 881 | **13.48** (8.26) | 8.04 (5.94) | 5.66 (4.34) |
-| `V_sw` | 87 022 | **13.85** (6.02) | 8.48 (4.70) | 5.53 (3.85) |
-| `P_dyn` | 87 672 | **18.07** (8.84) | 10.91 (6.25) | 6.89 (4.84) |
+| `Bz_GSM` | 87,342 | **13.73×** vs 8.39× = >1.64× [raw 7.59×] | **8.99×** vs 5.96× = >1.51× [raw 5.60×] | **5.73×** vs 4.91× = >1.17× [raw 4.15×] |
+| `N_p` | 86,881 | **13.48×** vs 11.77× = >1.15× [raw 8.26×] | **8.04×** vs 6.98× = >1.15× [raw 5.94×] | **5.66×** vs 5.18× = >1.09× [raw 4.34×] |
+| `V_sw` | 87,022 | **13.85×** vs 8.44× = >1.64× [raw 6.02×] | **8.48×** vs 6.75× = >1.26× [raw 4.70×] | **5.53×** vs 6.71× = <1.21× [raw 3.85×] |
+| `P_dyn` | 87,672 | **18.07×** vs 13.78× = >1.31× [raw 8.84×] | **10.91×** vs 7.47× = >1.46× [raw 6.25×] | **6.89×** vs 5.37× = >1.28× [raw 4.84×] |
+<!-- table:solar end -->
 
-Nothing degrades with length; the long series compresses *better* than the short one for
-both codecs, because ten years hold more repetition.
+Nothing degrades with length; both codecs compress the long series *better* than the short
+one, because ten years hold more repetition. But the bracket that used to sit here compared
+wrapped BZT against **raw** ZFP. With the same backend the lead over OMNI2 falls to
+1.15–1.64× at 1 %, and at 0.01 % on `V_sw` ZFP is **21 % ahead**. Ten years does not rescue
+a codec; it only removes the excuse.
 
 ### 2.4 Long spacecraft series
 
-| Series | Points | Step | 1 % | 0.01 % | 10⁻⁶ |
+<!-- table:long begin -->
+| Series | Points | Step | 1 % BZT vs ZFP+LZMA | 0.01 % BZT vs ZFP+LZMA | 10⁻⁶ BZT vs ZFP+LZMA |
 |---|---|---|---|---|---|
-| Parker 2024 | 8 785 | 1 h | **25.69** (7.77) | 7.81 (4.74) | 4.50 (3.19) |
-| Moon 2024 | 8 785 | 1 h | **17.84** (7.12) | 6.16 (4.61) | 3.89 (3.06) |
-| Voyager 1 2015–2025 | 3 654 | 1 d | **66.44** (6.21) | 38.06 (4.08) | 10.65 (3.17) |
+| Parker | 8,785 | 1 h | **25.69×** vs 24.54× = >1.05× [raw 7.77×] | **7.81×** vs 7.57× = >1.03× [raw 4.74×] | **4.50×** vs 4.14× = >1.09× [raw 3.19×] |
+| Moon | 8,785 | 1 h | **17.84×** vs 13.11× = >1.36× [raw 7.12×] | **6.16×** vs 6.28× = <1.02× [raw 4.61×] | **3.89×** vs 3.49× = >1.11× [raw 3.06×] |
+| Voyager 1 | 3,654 | 1 d | **66.44×** vs 18.41× = >3.61× [raw 6.21×] | **38.06×** vs 7.98× = >4.77× [raw 4.08×] | **10.65×** vs 5.59× = >1.91× [raw 3.17×] |
+<!-- table:long end -->
 
-The Voyager figure is real and **easy** — a daily deep-space cruise is a near-linear ramp.
-It is quoted to show that length helps, never as a typical result.
+The Voyager figure is real and **easy** — a daily deep-space cruise is a near-linear ramp —
+and it survives the symmetric protocol, because a near-linear ramp is what a taper is for.
+Parker survives it barely at 1 % (1.05×) and the Moon does not at 0.01 %. That is the point
+of printing all three codecs side by side: the same codec can be 3.6× ahead on one orbit and
+behind on another, and a reader can see which.
 
 ### 2.5 Against `float32`
 
@@ -165,12 +185,28 @@ This section is why the rest is believable.
 
 | Idea | Why it looked right | What the measurement said |
 |---|---|---|
-| 4 or 8 segments | non-stationary data wants local ranges | 6.71× (4 segments) vs 10.32× (one block) — rejected |
-| 8-bit base | a wider base should beat 9-bit at tight tolerance | 5.15× vs 7.16× — rejected |
+| 4 or 8 segments | non-stationary data wants local ranges | smaller at every split, and rejected — measured below |
+| 8-bit base | a narrower base should be cheaper per value | cheaper per value, dearer per stream: the residual layer eats it — measured below |
 | 6-bit exponent field | the 2⁻³² floor looked like the limit | +1 bit per value at *every* tolerance, same size — rejected |
 | Exponent as its own stream | "the exponent is nearly constant, run-length it" | it is the **largest** part of the base (2 964 of 3 384 bytes); splitting is 0.8–39 % worse — rejected |
 | Synthetic slew profile | no real slew data, and the row was wanted | compressed to 250×, which only proves LZMA likes piecewise-constant signals — **deleted, never published** |
 | "Crossover" at tight tolerance | v1.5 lost at 10⁻⁴ | a search artefact (18-bit cap), not a codec property — fixed |
+
+<!-- table:rejected begin -->
+Anchor: **ISS.X**, n = 8,641, relative tolerance 1%, LZMA-6 wrapper on every stream (`python3 -m bztx.rejected`).
+
+| Variant | Ratio | vs chosen | Delivered error | Residual layer |
+|---|---|---|---|---|
+| one block, searched (**chosen**: block 2048, base 10 bits) | **6.33×** | — | 0.78 % | no |
+| 2 segments, each searched | 6.31× | -0 % | 0.78 % | no |
+| 4 segments, each searched | 6.22× | -2 % | 0.78 % | no |
+| 8 segments, each searched | 6.05× | -4 % | 0.78 % | no |
+| base forced to 8 bits | 2.82× | -55 % | 1.00 % | yes |
+| base forced to 9 bits | 4.29× | -32 % | 1.00 % | yes |
+| base forced to 10 bits | 6.33× | +0 % | 0.78 % | no |
+| base forced to 11 bits | 6.33× | +0 % | 0.78 % | no (search refuses to waste bytes) |
+| base forced to 12 bits | 6.33× | +0 % | 0.78 % | no (search refuses to waste bytes) |
+<!-- table:rejected end -->
 
 Two real defects in our own codec were found by bit accounting and fixed: block min/max
 mis-encoded through `frexp(0)`, and a carry that sent `d = 0.4995` to `0.125`.
@@ -219,7 +255,23 @@ python3 -m bztx.mission                  # LVLH quaternions from real state vect
 ```
 
 `results/` is written by these commands and committed, so any number in this file can be
-diffed against the number the code produces.
+diffed against the number the code produces. The install line is mirrored by
+`requirements.txt`, which pins the versions the committed numbers were produced with — an
+unpinned brotli or zfpy is a number that moves without a diff.
+
+<!-- table:provenance begin -->
+| Result file | Producer | Python | numpy | zfpy | brotli |
+|---|---|---|---|---|---|
+| `backend_envelope.json` | `python3 -m bztx.backend_envelope` | 3.13.15 | 2.5.5 | 1.0.1 | 1.2.1 |
+| `container.json` | `python3 -m bztx.container bench` | ok | | | |
+| `multi_channel.json` | `python3 -m bztx.multi_channel` | ok | | | |
+| `omni_long.json` | `python3 -m bztx.omni_long` | ok | | | |
+| `orbital_long.json` | `python3 -m bztx.orbital_long` | ok | | | |
+<!-- table:provenance end -->
+
+A missing optional backend does not silently shrink the table any more: `backend_envelope`
+refuses to run without brotli/zlib/LZMA and records `provenance.versions` in the JSON, so a
+column can never disappear without the diff saying so.
 
 ---
 

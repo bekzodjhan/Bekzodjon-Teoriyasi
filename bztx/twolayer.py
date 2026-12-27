@@ -302,7 +302,6 @@ def decode(blob: bytes):
         idxs = np.array(idxs, dtype=np.int64)
         x[idxs] = u_res * rng[idx_blk[idxs]] + lo[idx_blk[idxs]]
 
-    bound = float(np.max(rng)) * 0  # per-block bound reported below
     per_block = np.max(rng) * 2.0 ** -(mbits + 1)
     return x, {"analytic_bound": float(per_block), "residual_count": int(nres),
                "bits": bits, "planes": bool(planes)}

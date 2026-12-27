@@ -106,20 +106,29 @@ def bench(n=1_000_000, bits=14, block=1024):
     x = 7000 + 300 * np.sin(np.linspace(0, 40, n)) + 5 * np.sin(np.linspace(0, 900, n))
     row = {}
 
-    t0 = time.perf_counter(); pyb = py_encode(x, bits=bits, block=block); t1 = time.perf_counter()
-    py_decode(pyb); t2 = time.perf_counter()
+    t0 = time.perf_counter()
+    pyb = py_encode(x, bits=bits, block=block)
+    t1 = time.perf_counter()
+    py_decode(pyb)
+    t2 = time.perf_counter()
     row["python"] = {"enc_mb_s": n * 8 / 1e6 / (t1 - t0), "dec_mb_s": n * 8 / 1e6 / (t2 - t1),
                      "ratio": x.nbytes / len(pyb)}
 
     set_threads(1)
-    t0 = time.perf_counter(); cb = encode(x, bits=bits, block=block); t1 = time.perf_counter()
-    decode(cb); t2 = time.perf_counter()
+    t0 = time.perf_counter()
+    cb = encode(x, bits=bits, block=block)
+    t1 = time.perf_counter()
+    decode(cb)
+    t2 = time.perf_counter()
     row["c_1t"] = {"enc_mb_s": n * 8 / 1e6 / (t1 - t0), "dec_mb_s": n * 8 / 1e6 / (t2 - t1),
                    "ratio": x.nbytes / len(cb)}
     nt = max_threads()
     set_threads(0)
-    t0 = time.perf_counter(); cb2 = encode(x, bits=bits, block=block); t1 = time.perf_counter()
-    decode(cb2); t2 = time.perf_counter()
+    t0 = time.perf_counter()
+    cb2 = encode(x, bits=bits, block=block)
+    t1 = time.perf_counter()
+    decode(cb2)
+    t2 = time.perf_counter()
     row["c_mt"] = {"threads": nt, "enc_mb_s": n * 8 / 1e6 / (t1 - t0),
                    "dec_mb_s": n * 8 / 1e6 / (t2 - t1),
                    "ratio": x.nbytes / len(cb2), "identical_to_serial": cb == cb2}
@@ -229,7 +238,6 @@ def bench_wrappers(n=1_000_000, target=1e-3, profile="telemetry"):
                 best = (blob, bits, residual, t_enc, t_dec)
     blob, bits, residual, t_enc, t_dec = best
 
-    threads = max_threads()
     zdec = lambda b: zstd.ZstdDecompressor().decompress(b, max_output_size=len(blob) * 64)  # noqa: E731
     wrappers = {
         "none": (lambda b: b, lambda b: b),
@@ -256,5 +264,11 @@ def bench_wrappers(n=1_000_000, target=1e-3, profile="telemetry"):
 
 if __name__ == "__main__" and "--wrappers" in sys.argv:
     import json
+
     out = [bench_wrappers(profile=p) for p in ("telemetry", "counter", "random")]
+    RESULTS = pathlib.Path(__file__).resolve().parent / "results"
+    RESULTS.mkdir(exist_ok=True)
+    # The name says what it holds: wrapper timings, not the C-vs-Python byte identity.
+    # `results/native.json` was a hand-run artifact of a schema no module emits; it is gone.
+    (RESULTS / "native_wrappers.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(json.dumps(out, indent=1))

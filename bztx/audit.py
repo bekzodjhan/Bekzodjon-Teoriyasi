@@ -37,7 +37,8 @@ def inventory():
         if not p.is_file():
             continue
         rel = p.relative_to(ROOT).as_posix()
-        if any(part in SKIP or part.startswith(".git") for part in p.parts) or "/bztx/results" in rel:
+        skipped = any(part in SKIP or part.startswith(".git") for part in p.parts)
+        if skipped or "/bztx/results" in rel:
             continue
         ext = p.suffix.lower()
         kind = CODE_EXT.get(ext)
@@ -99,11 +100,13 @@ def components():
                 "nucleus width not in the bit count (M7)",
          "severity": "High"},
         {"component": "BZT-R32 (bench/formats.py)", "math": "1 hull bit + binary32 of d",
-         "code": "present", "test": f"M11/M12 {verdicts.get('M11', '?')}/{verdicts.get('M12', '?')}",
+         "code": "present",
+         "test": f"M11/M12 {verdicts.get('M11', '?')}/{verdicts.get('M12', '?')}",
          "gap": "domain [0,1] only; needs a block range outside it", "severity": "Medium"},
         {"component": "BZT-Float (bztx/bzt_float.py)", "math": "Gorilla XOR / block range + hull",
-         "code": "present", "test": f"fuzz {fuzz.get('lossless', {}).get('mutated', {}).get('accepted', '?')}"
-                                     f" accepted of {fuzz.get('lossless', {}).get('mutated', {}).get('n', '?')}",
+         "code": "present",
+         "test": (f"fuzz {fuzz.get('lossless', {}).get('mutated', {}).get('accepted', '?')}"
+                  f" accepted of {fuzz.get('lossless', {}).get('mutated', {}).get('n', '?')}"),
          "gap": "lossy rate is fixed at ~2x; no variable-rate knob", "severity": "Medium"},
         {"component": "takum (bztx/formats.py)", "math": "Hunhold 2408.10594 Def. 1-2",
          "code": "present", "test": "roundtrip 2^-23 / 2^-48, monotone",

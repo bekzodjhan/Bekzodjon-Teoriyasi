@@ -10,18 +10,18 @@ Holat belgilari: `open` — tuzatilmagan, `done` — shu commitda yopilgan.
 
 | # | Kamchilik | Nima uchun muhim | Keyingi qadam | Tekshirish | Holat |
 |---|---|---|---|---|---|
-| G1 | `results/*.json` ning bir qismini `run_all` yozmaydi: `backend_envelope`, `container`, `multi_channel`, `omni_long`, `orbital_long` faqat qo'lda yurgiziladi | README jadvali JSON bilan mos (`render_tables --check`), lekin **JSON kod bilan mos emas** — kodda o'zgarish bo'lsa jadval eskiradi | bu modullarni `run_all` ning `--no-slow` / to'liq pog'onasiga qo'shish | `python3 -m bztx.run_all --write` dan keyin `git diff --stat bztx/results` bo'sh bo'lishi | open |
-| G2 | Kutubxona versiyalari qotirilmagan (CI: `pip install numpy zfpy zstandard brotli ...`) | LZMA/brotli/zstd ning yangi versiyasi siqilgan o'lchamni o'zgartiradi — 20.09× → 19.7× jimgina | `requirements-ci.txt` bilan versiyalarni qotirish + `results/` da `lib_versions` maydoni | CI'da `pip freeze` diffi; `backend_envelope.json` da versiya hash'i | open |
-| G3 | Hech bir jadvalda ishonch oralig'i yo'q: 30 kanal medianasi bitta son | 30 kanal — kichik tanlanma; per-kanal tarqoqlik ko'rinmaydi | har jadvalga min/max va bootstrap 95 % interval qo'shish | `render_tables` ustun qo'shadi; test oraliqni tekshiradi | open |
+| G1 | `results/*.json` ning bir qismini `run_all` yozmaydi | README jadvali JSON bilan mos, lekin **JSON kod bilan mos emas** | bajarildi: `backend_envelope`, `container bench`, `omni_long`, `orbital_long`, `multi_channel`, `rejected`, `native --wrappers` `run_all` ning to'liq pog'onasida; `tests/test_protocol.py::test_every_results_file_has_a_producer_that_run_all_runs` har bir faylning yozuvchisi borligini va u `run_all` da borligini tekshiradi | `python3 -m pytest bztx/tests -q` | done |
+| G2 | Kutubxona versiyalari qotirilmagan | yangi brotli/zfpy siqilgan o'lchamni jimgina o'zgartiradi | bajarildi: `requirements.txt` (qotirilgan), CI shu fayldan o'rnatadi, `backend_envelope.json` da `provenance.versions`; brotli/zstd/zfpy yo'q bo'lsa modul **ishlamaydi** (jimgina ustun tashlab ketmaydi) | `python3 -m pytest bztx/tests -k provenance` | done |
+| G3 | Jadvalda tarqoqlik yo'q: 30 kanal medianasi bitta son | kichik tanlanma, per-kanal farq ko'rinmaydi | bajarildi: `per_backend` da `min/max/p10/p90/loo_min/loo_max` (order statistics — RNG yo'q), `paired` bloki kanal-bo'yicha juftlikning yutilish soni va aniq belgi testi bilan; jadvalga "wins, median (worst)" ustuni qo'shildi | `test_backend_envelope_records_versions_and_spread`, `test_audit_spread_is_deterministic` | done |
 | G4 | `omni_long`, `orbital_long` raqamlari faqat bitta ketma-ketlikda | "10 yillik OMNI2" — 4 kanal, 1 davr | davrlarni (2015-2018 / 2019-2022 / 2023-2024) alohida o'lchash | yangi `results/omni_windows.json` | open |
-| G5 | Raqiblar: ZFP, LZMA, zlib, brotli, zstd — lekin **SZ3** (ilmiy siqishda asosiy raqib) yo'q | "ZFP dan yaxshi" kuchli da'vo emas, SZ3 kuchliroq raqib | SZ3 ni `bztx/backends.py` ga qo'shish (`pip install pysz`) | `python3 -m bztx.backends` | open |
-| G6 | Vaqt maydonlari hali 5 ta natija faylida (`adaptive`, `backends`, `block_search`, `orbital`, `vector`) — bitta mashina, Python reference | qayta o'lchashda diff shovqini; mashina farqi da'voga aralashadi | vaqtni alohida faylga chiqarish yoki `machine` maydoni qo'shish | `python3 -c "import json,glob;[print(f) for f in glob.glob('bztx/results/*.json') if 'ms' in open(f).read()]"` | open |
+| G5 | Raqiblar: ZFP, LZMA, zlib, brotli, zstd — **SZ3**, FPC, SPDP yo'q | "ZFP dan yaxshi" yetarli emas | `docs/en/RIVALS.md` reyestri + `bztx/rivals.py` (SZ3/FPC/SPDP/zstd-22/LZMA-9) | `python3 -m bztx.rivals` | open |
+| G6 | Vaqt maydonlari 6 ta natija faylida (`adaptive`, `backends`, `block_search`, `orbital`, `vector`, `native_wrappers`) | qayta o'lchashda diff shovqini | vaqtni `timings` blokiga ajratish yoki `machine` maydoni; o'lchangan hajm/ratio qismi barqaror | `python3 -c "import json,glob;[print(f) for f in glob.glob('bztx/results/*.json') if 'mb_s' in open(f).read()]"` | open |
 
 ## Hujjatlar
 
 | # | Kamchilik | Nima uchun muhim | Keyingi qadam | Tekshirish | Holat |
 |---|---|---|---|---|---|
-| G7 | 16 tilda README bor, lekin faqat `bztx/README.md`/`.uz.md` marker bilan renderlanadi | tarjimalardagi raqamlar jimgina eskiradi | tarjimalarda jadval o'rniga havola; yoki barchasini markerli qilish | test: har README'da `2.65`/`1.54` konteksti | open |
+| G7 | 16 tilda README bor, faqat bir nechtasi marker bilan renderlanadi | tarjimalardagi raqamlar jimgina eskiradi | bajarildi: `test_translated_readmes_do_not_carry_numbers_without_markers` tarjimalarda eskirgan konvert raqamlarini taqiqlaydi; `README.en.md` dagi 2.65× → 1.54× (30/30) tuzatildi; qolgan tarjimalar jadvalga havola qiladi | `python3 -m pytest bztx/tests -k translated` | done |
 | G8 | `docs/en/BZT_X_FULL.md` ichida o'zbekcha ilova, `README.md` oxirida inglizcha paragraflar | o'quvchi qaysi tilni o'qiYOTGANINI bilmaydi | tilni ajratish yoki sarlavhada belgilash | ko'zdan kechirish | open |
 | G9 | `tools/book/book.py`, `book3.py`, `experiments/exp.py` ishlamaydi (`cv2`, `reedsolo`, `bhk` yo'q) | PDF tarixini qayta yasab bo'lmaydi | `requirements-book.txt` + `bhk` ni almashtirish yoki arxivga ko'chirish | `python3 tools/book/book.py` | open (v0.31 da izohlandi) |
 | G10 | `docs/en/*.pdf` qo'lda yasalgan, `scripts/` dagi manbadan CI'da qayta yasalmaydi | PDF bilan md ajralib ketadi | CI'da `make docs` + PDF hash tekshiruvi | `sha256sum docs/en/*.pdf` | open |
@@ -30,9 +30,22 @@ Holat belgilari: `open` — tuzatilmagan, `done` — shu commitda yopilgan.
 
 | # | Kamchilik | Nima uchun muhim | Keyingi qadam | Tekshirish | Holat |
 |---|---|---|---|---|---|
-| G11 | Ruff: 69 ta band qoldi (kitob/figura skriptlarida F401/F405/F841) | shovqin orasida haqiqiy xato ko'rinmaydi | `[tool.ruff]` da `tools/`, `v2-yadro-halqa/figures/` ni `per-file-ignores` ga qo'shish | `python3 -m ruff check .` | open |
-| G12 | `bztx/render_tables.py` faqat 3 blokni biladi | yangi jadval qo'shilsa yana qo'lda yoziladi | bloklarni ro'yxatdan (registry) olish | test | open |
+| G11 | Ruff: `bztx/` toza, qolgan daraxtda 893 ta band (kitob/figura/eksperiment skriptlari) | shovqin orasida haqiqiy xato ko'rinmaydi | `ruff.toml` qo'shildi, darvoza **`bztx/`** ga cheklandi (CI + `verify.sh`); `bztx/` da 0 band. Qolgan daraxt — alohida ish, ataylab darvozadan tashqarida | `python3 -m ruff check bztx`, `python3 -m ruff check . --statistics` | bajarildi (qism) |
+| G12 | `render_tables` faqat 3 blokni biladi | yangi jadval qo'shilsa qo'lda yoziladi | bajarildi: `TABLES` registry, 7 blok (`envelope`, `container`, `object`, `provenance`, `rejected`, `solar`, `long`); `--check` CI'da ishlaydi | `python3 -m bztx.render_tables --check` | done |
 | G13 | `hpc/` C++ yadro faqat `make check` bilan tekshiriladi, fuzz yo'q | buzuq kirish oqimi = segfault | `experiments/robustness` uslubidagi mutatsiya testi | `make fuzz` | open |
+
+## Bu auditda topilgan va yopilgan yangi bandlar
+
+| # | Nima topildi | Nima qilindi | Tekshirish | Holat |
+|---|---|---|---|---|
+| G14 | `results/rejected.json` ning **yozuvchisi yo'q edi** va uning tayanch raqami (10.32×, blok 1024, 9 bit) 30 kanalning hech birida qaytmaydi — eski ma'lumot bo'lagidan qolgan | `bztx/rejected.py` yozildi: uchta rad javobi nomlangan kanalda (ISS.X, 1 %, LZMA-6) qayta o'lchanadi; README §4 jadvali endi JSON dan renderlanadi | `python3 -m bztx.rejected`, `render_tables --check` | done |
+| G15 | `results/native.json` — hech bir modul yozmaydigan, boshqa sxemadagi (`kernel/matched/wrappers`) qo'lda yasalgan fayl | `native.py --wrappers` o'zi `results/native_wrappers.json` yozadi; egasiz `native.json` o'chirildi (hech bir hujjat unga tayanmaydi) | `test_every_results_file_has_a_producer_that_run_all_runs` | done |
+| G16 | `omni_long` va `orbital_long` zfpy bo'lmagan mashinada **yiqilardi** (`NoneType` subscripts) — ya'ni JSON faqat zfpy bor mashinada qayta yasalardi | chop etish himoyalandi (`_zfp_cell`), `zfp_wrapped` maydoni qo'shildi | `python3 -m bztx.omni_long`, `python3 -m bztx.orbital_long` | done |
+| G17 | README §2.3–2.4 jadvallarida **assimetriya** bor edi: o'ralgan BZT xom ZFP ga qarshi (25.69× vs 7.77×) | ikkala modul ZFP ni ham LZMA-6 bilan o'raydi; jadvallar `table:solar`/`table:long` dan renderlanadi. Natija: Parker 1 % da 3.3× emas, **1.05×**; Moon 0.01 % da **yutqazadi**; V_sw 0.01 % da ZFP **21 % oldinda** | `test_long_series_carry_the_symmetric_zfp_column`, `test_losses_are_published_not_hidden` | done |
+
+G17 muhim: u da'voni kuchaytirmadi — **kamaytirdi**, va shuning uchun yozib qo'yildi.
+"Yutqazsak, qasos olamiz" degani raqamni yashirish emas: keyingi algoritm shu kataklarni
+yutishi kerak, va qaysi kataklar ekani endi faylda turibdi.
 
 ## Nima uchun bu ro'yxat "kuchaytirish" degani
 

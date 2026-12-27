@@ -18,12 +18,17 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "v2-yadro-halqa"))
+import importlib.util  # noqa: E402
+
 from bzt3 import ring  # noqa: E402  (BZT-R reference implementation, v2 edition)
 
 from bench.formats import bzt32_decode, bzt32_encode  # noqa: E402
-from bztx.formats import (bzt32_decode_ordered, bzt32_encode_ordered,  # noqa: E402
-                          takum_encode, linear_takum_encode)
-import importlib.util  # noqa: E402
+from bztx.formats import (  # noqa: E402
+    bzt32_decode_ordered,
+    bzt32_encode_ordered,
+    linear_takum_encode,
+    takum_encode,
+)
 
 
 def _load(name, relpath):
@@ -166,7 +171,8 @@ def m6_special_values():
                 "ring.encode(nan/inf/-inf)",
                 "FAIL" if any("Error" in v for v in out.values()) else "PASS",
                 out, severity="High",
-                fix="raise a typed CodecError (or map to a NaR code) instead of leaking ValueError/OverflowError")
+                fix="raise a typed CodecError (or map to a NaR code) "
+                    "instead of leaking ValueError/OverflowError")
 
 
 def m7_bits_claim():
@@ -190,9 +196,9 @@ def m8_monotonicity():
     vals = [0.0, 1e-9, 0.9, 0.9 + 1e-9, 0.999999, 0.9999999, 1.0, 1.5, 1.9, 2.0, 2.0000001]
     codes = [ring.encode(v) for v in vals]
     keys = [ring.sort_key(c) for c in codes]
-    ok = all(a <= b for a, b in zip(keys, keys[1:]))
+    ok = all(a <= b for a, b in zip(keys, keys[1:], strict=False))
     dec = [ring.decode(c) for c in codes]
-    ok2 = all(a <= b for a, b in zip(dec, dec[1:]))
+    ok2 = all(a <= b for a, b in zip(dec, dec[1:], strict=False))
     return _rec("M8", "code order equals value order",
                 "sort_key and decode on a monotone sample incl. ring boundaries",
                 "PASS" if ok and ok2 else "FAIL",
@@ -292,8 +298,8 @@ def m13_key_monotonicity():
     xs = np.array([0.0, 0.1, 0.25, 0.5, 0.5 + 1e-9, 0.6, 0.75, 0.9, 0.99, 1.0])
     plain = bzt32_encode(xs)
     ordered = bzt32_encode_ordered(xs)
-    plain_mono = all(int(a) < int(b) for a, b in zip(plain, plain[1:]))
-    ordered_mono = all(int(a) < int(b) for a, b in zip(ordered, ordered[1:]))
+    plain_mono = all(int(a) < int(b) for a, b in zip(plain, plain[1:], strict=False))
+    ordered_mono = all(int(a) < int(b) for a, b in zip(ordered, ordered[1:], strict=False))
     rt = np.max(np.abs(bzt32_decode_ordered(ordered) - xs))
     tak = [takum_encode(v) for v in xs]
     lin = [linear_takum_encode(v) for v in xs]
@@ -303,8 +309,8 @@ def m13_key_monotonicity():
                 {"bzt32_plain_monotone": plain_mono,
                  "bzt32_ordered_monotone": ordered_mono,
                  "ordered_roundtrip_max_err": float(rt),
-                 "takum32_monotone": all(a < b for a, b in zip(tak, tak[1:])),
-                 "linear_takum_monotone": all(a < b for a, b in zip(lin, lin[1:]))},
+                 "takum32_monotone": all(a < b for a, b in zip(tak, tak[1:], strict=False)),
+                 "linear_takum_monotone": all(a < b for a, b in zip(lin, lin[1:], strict=False))},
                 severity="High",
                 fix=("use bztx.formats.bzt32_encode_ordered / decode_ordered (far side stores "
                      "the complement of bits32(d)); accuracy is unchanged"))

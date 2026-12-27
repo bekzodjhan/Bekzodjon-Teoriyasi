@@ -22,7 +22,7 @@ Numbers appear only where something was measured.
 
 | Direction | What it is | State |
 |---|---|---|
-| [**BZT-2L** — spacecraft telemetry codec](bztx/README.md) | two-layer taper codec: 1.09–1.54× over ZFP with the same entropy backend (up to 2.65× against raw ZFP), object container 1.37–2.39×, ten years of OMNI2 | **v2.0, complete** |
+| [**BZT-2L** — spacecraft telemetry codec](bztx/README.md) | two-layer taper codec: 1.09–1.54× over ZFP with the same entropy backend (median, 30/30 channels at 1 %), object container 1.37–2.39×, ten years of OMNI2 | **v2.0, complete** |
 | [**BZT-R32** — 32-bit format benchmark](bench/README.md) | the same question against binary32 / binary64 / posit, same tasks | measured |
 | [**BZT-30 / BZT-L / BZT-QHCP**](codecs/README.md) | three small, dependency-light codecs | working |
 | [**BZT-30 HPC**](hpc/README.md) | audited, race-free, byte-exact implementation | working |
@@ -44,7 +44,7 @@ Numbers appear only where something was measured.
 >
 > **v2.0 (final):** 30 real spacecraft channels, **ten years of OMNI2** (~87 000 samples
 > per channel), one-year and ten-year Horizons series. At 1 % error **1.54×** over ZFP when
-> both codecs get the same entropy backend (**2.65×** against raw ZFP — the protocol is stated
+> both codecs get the same entropy backend (**1.54×** median, 30/30 channels — the protocol is stated
 > in every table now);
 > **the object container is shipped** (`bztx/container.py`, with a CLI) for **1.37–2.39×**;
 > **0.69×** of `float32`'s bytes. Six ideas that lost are documented with their numbers.

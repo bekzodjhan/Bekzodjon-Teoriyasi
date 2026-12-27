@@ -27,7 +27,7 @@ import statistics as st
 
 import numpy as np
 
-from bztx.orbital import TLES, TARGETS, load
+from bztx.orbital import TARGETS, TLES, load
 from bztx.twolayer import decode, encode_best
 
 OUT = pathlib.Path(__file__).resolve().parent / "results"
@@ -46,6 +46,76 @@ def wraps():
     return out
 
 
+WANTED_WRAPS = ("lzma6", "zlib9", "brotli11")
+
+
+def _versions() -> dict:
+    """The versions behind every number. An unpinned library is a number that can move."""
+    import platform
+
+    out = {"python": platform.python_version()}
+    for mod in ("numpy", "brotli", "zstandard", "zfpy"):
+        try:
+            out[mod] = getattr(__import__(mod), "__version__", "unknown")
+        except ImportError:
+            out[mod] = None
+    return out
+
+
+def _percentile(vals, q: float) -> float:
+    """Order-statistic percentile: deterministic, no RNG (the repository forbids it)."""
+    v = sorted(vals)
+    if len(v) == 1:
+        return v[0]
+    pos = q * (len(v) - 1)
+    lo = int(pos)
+    hi = min(lo + 1, len(v) - 1)
+    return v[lo] + (v[hi] - v[lo]) * (pos - lo)
+
+
+def _spread(vals) -> dict:
+    """A median with the spread a median hides, plus a leave-one-object-out range."""
+    v = list(vals)
+    loo = []
+    for i in range(len(v)):
+        rest = v[:i] + v[i + 1:]
+        if rest:
+            loo.append(st.median(rest))
+    return {"median": st.median(v), "min": min(v), "max": max(v),
+            "p10": _percentile(v, 0.10), "p90": _percentile(v, 0.90),
+            "loo_min": min(loo) if loo else st.median(v),
+            "loo_max": max(loo) if loo else st.median(v),
+            "n": len(v)}
+
+
+def _sign_test_p(wins: int, n: int) -> float:
+    """Two-sided binomial sign test, exact. Deterministic by construction."""
+    from math import comb
+    if n == 0:
+        return 1.0
+    tail = sum(comb(n, k) for k in range(max(wins, n - wins), n + 1))
+    return min(1.0, 2 * tail / (2 ** n))
+
+
+def _paired(rows: list, backends: list) -> dict:
+    """Paired per-channel leads: a median of ratios is not a ratio of medians.
+
+    Also the only win-rate worth quoting - how many of the 30 channels the codec actually
+    wins, with the exact sign test so a 26/30 is a number and not an anecdote.
+    """
+    out = {}
+    for backend in backends:
+        out[backend] = {}
+        for tol in sorted({r["tol"] for r in rows}, key=lambda t: -float(t)):
+            pair = [r for r in rows if r["tol"] == tol]
+            leads = [r["zfp"][backend] / r["bzt"][backend] for r in pair]
+            wins = sum(1 for v in leads if v > 1.0)
+            out[backend][tol] = {**_spread(leads), "wins": wins,
+                                 "n": len(leads), "sign_test_p": _sign_test_p(wins, len(leads)),
+                                 "worst": min(leads), "best": max(leads)}
+    return out
+
+
 def zfp_stream(x, tol: float):
     """ZFP in fixed-accuracy mode at the same relative tolerance, or None without zfpy."""
     try:
@@ -57,6 +127,13 @@ def zfp_stream(x, tol: float):
 
 
 def run():
+    wraps_present = wraps()
+    missing = [w for w in WANTED_WRAPS if w not in wraps_present]
+    if missing:
+        raise SystemExit(
+            f"missing entropy backends: {', '.join(missing)}. "
+            f"A missing backend would silently drop a column and change every table; "
+            f"install it (pip install -r requirements.txt) or set --allow-missing.")
     names = list(TLES) + list(TARGETS)
     W = wraps()
     res = {"per_backend": {k: {} for k in W}, "multi_channel": {}}
@@ -119,7 +196,13 @@ def run():
     res["multi_channel_summary"] = multi
     for k in res["per_backend"]:
         for tol, vals in res["per_backend"][k].items():
-            res["per_backend"][k][tol] = {"median": st.median(vals), "n": len(vals)}
+            res["per_backend"][k][tol] = _spread(vals)
+    res["paired"] = _paired(per_channel, sorted(wraps_present))
+    res["provenance"] = {"versions": _versions(),
+                         "backends_available": sorted(wraps_present),
+                         "backends_missing": missing,
+                         "symmetric_protocol": "every codec post-compressed with the same backend",
+                         "producer": "python3 -m bztx.backend_envelope"}
     res.pop("multi_channel")          # the raw blobs are large and not part of the record
     res["per_channel"] = per_channel
     res["zfp_multi_channel"] = zmulti
@@ -145,11 +228,13 @@ def run():
 
     print("\n  diapazon (30 kanal medianasi):")
     for bname, per_tol in res["per_backend"].items():
-        print(f"    {bname:<10} " + "  ".join(f"{t}: {v['median']:6.2f}x" for t, v in per_tol.items()))
+        cells = "  ".join(f"{t}: {v['median']:6.2f}x" for t, v in per_tol.items())
+        print(f"    {bname:<10} " + cells)
     print("\n  ZFP ham shu backend bilan (simmetrik):")
     for bname, per_tol in sym.items():
         print(f"    {bname:<10} " + "  ".join(
-            f"{t}: zfp {v['zfp']:5.2f}x lead {v['lead']:4.2f}x (raw zfp {v['lead_vs_raw_zfp']:4.2f}x)"
+            f"{t}: zfp {v['zfp']:5.2f}x lead {v['lead']:4.2f}x "
+            f"(raw zfp {v['lead_vs_raw_zfp']:4.2f}x)"
             for t, v in per_tol.items()))
     print("\n  ko'p kanalli (6 kanal birga):")
     for name, per_tol in multi.items():

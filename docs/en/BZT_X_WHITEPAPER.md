@@ -419,28 +419,30 @@ before use: ISS 6 785-6 803 km at 7.66 km/s, GOES-16 42 150 km at 3.08 km/s, Moo
 3.62-4.06×10⁵ km, Parker 2.6×10⁷-1.1×10⁸ km, Voyager 1 2.4×10¹⁰ km.
 
 Six channels per object, 30 in total, each coded on its own. Ratio mode with the block
-search, tolerance as a fraction of the channel span, median over the 30 channels:
+search, tolerance as a fraction of the channel span, median over the 30 channels.
 
-| Allowed error | BZT-2L | ZFP | BZT-2L / ZFP |
-|---|---|---|---|
-| 1e-02 | 19.37 | 7.31 | **2.65×** |
-| 1e-03 | 10.77 | 5.78 | **1.86×** |
-| 1e-04 | 6.50 | 4.67 | **1.39×** |
-| 1e-05 | 2.85 | 3.78 | **0.76×** |
-| 1e-06 | 1.71 | 3.16 | **0.54×** |
-| 1e-07 | 1.69 | 2.72 | **0.62×** |
+**Protocol, before the number.** BZT-2L is a transform, so every BZT ratio here is its
+output through LZMA-6. ZFP is a complete codec and is reported twice: raw, and with the
+same LZMA-6 stage applied. The symmetric column is the fair comparison; the published lead
+(wrapped BZT over raw ZFP) is kept because v2.0 shipped it. Both come from
+`python3 -m bztx.backend_envelope`; this table is rendered by `python3 -m bztx.render_tables`,
+so the prose cannot drift from the measurement again.
 
-That is the operating envelope, and it has **no crossover**: BZT-2L is smaller than
-ZFP at every tolerance measured, from 1 % down to 10⁻⁷.
+<!-- table:envelope begin -->
+| Allowed error | BZT-2L | ZFP (raw) | published lead | ZFP + LZMA-6 | symmetric lead |
+|---|---|---|---|---|---|
+| 1 % | **19.37×** | 7.31× | 2.65× | 12.55× | **1.54×** |
+| 0.1 % | **10.77×** | 5.78× | 1.86× | 8.31× | **1.30×** |
+| 0.01 % | **6.50×** | 4.67× | 1.39× | 5.96× | **1.09×** |
+| 10⁻⁵ | **4.97×** | 3.78× | 1.32× | 4.42× | **1.12×** |
+| 10⁻⁶ | **4.01×** | 3.16× | 1.27× | 3.51× | **1.14×** |
+| 10⁻⁷ | **3.20×** | 2.72× | 1.18× | 2.95× | **1.09×** |
+<!-- table:envelope end -->
 
-| Allowed error | BZT-2L | ZFP | BZT-2L / ZFP |
-|---|---|---|---|
-| 1e-02 | 19.37 | 7.31 | **2.65×** |
-| 1e-03 | 10.77 | 5.78 | **1.86×** |
-| 1e-04 | 6.50 | 4.67 | **1.39×** |
-| 1e-05 | 4.97 | 3.78 | **1.32×** |
-| 1e-06 | 4.01 | 3.16 | **1.27×** |
-| 1e-07 | 3.20 | 2.72 | **1.18×** |
+That is the operating envelope, and it has **no crossover under either protocol**: BZT-2L is
+smaller than ZFP at every tolerance measured, from 1 % down to 10⁻⁷. The 1 % lead is 2.65×
+against raw ZFP and **1.54×** once ZFP is given the same entropy stage; the two columns
+differ by exactly the backend's contribution, which §6.15 measures separately.
 
 This contradicts what v1.5 published, and the correction is the point of §6.11. That
 version reported a crossover between 10⁻⁴ and 10⁻⁵ and explained it structurally - "our
@@ -748,24 +750,29 @@ throughput matters more than the last 4 %, brotli-11 when it does not.
 stream with its own header, compressed separately. Concatenating them and compressing
 once costs nothing at the format level and lets the backend see all six:
 
-| Object | 1 % BZT (ZFP) | 0.1 % BZT (ZFP) | 0.01 % BZT (ZFP) | Lead at 1 % / 0.1 % / 0.01 % |
+<!-- table:container begin -->
+| Object | 1 % BZT (ZFP) | 0.1 % BZT (ZFP) | 0.01 % BZT (ZFP) | lead at 1 % / 0.1 % / 0.01 % |
 |---|---|---|---|---|
-| ISS | 29.16 (6.69) | 13.61 (5.14) | 7.47 (3.78) | 4.36× | 2.65× | 1.98× |
-| GOES16 | 22.33 (6.91) | 12.26 (5.28) | 7.33 (3.97) | 3.23× | 2.32× | 1.84× |
-| Parker | 32.71 (7.60) | 16.32 (5.91) | 9.36 (4.41) | 4.30× | 2.76× | 2.12× |
-| Moon | 17.45 (8.11) | 9.82 (6.02) | 6.36 (4.42) | 2.15× | 1.63× | 1.44× |
-| Voyager1 | 41.40 (3.61) | 20.40 (3.11) | 13.05 (2.62) | 11.45× | 6.56× | 4.98× |
+| ISS | 29.20 (13.04) | 13.70 (8.71) | 7.48 (5.59) | 2.24× | 1.57× | 1.34× |
+| GOES16 | 21.15 (11.42) | 11.83 (7.90) | 7.20 (5.57) | 1.85× | 1.50× | 1.29× |
+| Parker | 31.13 (17.62) | 15.91 (10.94) | 9.24 (7.13) | 1.77× | 1.45× | 1.30× |
+| Moon | 16.48 (12.00) | 9.56 (8.19) | 6.24 (5.69) | 1.37× | 1.17× | 1.10× |
+| Voyager1 | 36.72 (15.37) | 19.35 (8.94) | 12.59 (6.15) | 2.39× | 2.16× | 2.05× |
+<!-- table:container end -->
 
-Per-channel numbers become object numbers: ISS 29.16× instead of 20.37×, Voyager 41.40×
-instead of 24.83×. Two things keep this honest. First, ZFP is given the same advantage -
-the 6×N array is compressed in one call with each channel normalised to its own span,
-which is the only way a single tolerance is meaningful across channels measured in km and
-km/s. ZFP gains from it too (Moon 7.55× → 8.11×). Second, the gain is not uniform: it is
-largest where the channels are correlated (Voyager, +67 %) and smallest where they are
-not (Moon, +22 %).
+Per-channel numbers become object numbers: ISS 20.01× → 29.65×, Voyager 24.46× → 37.62×
+(`python3 -m bztx.multi_channel`). Two things keep this honest. First, ZFP is given the same
+advantage twice over - the 6×N array is compressed in one call with each channel
+normalised to its own span, which is the only way a single tolerance is meaningful across
+channels measured in km and km/s, and its output is then wrapped in the same backend as
+ours. ZFP gains from the normalised call on Moon (7.60× per channel → 8.11×) and loses on
+Voyager 1 (4.99× → 3.61×, where the 6×N block padding costs it), so the container is not a
+free win for either codec.
+Second, the gain is not uniform: it is largest where the channels are correlated (GOES16
++64 %, Voyager +54 %) and smallest where they are not (Parker +18 %, Moon +25 %).
 
 The recommendation is therefore a container change, not a codec change: **one object, one
-compressed container of six streams**. It is worth 22-67 % over per-channel files for
+compressed container of six streams**. It is worth 18-64 % over per-channel files for
 both codecs, and more for us than for ZFP.
 
 **Attitude: the LRO kernel, and exactly where it stops.** The previous attempt stopped at

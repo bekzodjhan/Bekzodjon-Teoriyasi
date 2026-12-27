@@ -18,7 +18,6 @@ import json
 import lzma
 import pathlib
 
-import numpy as np
 
 from bztx.orbital import load
 from bztx.twolayer import EBITS, _pack_bits, encode_best

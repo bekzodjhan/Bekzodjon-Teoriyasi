@@ -26,7 +26,7 @@ repositório.
 
 ## 1. O problema
 
-Sistemas grandes guardam números como texto. Um identificador de pedido de 14 dígitos, um
+Sistemas grandes guardam números como texto. Um identificador de pedido de 13 dígitos, um
 timestamp, um preço ou um identificador de transação ocupa **13,89 bytes** em JSON. Com 10¹²
 registros são **13,89 TB** de carga útil, e a maior parte desses bytes não carrega informação.
 
@@ -63,7 +63,7 @@ onde uma revisão deve começar.
 
 | Classe | Exemplo | Estado |
 |---|---|---|
-| **Provado** | limite inferior de 44 bits para um número aleatório de 14 dígitos (Shannon); garantia do BZT-R32 `\|d̂ − d\| ≤ 2⁻²⁴·d`; cruzamento de fixed32 e BZT-R32 em `d ≈ 0,002` | com demonstrações no livro |
+| **Provado** | limite inferior de 44 bits para um número aleatório de 13 dígitos (Shannon); garantia do BZT-R32 `\|d̂ − d\| ≤ 2⁻²⁴·d`; cruzamento de fixed32 e BZT-R32 em `d ≈ 0,002` | com demonstrações no livro |
 | **Medido aqui** | 13,89 → 5,50 B (2,53×); IDs sequenciais 11,0×; baixa cardinalidade 8,71×; BZT-30 3,75 B/valor; núcleo C 95,2 M escritas/s, 84,6 M leituras/s | registros em `experiments/` |
 | **Hipótese** | «10× em dados arbitrários»; ganhos de precisão do Neuro-BZT para pesos neurais | **não é afirmado como resultado** |
 | **Refutado** | as afirmações de 10×/1000× do antigo «pacote BZT 1.0» | refutado em `docs/15` |
@@ -74,7 +74,7 @@ corrigida), uma linha de base inconsistente na primeira auditoria e um protótip
 
 ## 4. Resultados medidos
 
-### Contra algoritmos existentes (números aleatórios de 14 dígitos)
+### Contra algoritmos existentes (números aleatórios de 13 dígitos)
 
 | Método | bytes/registro | Economia | Leitura |
 |---|---|---|---|
@@ -149,7 +149,7 @@ opinião, merecem um teste independente:
 
 ## 7. Limites honestos
 
-- **O 2,5× é um limite físico.** Um número aleatório de 14 dígitos carrega 43,2 bits; nenhum
+- **O 2,5× é um limite físico.** Um número aleatório de 13 dígitos carrega 43,2 bits; nenhum
   algoritmo pode superar isso. Estou em 44 bits.
 - **O 10× exige estrutura.** É real para IDs sequenciais, timestamps e colunas de baixa
   cardinalidade — e impossível para dados aleatórios. Qualquer afirmação de «10× em tudo» é

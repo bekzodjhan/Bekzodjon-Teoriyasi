@@ -87,9 +87,14 @@ else
   tail -40 /tmp/bztx_full.txt
 fi
 if python3 -m bztx.run_all --quick >/dev/null 2>&1; then
-  ok "bztx P0 run -> bztx/results/*.json"
+  ok "bztx P0 run (natijalar yozilmaydi: --write kerak)"
 else
   bad "bztx run_all --quick yiqildi"
+fi
+if python3 -m bztx.render_tables --check >/dev/null 2>&1; then
+  ok "jadval bloklari JSON bilan mos (render_tables --check)"
+else
+  bad "jadval bloklari eskirgan: python3 -m bztx.render_tables"
 fi
 
 echo "== 7. Kodeklar va GNS =="

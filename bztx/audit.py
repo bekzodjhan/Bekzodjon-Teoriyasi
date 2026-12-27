@@ -6,7 +6,11 @@ rests on, and joins the inventory with the measured verdicts from the other
 bztx modules. The component table is written as JSON so the report and the
 README are generated from the same numbers.
 
-    python3 -m bztx.audit      # -> bztx/results/audit.json
+    python3 -m bztx.audit               # -> bztx/results/audit.json
+    python3 -m bztx.audit --no-write    # print only; the file is a census, not a measurement
+
+`audit.json` counts files and lines, so it goes stale the moment anything is added.
+CI runs the module with `--no-write` and the file is refreshed deliberately.
 """
 from __future__ import annotations
 
@@ -110,15 +114,16 @@ def components():
     ]
 
 
-def run():
+def run(write: bool = True):
     counts, loc, files = inventory()
     res = {"files_by_kind": counts, "lines_by_kind": loc,
            "total_files": len(files), "total_lines": sum(loc.values()),
            "tests": test_inventory(files), "key_hashes": hashes(),
            "components": components(),
            "largest": sorted(files, key=lambda f: -f["lines"])[:10]}
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "audit.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+    if write:
+        OUT.mkdir(parents=True, exist_ok=True)
+        (OUT / "audit.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(f"files: {len(files)}, lines: {sum(loc.values())}")
     for k in sorted(counts):
         print(f"  {k:<12} {counts[k]:>4} files {loc[k]:>7} lines")
@@ -128,4 +133,5 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    import sys
+    run(write="--no-write" not in sys.argv[1:])

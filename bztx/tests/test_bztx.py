@@ -9,7 +9,7 @@ from bztx.bzt_float import (decode_lossless, decode_lossy, encode_lossless,
 from bztx.formats import (FORMATS, linear_takum_decode, linear_takum_encode,
                           takum_decode, takum_encode)
 from bztx.mathcheck import CHECKS
-from bztx.vector import bzt16_decode, bzt16_encode, bzt16_encode_block
+from bztx.vector import bzt16_decode, bzt16_encode_block
 
 
 # ------------------------------------------------------------------ takum

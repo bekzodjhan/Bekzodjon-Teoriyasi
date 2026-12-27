@@ -20,7 +20,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "v2-yadro-halqa"))
 from bzt3 import ring  # noqa: E402  (BZT-R reference implementation, v2 edition)
 
-from bench.formats import bzt32_decode, bzt32_encode, f32_roundtrip  # noqa: E402
+from bench.formats import bzt32_decode, bzt32_encode  # noqa: E402
 from bztx.formats import (bzt32_decode_ordered, bzt32_encode_ordered,  # noqa: E402
                           takum_encode, linear_takum_encode)
 import importlib.util  # noqa: E402

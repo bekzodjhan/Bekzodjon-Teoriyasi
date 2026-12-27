@@ -19,7 +19,7 @@ import time
 import numpy as np
 
 from . import tasks as T
-from .formats import FORMATS, bzt32_encode, bzt32_decode, f32_roundtrip, posit_roundtrip
+from .formats import FORMATS, bzt32_encode, bzt32_decode, posit_roundtrip
 
 OUT = pathlib.Path(__file__).resolve().parent / "results"
 

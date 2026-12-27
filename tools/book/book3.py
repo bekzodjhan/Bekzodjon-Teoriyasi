@@ -1,3 +1,12 @@
+"""3-nashr kitobini yig'adigan tarixiy fragment (reportlab).
+
+Bu fayl mustaqil modul emas: `book.py` dan `exec` bilan bo'lak oladi va shu katalogdan
+turib ishga tushirilishi kerak (`book.py`, `results2.json`, `exp.py` yonida). Unda
+`cv2`, `reedsolo`, `segno` va repoda mavjud bo'lmagan `bhk` ishlatiladi, shuning uchun
+CI uni yurgizmaydi va u toza checkout da ishlamaydi. Raqamlarning manbai — `bztx/`
+modullari; bu fayl faqat PDF tarixi uchun saqlanadi.
+"""
+# ruff: noqa: F821
 import json, math, re, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 src=open('book.py').read().split('SimpleDocTemplate(')[0]
 exec(src)

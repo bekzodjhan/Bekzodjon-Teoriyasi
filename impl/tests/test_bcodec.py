@@ -37,7 +37,7 @@ from bcodec import (
     read_varint,
 )
 
-LIMIT = 10**13  # 14 xonali chegara: 0 .. 10 000 000 000 000
+LIMIT = 10**13  # 13 xonaning yuqori chegarasi: 0 .. 9 999 999 999 999
 
 
 def test_pack_unpack_simple():
@@ -108,7 +108,7 @@ def test_symbol_is_shortest_for_13_digits():
 def test_symbol_base94_is_seven_chars():
     alphabet = "".join(chr(c) for c in range(33, 127))  # 94 ta bosma belgi
     token = to_symbol(LIMIT, alphabet)
-    assert len(token) == 7  # 94^7 = 6.4e13 >= 1e13 -> 14 xona o'rniga 7
+    assert len(token) == 7  # 94^7 = 6.4e13 >= 1e13 -> 13 xona o'rniga 7
     assert from_symbol(token, alphabet) == LIMIT
 
 

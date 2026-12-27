@@ -16,7 +16,7 @@ import time
 import numpy as np
 
 from bztx.bzt_float import decode_lossless, decode_lossy, encode_lossless, encode_lossy
-from bztx.vector import bzt16_decode_block, bzt16_encode_block
+from bztx.vector import bzt16_decode_block
 
 OUT = pathlib.Path(__file__).resolve().parent / "results"
 FIELDS = ("value", "error", "accepted")
@@ -72,11 +72,14 @@ def run(cases=3000, seed=5):
         "bad_version": b"BZFL" + bytes([99]) + (0).to_bytes(8, "big"),
     }
     hostile_out = {}
+    timings = {}
     for name, blob in hostile.items():
         fn = decode_lossless if "lossless" in name else decode_lossy
         t0 = time.perf_counter()
-        hostile_out[name] = {"result": _attempt(fn, blob),
-                             "ms": (time.perf_counter() - t0) * 1e3}
+        # the verdict is the record; the wall-clock number stays in stdout so that
+        # results/security.json is byte-identical on every machine
+        hostile_out[name] = {"result": _attempt(fn, blob)}
+        timings[name] = round((time.perf_counter() - t0) * 1e3, 3)
 
     # 5. bit-exactness on random bit patterns (NaN payloads, subnormals)
     bits = rng.integers(0, 2 ** 63, 2000, dtype=np.uint64) | np.uint64(0)
@@ -106,6 +109,7 @@ def run(cases=3000, seed=5):
     (OUT / "security.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
     print("hostile:", json.dumps(hostile_out, indent=1))
+    print("hostile timings (ms):", timings)
     print("random bit patterns bit-exact:", exact, "| bzt16 hostile:", bzt16_ok)
     return res
 

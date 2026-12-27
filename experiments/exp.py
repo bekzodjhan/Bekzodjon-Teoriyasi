@@ -1,3 +1,10 @@
+"""Tarixiy tajriba fragmenti: `calc.py` dan `exec` bilan kod bo'lak oladi.
+
+Mustaqil modul emas (shu katalogdan turib ishga tushiriladi) va `bhk` moduliga tayanadi,
+u repoda yo'q. Qayta o'lchash uchun `bztx/` modullaridan foydalaning; bu fayl
+natijalarning kelib chiqishini ko'rsatish uchun saqlanadi.
+"""
+# ruff: noqa: F821
 import bhk, numpy as np, cv2, math, json, time, zlib, lzma, bz2, segno, os
 exec(open('calc.py').read().split('def sets')[0].split("# ---- format shoot-out on [0,1]")[1])  # posit_q
 rng=np.random.default_rng(11); R={}; os.makedirs('fig',exist_ok=True)

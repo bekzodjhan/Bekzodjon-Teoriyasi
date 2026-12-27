@@ -39,36 +39,49 @@ which solves exactly the same problem; `float32` is the naive baseline.
 
 ### 2.1 The envelope — 30 real channels, six tolerances
 
-Median over all 30 channels (X, Y, Z, VX, VY, VZ of five objects):
+Median over all 30 channels (X, Y, Z, VX, VY, VZ of five objects).
 
-| Allowed error | BZT-2L | ZFP | Lead |
-|---|---|---|---|
-| 1 % | **19.37×** | 7.31× | 2.65× |
-| 0.1 % | **10.77×** | 5.78× | 1.86× |
-| 0.01 % | **6.50×** | 4.67× | 1.39× |
-| 10⁻⁵ | **4.97×** | 3.78× | 1.32× |
-| 10⁻⁶ | **4.01×** | 3.16× | 1.27× |
-| 10⁻⁷ | **3.20×** | 2.72× | 1.18× |
+**Read the protocol before the number.** BZT-2L is a transform: every ratio below runs its
+output through LZMA-6. ZFP is a complete codec, so the fair comparison gives ZFP the same
+backend. *Published lead* is the historical number comparing wrapped BZT against **raw**
+ZFP; *symmetric lead* is the one to quote. Both come from
+`python3 -m bztx.backend_envelope`, rendered here by `python3 -m bztx.render_tables`.
 
-No crossover: the two-layer scheme is smaller at every tolerance. The lead narrows as the
-tolerance tightens, because at 10⁻⁷ both codecs approach their format floor.
+<!-- table:envelope begin -->
+| Allowed error | BZT-2L | ZFP (raw) | published lead | ZFP + LZMA-6 | symmetric lead |
+|---|---|---|---|---|---|
+| 1 % | **19.37×** | 7.31× | 2.65× | 12.55× | **1.54×** |
+| 0.1 % | **10.77×** | 5.78× | 1.86× | 8.31× | **1.30×** |
+| 0.01 % | **6.50×** | 4.67× | 1.39× | 5.96× | **1.09×** |
+| 10⁻⁵ | **4.97×** | 3.78× | 1.32× | 4.42× | **1.12×** |
+| 10⁻⁶ | **4.01×** | 3.16× | 1.27× | 3.51× | **1.14×** |
+| 10⁻⁷ | **3.20×** | 2.72× | 1.18× | 2.95× | **1.09×** |
+<!-- table:envelope end -->
+
+No crossover under either protocol: the two-layer scheme is smaller at every tolerance. The
+lead narrows as the tolerance tightens, because at 10⁻⁷ both codecs approach their format
+floor. The distance between the two lead columns is the entropy stage itself: 2.65× against
+raw ZFP is 1.54× once ZFP is allowed to be wrapped as well.
 
 ### 2.2 The object container — shipped in v2.0
 
 Six channels of one object share structure, so they are compressed **together**, into one
-file, by `bztx/container.py`. Measured through the shipped path (best of LZMA-6 and
-brotli-11; ZFP's 6×N call, each channel normalised to its own span, in brackets):
+file, by `bztx/container.py`. Measured through the shipped path with the best backend for
+each codec; the bracket is ZFP's 6×N call, each channel normalised to its own span and
+wrapped in **that same backend** — the symmetric protocol above.
 
-| Object | 1 % | 0.1 % | 0.01 % | Lead at 1 % |
+<!-- table:container begin -->
+| Object | 1 % BZT (ZFP) | 0.1 % BZT (ZFP) | 0.01 % BZT (ZFP) | lead at 1 % / 0.1 % / 0.01 % |
 |---|---|---|---|---|
-| ISS | **29.20** (6.69) | 13.70 (5.14) | 7.48 (3.78) | 4.36× |
-| GOES-16 | **21.15** (6.91) | 11.83 (5.28) | 7.20 (3.97) | 3.06× |
-| Parker | **31.13** (7.60) | 15.91 (5.91) | 9.24 (4.41) | 4.10× |
-| Moon | **16.48** (8.11) | 9.56 (6.02) | 6.24 (4.42) | 2.03× |
-| Voyager 1 | **36.72** (3.61) | 19.35 (3.11) | 12.59 (2.62) | 10.17× |
+| ISS | 29.20 (13.04) | 13.70 (8.71) | 7.48 (5.59) | 2.24× | 1.57× | 1.34× |
+| GOES16 | 21.15 (11.42) | 11.83 (7.90) | 7.20 (5.57) | 1.85× | 1.50× | 1.29× |
+| Parker | 31.13 (17.62) | 15.91 (10.94) | 9.24 (7.13) | 1.77× | 1.45× | 1.30× |
+| Moon | 16.48 (12.00) | 9.56 (8.19) | 6.24 (5.69) | 1.37× | 1.17× | 1.10× |
+| Voyager1 | 36.72 (15.37) | 19.35 (8.94) | 12.59 (6.15) | 2.39× | 2.16× | 2.05× |
+<!-- table:container end -->
 
-These sit 0.1–6 % below the raw experiment, because the container's own JSON header is
-inside the compressed stream — the honest price of a self-describing file. The format
+The container sits within ±2 % of the per-channel experiment, because its own JSON header
+is inside the compressed stream — the honest price of a self-describing file. The format
 verifies itself: encoding decodes every channel and raises if a bound broke; decoding
 refuses a foreign magic, an unknown version, a truncated payload or a mismatched channel.
 
@@ -170,10 +183,10 @@ Full record, mistakes included: [`../docs/en/BZT_X_AUDIT.md`](../docs/en/BZT_X_A
 
 | Area | State |
 |---|---|
-| Envelope vs ZFP, 30 channels | **done** — 1.18–2.65× |
+| Envelope vs ZFP, 30 channels | **done** — 1.54× at 1 % symmetric (2.65× vs raw ZFP), 1.09–1.30× below 1 % |
 | Ten-year OMNI2 | **done** — 1.38–2.05× |
 | Year and decade Horizons series | **done** |
-| Object container | **shipped** — `bztx/container.py` + CLI, 2.03–10.17× |
+| Object container | **shipped** — `bztx/container.py` + CLI, 1.37–2.39× symmetric |
 | `float32` comparison | **done** — 0.69× of its bytes |
 | C kernel | byte-identical; single-channel only |
 | Real slew attitude | **closed** — no public reader (see below) |

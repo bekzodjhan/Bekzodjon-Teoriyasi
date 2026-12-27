@@ -18,7 +18,7 @@ import math
 
 import numpy as np
 
-from bench.formats import (bzt32_decode, bzt32_encode, bzt32_roundtrip,
+from bench.formats import (bzt32_roundtrip,
                            f32_roundtrip, f64_roundtrip, posit16_roundtrip,
                            posit32_roundtrip)
 

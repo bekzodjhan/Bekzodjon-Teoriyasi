@@ -22,7 +22,7 @@ Numbers appear only where something was measured.
 
 | Direction | What it is | State |
 |---|---|---|
-| [**BZT-2L** — spacecraft telemetry codec](bztx/README.md) | two-layer taper codec: 1.18–2.65× over ZFP, object container 2.03–10.17×, ten years of OMNI2 | **v2.0, complete** |
+| [**BZT-2L** — spacecraft telemetry codec](bztx/README.md) | two-layer taper codec: 1.09–1.54× over ZFP with the same entropy backend (up to 2.65× against raw ZFP), object container 1.37–2.39×, ten years of OMNI2 | **v2.0, complete** |
 | [**BZT-R32** — 32-bit format benchmark](bench/README.md) | the same question against binary32 / binary64 / posit, same tasks | measured |
 | [**BZT-30 / BZT-L / BZT-QHCP**](codecs/README.md) | three small, dependency-light codecs | working |
 | [**BZT-30 HPC**](hpc/README.md) | audited, race-free, byte-exact implementation | working |
@@ -43,8 +43,10 @@ Numbers appear only where something was measured.
 >   [audit — including every rejected idea](docs/en/BZT_X_AUDIT.md)
 >
 > **v2.0 (final):** 30 real spacecraft channels, **ten years of OMNI2** (~87 000 samples
-> per channel), one-year and ten-year Horizons series. At 1 % error **2.65×** over ZFP;
-> **the object container is shipped** (`bztx/container.py`, with a CLI) for **2.03–10.17×**;
+> per channel), one-year and ten-year Horizons series. At 1 % error **1.54×** over ZFP when
+> both codecs get the same entropy backend (**2.65×** against raw ZFP — the protocol is stated
+> in every table now);
+> **the object container is shipped** (`bztx/container.py`, with a CLI) for **1.37–2.39×**;
 > **0.69×** of `float32`'s bytes. Six ideas that lost are documented with their numbers.
 > The real-slew item is **closed** (no public reader) — no claim and no estimate.
 
@@ -82,9 +84,11 @@ measurement logs in this repository.
 
 ## 1. The problem
 
-Large systems store numbers as text. A 14-digit order ID, a timestamp, a price or a
-transaction identifier takes **13.89 bytes** as JSON. At 10¹² records that is
-**13.89 TB** of payload, of which most bytes carry no information.
+Large systems store numbers as text. A 13-digit order ID, a timestamp, a price or a
+transaction identifier takes **13.89 bytes** as JSON (digits plus a comma; the band is
+`0 … 10¹³−1`). At 10¹² records that is **13.89 TB** of payload, of which most bytes carry
+no information. A 14th digit costs another 1.00 B per record and changes nothing else —
+see the measured band table in §4.
 
 The usual answers are generic compressors (gzip 6.72 B, xz 6.25 B) or variable-length
 encodings (varint 6.56 B, Elias delta 6.53 B, Golomb-Rice 5.62 B). All of them treat
@@ -119,7 +123,7 @@ page, because it is where a reviewer should start.
 
 | Class | Example | Status |
 |---|---|---|
-| **Proved** | 44-bit lower bound for a random 14-digit number (Shannon); BZT-R32 guarantee `\|d̂ − d\| ≤ 2⁻²⁴·d`; fixed32 and BZT-R32 cross at `d ≈ 0.002` | written out with proofs in the book |
+| **Proved** | 43.2-bit lower bound (44 bit rounded up) for a random number below 10¹³ (Shannon); BZT-R32 guarantee `\|d̂ − d\| ≤ 2⁻²⁴·d`; fixed32 and BZT-R32 cross at `d ≈ 0.002` | written out with proofs in the book |
 | **Measured here** | 13.89 → 5.50 B (2.53×); sequential IDs 11.0×; low-cardinality 8.71×; BZT-30 3.75 B/value; C kernel 95.2 M writes/s, 84.6 M reads/s | logs in `experiments/` |
 | **Hypothesis** | "10× on arbitrary data"; Neuro-BZT accuracy gains for neural weights | **not claimed as a result** |
 | **Rejected** | the 10×/1000× claims of the earlier "BZT 1.0 package" | refuted in `docs/15` |
@@ -130,7 +134,7 @@ slower than the C kernel.
 
 ## 4. Measured results
 
-### Against existing algorithms (random 14-digit numbers)
+### Against existing algorithms (random numbers, `0 … 10¹³−1`, i.e. up to 13 digits)
 
 | Method | bytes/record | Saving | Decode speed |
 |---|---|---|---|
@@ -144,6 +148,16 @@ slower than the C kernel.
 
 The information-theoretic bound is 5.40 bytes (43.2 bit); the codec sits at 44 bit.
 It is simultaneously the smallest **and** the fastest of the compared methods.
+
+One digit up, nothing changes but the ceiling — measured through the same codec
+(`python3 impl/bench.py`, section 0):
+
+| Band | As text | B-codec | Saving | Bound |
+|---|---|---|---|---|
+| `0 … 10¹³−1` (≤ 13 digits) | 13.89 B | **5.50 B** (44 bit) | 2.53× | 5.40 B (43.19 bit) |
+| `0 … 10¹⁴−1` (≤ 14 digits) | 14.89 B | **5.88 B** (47 bit) | 2.53× | 5.81 B (46.51 bit) |
+
+The ratio is flat because it is the log of the alphabet, not a property of the codec.
 
 ### When the data has structure
 
@@ -205,7 +219,7 @@ believe it is worth an independent test:
 
 ## 7. Honest limits
 
-- **The 2.5× is a physical limit.** A random 14-digit number carries 43.2 bits; no
+- **The 2.5× is a physical limit.** A random number below 10¹³ carries 43.2 bits; no
   algorithm can beat that. I am at 44 bits.
 - **10× requires structure.** It is real for sequential IDs, timestamps and low-cardinality
   columns — and impossible for random data. Any claim of "10× on everything" is false.
@@ -274,6 +288,19 @@ docs/arhiv/          the 2025–26 HPC package and theory drafts, kept as an arc
 
 Citation metadata is in [`CITATION.cff`](CITATION.cff). The books are in Uzbek; the code,
 the logs and this page are language-neutral.
+
+## Licence
+
+Two licences, because this repository is two things:
+
+- **Code** (`impl/`, `codecs/`, `bztx/`, `bench/`, `glyph/`, `hpc/`, `gns/`, `tools/`) —
+  **MIT**, see [`LICENSE`](LICENSE). Embed it, fork it, ship it in a product.
+- **The written work** (the books in `v6-kitob/`, the papers in `docs/`, the READMEs) —
+  **CC BY 4.0**, as declared in `CITATION.cff`. Quote it with attribution.
+
+Measured data in `data/` is redistributed from NASA SPDF (OMNI2), JPL Horizons and SatNOGS
+TLEs under their own terms; the per-source provenance table is in
+[`bztx/README.md`](bztx/README.md#1-what-is-actually-measured).
 
 ## Contact
 

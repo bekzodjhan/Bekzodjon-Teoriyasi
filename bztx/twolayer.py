@@ -16,8 +16,6 @@ same two-layer idea with JPEG2000; the tapered layer is posit/takum-style.
 """
 from __future__ import annotations
 
-import json
-import os
 import pathlib
 import struct
 import zlib

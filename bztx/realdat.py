@@ -23,7 +23,7 @@ import numpy as np
 
 from bench.formats import bzt32_decode, bzt32_encode, f32_roundtrip
 from bztx.rate_distortion import _zfp
-from bztx.twolayer import decode, encode, encode_best
+from bztx.twolayer import decode, encode_best
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"

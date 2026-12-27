@@ -24,7 +24,7 @@ sayılar bu depodaki koddan ve ölçüm kayıtlarından alınmıştır.
 
 ## 1. Problem
 
-Büyük sistemler sayıları metin olarak saklar. 14 basamaklı bir sipariş numarası, bir zaman
+Büyük sistemler sayıları metin olarak saklar. 13 basamaklı bir sipariş numarası, bir zaman
 damgası, bir fiyat veya bir işlem kimliği JSON içinde **13,89 bayt** yer kaplar. 10¹² kayıtta
 bu **13,89 TB** yüktür ve bu baytların çoğu hiçbir bilgi taşımaz.
 
@@ -60,7 +60,7 @@ vardır:
 
 | Sınıf | Örnek | Durum |
 |---|---|---|
-| **Kanıtlandı** | rastgele 14 basamaklı sayı için 44 bit alt sınır (Shannon); BZT-R32 garantisi `\|d̂ − d\| ≤ 2⁻²⁴·d`; fixed32 ile BZT-R32'nin `d ≈ 0,002`'de kesişmesi | kitapta kanıtlarla |
+| **Kanıtlandı** | rastgele 13 basamaklı sayı için 44 bit alt sınır (Shannon); BZT-R32 garantisi `\|d̂ − d\| ≤ 2⁻²⁴·d`; fixed32 ile BZT-R32'nin `d ≈ 0,002`'de kesişmesi | kitapta kanıtlarla |
 | **Burada ölçüldü** | 13,89 → 5,50 B (2,53×); sıralı kimlikler 11,0×; düşük kardinalite 8,71×; BZT-30 3,75 B/değer; C çekirdeği 95,2 M yazma/s, 84,6 M okuma/s | `experiments/` kayıtları |
 | **Varsayım** | «rastgele veride 10×»; Neuro-BZT'nin sinir ağırlıkları için doğruluk kazancı | **sonuç olarak iddia edilmiyor** |
 | **Çürütüldü** | eski «BZT 1.0 paketi»nin 10×/1000× iddiaları | `docs/15`'te çürütüldü |
@@ -70,7 +70,7 @@ ilk denetimde tutarsız bir referans çizgisi ve C çekirdeğinden 15× yavaş b
 
 ## 4. Ölçülen sonuçlar
 
-### Mevcut algoritmalarla karşılaştırma (rastgele 14 basamaklı sayılar)
+### Mevcut algoritmalarla karşılaştırma (rastgele 13 basamaklı sayılar)
 
 | Yöntem | bayt/kayıt | Kazanç | Okuma |
 |---|---|---|---|
@@ -143,7 +143,7 @@ düşündüğüm noktalar şunlar:
 
 ## 7. Dürüst sınırlar
 
-- **2,5× fiziksel bir sınırdır.** Rastgele 14 basamaklı bir sayı 43,2 bit taşır; hiçbir algoritma
+- **2,5× fiziksel bir sınırdır.** Rastgele 13 basamaklı bir sayı 43,2 bit taşır; hiçbir algoritma
   bunun altına inemez. Ben 44 bittedeyim.
 - **10× yapı gerektirir.** Sıralı kimlikler, zaman damgaları ve düşük kardinaliteli sütunlar için
   gerçektir; rastgele veri için imkânsızdır. «Her şeyde 10×» iddiası yanlıştır.

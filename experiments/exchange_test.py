@@ -76,7 +76,7 @@ def load_symbol(symbol: str):
 
 # ---------- testlar ----------
 
-def test_representability(prices, tick: Decimal):
+def check_representability(prices, tick: Decimal):
     """float32 xatosi tick birligida."""
     errs = []
     exact = 0
@@ -96,7 +96,7 @@ def test_representability(prices, tick: Decimal):
     }
 
 
-def test_boundary(prices, tick: Decimal, ks=(1, 2, 5, 10)):
+def check_boundary(prices, tick: Decimal, ks=(1, 2, 5, 10)):
     """p ni p ± k*tick bilan solishtirish (ikki tomonga): float32 tartibni buzadimi?"""
     out = {}
     for k in ks:
@@ -115,7 +115,7 @@ def test_boundary(prices, tick: Decimal, ks=(1, 2, 5, 10)):
     return out
 
 
-def test_sub_tick(prices, tick: Decimal, divisions=(10, 100, 1000, 10_000, 100_000)):
+def check_sub_tick(prices, tick: Decimal, divisions=(10, 100, 1000, 10_000, 100_000)):
     """tick dan kichik masofani qaysi format ajratadi?"""
     out = {}
     for div in divisions:
@@ -131,7 +131,7 @@ def test_sub_tick(prices, tick: Decimal, divisions=(10, 100, 1000, 10_000, 100_0
     return out
 
 
-def test_unit_distance():
+def check_unit_distance():
     """[0.5,1) da x -> 1: d = 1-x nisbiy xatosi (I2 teoremasining amaliy ko'rinishi)."""
     rows = []
     for exp in (2, 4, 6, 8, 10):
@@ -144,7 +144,7 @@ def test_unit_distance():
     return rows
 
 
-def test_pnl_drift(trades=200_000, fee_bps=10, price=46_337.08, qty=0.001):
+def check_pnl_drift(trades=200_000, fee_bps=10, price=46_337.08, qty=0.001):
     """Bir xil bitimlar: decimal, float64, float32 — yig'indi qanchalik suriladi."""
     fee = Decimal(fee_bps) / Decimal(10_000)
     notional = Decimal(str(price)) * Decimal(str(qty))
@@ -182,14 +182,14 @@ def main():
         report["symbols"][sym] = {
             "tick_size": str(tick),
             "last_price": str(prices[-1]),
-            "representability": test_representability(prices, tick),
-            "boundary": test_boundary(prices, tick),
-            "sub_tick": test_sub_tick(prices, tick),
+            "representability": check_representability(prices, tick),
+            "boundary": check_boundary(prices, tick),
+            "sub_tick": check_sub_tick(prices, tick),
         }
         print(sym, "->", report["symbols"][sym]["representability"], flush=True)
 
-    report["unit_distance"] = test_unit_distance()
-    report["pnl_drift"] = test_pnl_drift()
+    report["unit_distance"] = check_unit_distance()
+    report["pnl_drift"] = check_pnl_drift()
     report["breakeven_win_rate"] = {
         "tp1_sl1_fee0.10": breakeven(1.0, 1.0, 0.1),
         "tp2_sl1_fee0.10": breakeven(2.0, 1.0, 0.1),

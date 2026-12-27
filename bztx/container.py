@@ -24,10 +24,10 @@ from __future__ import annotations
 import argparse
 import json
 import lzma
-import zlib
 import pathlib
 import struct
 import sys
+import zlib
 
 import numpy as np
 

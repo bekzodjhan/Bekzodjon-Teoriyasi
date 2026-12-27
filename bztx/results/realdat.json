@@ -1,6 +1,6 @@
 {
   "source": "NASA/GSFC SPDF OMNI2 hourly, 2024",
-  "file": "/tmp/bzt14/data/omni2_2024_jan_feb.dat",
+  "file": "/workspace/repos/Bekzodjon-Teoriyasi/data/omni2_2024_jan_feb.dat",
   "channels": {
     "Bz_GSM": {
       "n": 1440,

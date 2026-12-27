@@ -76,7 +76,7 @@ def encode(x, bits=14, block=1024, planes=True, residual=True, rel_tol=1e-4) -> 
     x = np.ascontiguousarray(np.asarray(x, dtype=np.float64).ravel())
     if not np.all(np.isfinite(x)):
         raise ValueError("BZT-2L needs finite values")
-    cap = int(x.size) * 8 + 1 << 20
+    cap = int(x.size) * 8 + (1 << 20)
     buf = np.empty(cap, dtype=np.uint8)
     n = lib().bzt2l_encode(x.ctypes.data_as(ctypes.POINTER(ctypes.c_double)),
                            x.size, bits, block, int(planes), int(residual), rel_tol,

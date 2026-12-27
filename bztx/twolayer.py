@@ -96,6 +96,11 @@ def encode(x, bits: int = 14, block: int = 1024, *, planes: bool = True,
     x = np.asarray(x, dtype=np.float64).ravel()
     if not np.all(np.isfinite(x)):
         raise ValueError("BZT-2L needs finite values")
+    if x.size == 0:
+        raise ValueError("BZT-2L needs at least one value")
+    with np.errstate(over="ignore"):
+        if not np.isfinite(x.max() - x.min()):
+            raise ValueError("BZT-2L: value range overflows float64")
     if bits < 8 or bits > 40:
         raise ValueError("bits must be in [8,40]")
     if block < 1:

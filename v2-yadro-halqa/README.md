@@ -97,4 +97,4 @@ Batafsil: [`docs/PRIOR_ART.md`](docs/PRIOR_ART.md).
 
 ## Litsenziya
 
-Matn va rasmlar — **CC BY 4.0**; kod — **MIT**.
+Kod, matn va rasmlar — **MIT**.

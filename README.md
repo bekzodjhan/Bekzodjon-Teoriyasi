@@ -1,5 +1,7 @@
 # Bekzodjon Teoriyasi
 
+> ⚖️ [Tadqiqot qonuni](docs/QONUN.md) · [Arxiv: saboqlar](docs/arxiv-saboqlar/ARXIV.md) · MIT
+
 > 📌 **Joriy holat, isbotlar va strategiya (2026-12-27):** [o'zbekcha](docs/HOLAT_UZ.md) · [PDF](docs/HOLAT_UZ.pdf) · [English](docs/STATUS_EN.md) · [PDF](docs/STATUS_EN.pdf)
 
 

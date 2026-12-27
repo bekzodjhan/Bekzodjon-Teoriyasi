@@ -1,5 +1,7 @@
 # Bekzodjon Theory
 
+> ⚖️ [Research law](docs/QONUN.md) · [Archive of lessons](docs/arxiv-saboqlar/ARXIV.md) · MIT
+
 > 📌 **Current status, proofs and strategy (2026-12-27):** [English](docs/STATUS_EN.md) · [PDF](docs/STATUS_EN.pdf) · [O'zbekcha](docs/HOLAT_UZ.md) · [PDF](docs/HOLAT_UZ.pdf)
 
 

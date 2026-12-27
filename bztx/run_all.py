@@ -50,7 +50,8 @@ def main():
                  # The published tables read these files, so they must be written here:
                  # a results file with no producer in this list is a number no diff will catch.
                  ("bztx.container", ("bench",)), "bztx.backend_envelope",
-                 "bztx.orbital_long", "bztx.omni_long", "bztx.multi_channel"]
+                 "bztx.orbital_long", "bztx.omni_long", "bztx.multi_channel",
+                 "bztx.rivals"]
     runs = []
     for m in mods:
         runs.append(_run(*m) if isinstance(m, tuple) else _run(m))

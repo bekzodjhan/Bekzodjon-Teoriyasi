@@ -14,7 +14,7 @@ Holat belgilari: `open` — tuzatilmagan, `done` — shu commitda yopilgan.
 | G2 | Kutubxona versiyalari qotirilmagan | yangi brotli/zfpy siqilgan o'lchamni jimgina o'zgartiradi | bajarildi: `requirements.txt` (qotirilgan), CI shu fayldan o'rnatadi, `backend_envelope.json` da `provenance.versions`; brotli/zstd/zfpy yo'q bo'lsa modul **ishlamaydi** (jimgina ustun tashlab ketmaydi) | `python3 -m pytest bztx/tests -k provenance` | done |
 | G3 | Jadvalda tarqoqlik yo'q: 30 kanal medianasi bitta son | kichik tanlanma, per-kanal farq ko'rinmaydi | bajarildi: `per_backend` da `min/max/p10/p90/loo_min/loo_max` (order statistics — RNG yo'q), `paired` bloki kanal-bo'yicha juftlikning yutilish soni va aniq belgi testi bilan; jadvalga "wins, median (worst)" ustuni qo'shildi | `test_backend_envelope_records_versions_and_spread`, `test_audit_spread_is_deterministic` | done |
 | G4 | `omni_long`, `orbital_long` raqamlari faqat bitta ketma-ketlikda | "10 yillik OMNI2" — 4 kanal, 1 davr | davrlarni (2015-2018 / 2019-2022 / 2023-2024) alohida o'lchash | yangi `results/omni_windows.json` | open |
-| G5 | Raqiblar: ZFP, LZMA, zlib, brotli, zstd — **SZ3**, FPC, SPDP yo'q | "ZFP dan yaxshi" yetarli emas | `docs/en/RIVALS.md` reyestri + `bztx/rivals.py` (SZ3/FPC/SPDP/zstd-22/LZMA-9) | `python3 -m bztx.rivals` | open |
+| G5 | Raqiblar faqat ZFP + umumiy kompressorlar | "ZFP dan yaxshi" da'vo emas | bajarildi: `docs/en/RIVALS.md` + `bztx/rivals.py` (SZ3 `pysz` bilan, ZFP, LZMA-9, BZT-2L, BZT-2LP; bir xil mutlaq xato chegarasi). Natija: BZT-2LP 1 % da SZ3 ni 25/30 kanalda yutadi (median 1.39×), 0.1 % da 13/30 | `python3 -m bztx.rivals`, `bztx/tests/test_rivals.py` | done |
 | G6 | Vaqt maydonlari 6 ta natija faylida (`adaptive`, `backends`, `block_search`, `orbital`, `vector`, `native_wrappers`) | qayta o'lchashda diff shovqini | vaqtni `timings` blokiga ajratish yoki `machine` maydoni; o'lchangan hajm/ratio qismi barqaror | `python3 -c "import json,glob;[print(f) for f in glob.glob('bztx/results/*.json') if 'mb_s' in open(f).read()]"` | open |
 
 ## Hujjatlar
@@ -46,6 +46,11 @@ Holat belgilari: `open` — tuzatilmagan, `done` — shu commitda yopilgan.
 G17 muhim: u da'voni kuchaytirmadi — **kamaytirdi**, va shuning uchun yozib qo'yildi.
 "Yutqazsak, qasos olamiz" degani raqamni yashirish emas: keyingi algoritm shu kataklarni
 yutishi kerak, va qaysi kataklar ekani endi faylda turibdi.
+
+| G18 | `encode_best(wrap=…)` qaytgan oqimni **o'ramaydi** — u faqat nomzodlarni baholaydi. `rejected.py` va `rivals.py` shu oqimni o'ralgan deb o'lchagan | har ikkala faylda BZT nisbati ~3× kam ko'rsatilgan (ISS.X 1 %: 6.33× emas, **19.86×**); README §3b dagi "SZ3 dan 14× orqada" xulosasi noto'g'ri edi — haqiqiy farq **3.1×** | `wrap` shartnomasi docstring'da yozildi, ikkala modul tuzatildi, `test_encode_best_wrap_is_a_sizer_not_an_output_step` qulflaydi; `rejected.json`, `rivals.json` qayta yasaladi | `python3 -m bztx.rejected`, `python3 -m bztx.rivals` | done |
+| G19 | Taper yumshoq kanalda qiymatni kvantlaydi, bashorat qilmaydi: 30 kanalda SZ3 dan 3.1× orqada (1 %) | eng katta raqib farqi | `bztx/predictive.py` (BZT-2LP: Lorenzo + nisbiy qadam + blok bit-pack + LZMA-9/brotli-11/zstd-22). Natija: 1 % da 86.5× median, SZ3 dan 1.39× oldinda (25/30); o'z taperidan 4.3–5.5× yaxshi | `python3 -m bztx.predictive --self-test`, `test_predictive_roundtrip_hits_the_bound` | done |
+| G20 | `q` oqimi blok kengligi `w` bilan bit-packed — entropiya `H(q)` undan 37–87 % kichik | keyingi 1.4–2× shu yerda | diapazon koder (statik gistogramma) — formula `docs/en/RIVALS.md` §C1 | hali yozilmagan | open |
+| G21 | Random access va streaming yo'q: bitta LZMA tanasi, dekodlash ketma-ket | SZ3/ZFP blok bo'yicha o'qiydi | §C3 (blok indeksi) va §C4 (blok boshiga predictor reset) | hali yozilmagan | open |
 
 ## Nima uchun bu ro'yxat "kuchaytirish" degani
 

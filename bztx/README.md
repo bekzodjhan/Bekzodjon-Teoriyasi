@@ -177,6 +177,41 @@ The container (`bztx/container.py`) wraps steps 1–7 for every channel of one o
 `header` carries each channel's name, sample count, span and stream length; `payload` is
 the streams back to back; the whole thing is compressed **once**.
 
+### 3b. The predictive stage (BZT-2LP) — and why the taper alone was not enough
+
+Step 2 above quantises the *value* on a block-relative grid, so a smooth 10-bit channel
+costs ~10 bits per value however predictable it is. Measured against SZ3 on the same
+30 channels at the same absolute bound, the shipped taper is **3.1×** behind at 1 %
+(19.4× against 61.0× median). `bztx/predictive.py` fixes the structure, not the constants (it is 4.3–5.5× smaller than the shipped
+taper at every tolerance):
+
+```
+p_i = 2·x̂_{i−1} − x̂_{i−2}          Lorenzo, second order (first order = delta)
+r_i = x_i − p_i
+q_i = round(r_i / step),  step = 2·tol·span
+x̂_i = p_i + q_i·step               decoder reproduces p, so the bound is pointwise:
+|x̂_i − x_i| = |q_i·step − r_i| ≤ step/2 = tol·span
+```
+
+The integer stream `q` is packed block-wise (min, width, bits) and wrapped in
+LZMA-9 / brotli-11 / zstd-22; the encoder searches predictor order {1, 2}, block
+{256, 1024, 4096} and wrapper, and the 28-byte header records what it picked, so the
+stream is self-describing.
+
+<!-- table:codec_choice begin -->
+| tol | BZT-2L (shipped) | BZT-2LP | SZ3 | BZT-2LP / BZT-2L | BZT-2LP wins vs SZ3 |
+|---|---|---|---|---|---|
+| 1 % | 19.4× | **86.5×** | 61.0× | 4.47× | 25/30 |
+| 0.1 % | 10.8× | **59.5×** | 54.6× | 5.53× | 13/30 |
+| 0.01 % | 6.5× | **35.7×** | 34.6× | 5.49× | 18/30 |
+| 10⁻⁵ | 5.0× | **26.1×** | 25.6× | 5.25× | 22/30 |
+| 10⁻⁶ | 4.0× | **17.3×** | 17.9× | 4.31× | 19/30 |
+<!-- table:codec_choice end -->
+
+The whole register — every rival, every direction, the cells we lose, and the next
+algorithms (range coder over `q`, predictor reset for streaming, block index for random
+access) — is in [`docs/en/RIVALS.md`](../docs/en/RIVALS.md).
+
 ---
 
 ## 4. What we rejected — and the measurement that killed it
@@ -197,15 +232,15 @@ Anchor: **ISS.X**, n = 8,641, relative tolerance 1%, LZMA-6 wrapper on every str
 
 | Variant | Ratio | vs chosen | Delivered error | Residual layer |
 |---|---|---|---|---|
-| one block, searched (**chosen**: block 2048, base 10 bits) | **6.33×** | — | 0.78 % | no |
-| 2 segments, each searched | 6.31× | -0 % | 0.78 % | no |
-| 4 segments, each searched | 6.22× | -2 % | 0.78 % | no |
-| 8 segments, each searched | 6.05× | -4 % | 0.78 % | no |
-| base forced to 8 bits | 2.82× | -55 % | 1.00 % | yes |
-| base forced to 9 bits | 4.29× | -32 % | 1.00 % | yes |
-| base forced to 10 bits | 6.33× | +0 % | 0.78 % | no |
-| base forced to 11 bits | 6.33× | +0 % | 0.78 % | no (search refuses to waste bytes) |
-| base forced to 12 bits | 6.33× | +0 % | 0.78 % | no (search refuses to waste bytes) |
+| one block, searched (**chosen**: block 2048, base 10 bits) | **19.86×** | — | 0.78 % | no |
+| 2 segments, each searched | 14.89× | -25 % | 0.78 % | no |
+| 4 segments, each searched | 12.14× | -39 % | 0.78 % | no |
+| 8 segments, each searched | 10.26× | -48 % | 0.78 % | no |
+| base forced to 8 bits | 4.90× | -75 % | 1.00 % | yes |
+| base forced to 9 bits | 8.98× | -55 % | 1.00 % | yes |
+| base forced to 10 bits | 19.86× | +0 % | 0.78 % | no |
+| base forced to 11 bits | 19.86× | +0 % | 0.78 % | no (search refuses to waste bytes) |
+| base forced to 12 bits | 19.86× | +0 % | 0.78 % | no (search refuses to waste bytes) |
 <!-- table:rejected end -->
 
 Two real defects in our own codec were found by bit accounting and fixed: block min/max

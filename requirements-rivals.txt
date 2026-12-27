@@ -1,0 +1,4 @@
+# Optional: the rival register (bztx/rivals.py). Without pysz the SZ3 columns render as "—"
+# and the BZT columns still measure; with it, docs/en/RIVALS.md is a real comparison.
+# Not in requirements.txt because it is a C++ binding and only the rivals module needs it.
+pysz==1.1.1

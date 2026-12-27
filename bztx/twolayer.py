@@ -162,6 +162,12 @@ def encode_best(x, rel_tol, blocks=(512, 1024, 2048, 4096, 8192, 16384),
     Three things are searched, in order of measured impact: the block (§6.9), the base
     width, and whether to spend a residual layer at all.
 
+    `wrap` is a *sizing* function, not an output step: candidates are scored by
+    `len(wrap(blob))` and the stream returned here is always the raw packed one, so a
+    caller that publishes a ratio must wrap it itself. Passing `wrap` and then measuring
+    `len(blob)` understates the codec by ~3x on smooth channels - see
+    `test_encode_best_wrap_is_a_sizer_not_an_output_step`.
+
     The base width is found by bisection on the residual-free error, which is monotone
     in `bits` up to 37: the taper's exponent field is EBITS = 5 bits, so a value at the
     hull is pinned at 2^-32 of the range and wider mantissas buy nothing beyond that.

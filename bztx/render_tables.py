@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import statistics as st
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -27,6 +28,7 @@ DOCS = (
     ROOT / "bztx" / "README.uz.md",
     ROOT / "docs" / "en" / "BZT_X_FULL.md",
     ROOT / "docs" / "en" / "BZT_X_WHITEPAPER.md",
+    ROOT / "docs" / "en" / "RIVALS.md",
 )
 
 BACKEND = "lzma6"          # the backend behind every published ratio
@@ -188,13 +190,82 @@ def table_long() -> str:
     return "\n".join(out)
 
 
+def table_rivals() -> str:
+    """Codec vs codec at the same delivered error: BZT-2LP, SZ3 (wrapped), ZFP (wrapped)."""
+    rv = _load("rivals.json")
+    tols = ["1e-02", "1e-03", "1e-04", "1e-05"]
+    cols = ["Channel"] + [c for t in tols for c in (f"{_tol(t)} BZT-2LP", f"{_tol(t)} SZ3",
+                                                    "lead")]
+    out = ["| " + " | ".join(cols) + " |", "|---|" + "---|" * (3 * len(tols))]
+    flat = {}
+    for obj, entry in rv["channels"].items():
+        for ch, data in entry["channels"].items():
+            flat[f"{obj}.{ch}"] = data
+    for name, data in flat.items():
+        cells = []
+        for t in tols:
+            row = data["rows"][t]
+            ours = row["bzt2lp"]["ratio"]
+            sz = (row.get("sz3") or {}).get("wrapped_ratio")
+            if not sz:
+                cells += [f"{ours:.1f}×", "—", "—"]
+                continue
+            lead = ours / sz
+            mark = ">" if lead >= 1 else "<"
+            cells += [f"{ours:.1f}×", f"{sz:.1f}×", f"{mark}{max(lead, 1 / lead):.2f}×"]
+        out.append(f"| `{name}` | " + " | ".join(cells) + " |")
+    return "\n".join(out)
+
+
+def table_rival_summary() -> str:
+    """Median over 30 channels plus the paired per-channel record against SZ3."""
+    rv = _load("rivals.json")
+    flat = {f"{o}.{c}": v for o, e in rv["channels"].items() for c, v in e["channels"].items()}
+    out = ["| tol | BZT-2LP median | SZ3 median | BZT-2LP wins | median lead | worst cell |",
+           "|---|---|---|---|---|---|"]
+    for tol in ("1e-02", "1e-03", "1e-04", "1e-05", "1e-06"):
+        rows = [v["rows"][tol] for v in flat.values() if tol in v["rows"]]
+        ours = [r["bzt2lp"]["ratio"] for r in rows]
+        sz = [(r.get("sz3") or {}).get("wrapped_ratio") for r in rows]
+        pairs = [(a, b) for a, b in zip(ours, sz, strict=False) if b]
+        if not pairs:
+            continue
+        leads = [a / b for a, b in pairs]
+        wins = sum(1 for a, b in pairs if a > b)
+        sz_median = st.median([b for _, b in pairs])
+        out.append(f"| {_tol(tol)} | {st.median(ours):.1f}× | {sz_median:.1f}× "
+                   f"| {wins}/{len(pairs)} | {st.median(leads):.2f}× | {min(leads):.2f}× |")
+    return "\n".join(out)
+
+
+def table_codec_choice() -> str:
+    """The four codecs on the same 30 channels: what the predictive stage bought."""
+    rv = _load("rivals.json")
+    flat = {f"{o}.{c}": v for o, e in rv["channels"].items() for c, v in e["channels"].items()}
+    out = ["| tol | BZT-2L (shipped) | BZT-2LP | SZ3 | BZT-2LP / BZT-2L | BZT-2LP wins vs SZ3 |",
+           "|---|---|---|---|---|---|"]
+    for tol in ("1e-02", "1e-03", "1e-04", "1e-05", "1e-06"):
+        rows = [v["rows"][tol] for v in flat.values() if tol in v["rows"]]
+        l2 = [r["bzt2l"]["ratio"] for r in rows]
+        lp = [r["bzt2lp"]["ratio"] for r in rows]
+        sz = [r["sz3"]["wrapped_ratio"] for r in rows if r.get("sz3")]
+        wins = sum(1 for a, b in zip(lp, sz, strict=False) if a > b)
+        out.append(f"| {_tol(tol)} | {st.median(l2):.1f}× | **{st.median(lp):.1f}×** "
+                   f"| {st.median(sz):.1f}× | {st.median(lp) / st.median(l2):.2f}× "
+                   f"| {wins}/{len(sz)} |")
+    return "\n".join(out)
+
+
 TABLES = {"envelope": table_envelope,
           "container": table_container,
           "object": table_object,
           "provenance": table_provenance,
           "rejected": table_rejected,
           "solar": table_solar,
-          "long": table_long}
+          "long": table_long,
+          "rivals": table_rivals,
+          "rival_summary": table_rival_summary,
+          "codec_choice": table_codec_choice}
 
 
 def render(text: str) -> str:

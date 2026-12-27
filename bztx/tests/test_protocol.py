@@ -159,3 +159,23 @@ def test_losses_are_published_not_hidden():
     losses = [(ch, tol) for ch, e in om["channels"].items() for tol, r in e["rows"].items()
               if r["zfp_wrapped"] and r["zfp_wrapped"]["ratio"] > r["bzt2l"]["ratio"]]
     assert ("V_sw", "1e-04") in losses, "the V_sw 0.01 % loss must stay on the record"
+
+
+def test_encode_best_wrap_is_a_sizer_not_an_output_step():
+    """`wrap` scores candidates; the returned stream is raw.
+
+    Two published files (rejected.json, rivals.json) measured `len(blob)` while passing
+    `wrap`, which understates every ratio by ~3x on smooth channels. This test pins the
+    contract so a future caller cannot repeat it silently.
+    """
+    from bztx.orbital import load
+    from bztx.twolayer import encode_best
+
+    x = load("ISS")["X"]
+    marker = lambda b: b + b"0123456789abcdef"     # noqa: E731 - a deliberate non-compressor
+    blob, _ = encode_best(x, 1e-2, wrap=marker)
+    assert b"0123456789abcdef" not in blob, "encode_best applied wrap to its output"
+    import lzma
+
+    assert len(lzma.compress(blob, preset=6)) * 2 < len(blob), \
+        "the raw stream must be much larger than its wrapped form on this channel"

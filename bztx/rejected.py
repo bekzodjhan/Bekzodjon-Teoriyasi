@@ -39,7 +39,8 @@ def run() -> dict:
                             "tol": TOL, "protocol": "LZMA-6 wrapper on every stream"}}
 
     blob, info = encode_best(x, TOL, wrap=WRAP)
-    whole = {"bytes": len(blob), "ratio": x.nbytes / len(blob),
+    packed = WRAP(blob)            # encode_best sizes candidates with WRAP, it does not apply it
+    whole = {"bytes": len(packed), "ratio": x.nbytes / len(packed),
              "block": info["block"], "bits": info["bits"],
              "residual": bool(info["residual"]), "err": _err(x, blob)}
     res["whole"] = whole
@@ -52,7 +53,7 @@ def run() -> dict:
         worst = 0.0
         for piece in pieces:
             pb, _ = encode_best(piece, TOL, wrap=WRAP)
-            total += len(pb)
+            total += len(WRAP(pb))
             worst = max(worst, _err(piece, pb))
         segments[str(parts)] = {"bytes": total, "ratio": x.nbytes / total,
                                 "vs_whole": (x.nbytes / total) / whole["ratio"],
@@ -65,7 +66,8 @@ def run() -> dict:
     for bits in (8, 9, 10, 11, 12):
         bb, info_b = encode_best(x, TOL, bits_range=range(bits, bits + 1), wrap=WRAP)
         err = _err(x, bb)
-        eight[str(bits)] = {"bytes": len(bb), "ratio": x.nbytes / len(bb), "err": err,
+        wb = len(WRAP(bb))
+        eight[str(bits)] = {"bytes": wb, "ratio": x.nbytes / wb, "err": err,
                             "block": info_b["block"], "bits": info_b["bits"],
                             "residual": bool(info_b["residual"]),
                             "meets_tolerance": err <= TOL}

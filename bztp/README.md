@@ -55,5 +55,4 @@ python3 bztp/bench.py       # raqiblar bilan sinov (hdf5plugin, h5py, zfpy, zsta
 | `experiments/exchange_test.py`: pytest yordamchi funksiyalarni test deb o'qirdi | `check_` nomi |
 | Ildizda `LICENSE` yo'q edi | `bench/LICENSE` nusxasi (MIT) |
 
-Tuzatilmagan: BZT-2L oqimida nazorat yig'indisi yo'q va konteyner NaN ni qabul qilmaydi (format o'zgarishi kerak).
-BZT-P ikkalasini ham qo'llaydi.
+BZTO konteyner v2 endi CRC32 va NaN ni qo'llaydi; ichki BZT-2L oqimining o'zida CRC yo'q.

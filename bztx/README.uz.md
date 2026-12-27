@@ -13,6 +13,8 @@ va bu papkada ishlamagan har bir g'oya ishlagani kabi sinchiklab yozib qo'yilgan
 
 ---
 
+> **Tuzatish (2026-12-27).** Quyida faqat ZFP bilan solishtirilgan. SZ3 va BZT-P bu ma'lumotni yaxshiroq siqadi: [hisobot](../docs/HISOBOT_2026-12-27.md).
+
 ## 1. Aslida nima o'lchangan
 
 Quyidagi har bir raqam shu papkadagi skript tomonidan, haqiqiy ma'lumotda olinadi va

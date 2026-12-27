@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import lzma
+import zlib
 import pathlib
 import struct
 import sys
@@ -33,7 +34,7 @@ import numpy as np
 from bztx.twolayer import decode, encode_best
 
 MAGIC = b"BZTO"
-VERSION = 1
+VERSION = 2            # 2 adds a trailing CRC32 and non-finite samples
 MAX_CHANNELS = 255
 
 
@@ -81,6 +82,15 @@ def encode_object(channels: dict, tol: float, *, backend: str = "lzma6",
         x = np.asarray(values, dtype=np.float64)
         if x.ndim != 1:
             raise ValueError(f"channel {name!r} is not one-dimensional")
+        finite = np.isfinite(x)
+        special = []
+        if not finite.all():
+            if not finite.any():
+                raise ValueError(f"channel {name!r} has no finite samples")
+            pos = np.flatnonzero(~finite)
+            special = [[int(i), x[i:i + 1].tobytes().hex()] for i in pos]
+            last = np.maximum.accumulate(np.where(finite, np.arange(x.size), 0))
+            x = np.where(np.arange(x.size) < np.argmax(finite), x[finite][0], x[last])
         span = float(np.ptp(x))
         blob, info = encode_best(x, tol, blocks=blocks, wrap=wrap)
         rec, _ = decode(blob)
@@ -90,9 +100,12 @@ def encode_object(channels: dict, tol: float, *, backend: str = "lzma6",
         header.append({"name": name, "n": int(x.size), "span": span,
                        "bytes": len(blob), "bits": info["bits"],
                        "block": info["block"], "residual": bool(info["residual"])})
+        if special:
+            header[-1]["special"] = special
     head = json.dumps({"channels": header}, separators=(",", ":")).encode()
     body = MAGIC + struct.pack("!BBdI", VERSION, len(parts), tol, len(head)) + head
-    return wrap(body + b"".join(parts))
+    body += b"".join(parts)
+    return wrap(body + struct.pack("!I", zlib.crc32(body)))
 
 
 def decode_object(blob: bytes) -> tuple[dict, dict]:
@@ -101,7 +114,11 @@ def decode_object(blob: bytes) -> tuple[dict, dict]:
     if len(raw) < 18 or raw[:4] != MAGIC:
         raise ValueError("not a BZTO container")
     version, nchan, tol, head_len = struct.unpack_from("!BBdI", raw, 4)
-    if version != VERSION:
+    if version == 2:
+        if zlib.crc32(raw[:-4]) != struct.unpack("!I", raw[-4:])[0]:
+            raise ValueError("checksum mismatch: container is corrupt")
+        raw = raw[:-4]
+    elif version != 1:
         raise ValueError(f"unsupported container version {version}")
     head = json.loads(raw[18:18 + head_len].decode())
     payload = raw[18 + head_len:]
@@ -116,6 +133,10 @@ def decode_object(blob: bytes) -> tuple[dict, dict]:
         values, _ = decode(sub)
         if values.size != chan["n"]:
             raise ValueError(f"channel {chan['name']!r} has the wrong sample count")
+        if chan.get("special"):
+            values = np.array(values, dtype=np.float64)
+            for i, raw_value in chan["special"]:
+                values[i] = np.frombuffer(bytes.fromhex(raw_value), np.float64)[0]
         out[chan["name"]] = values
     return out, {"tol": tol, "channels": head["channels"]}
 

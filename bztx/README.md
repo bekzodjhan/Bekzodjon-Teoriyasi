@@ -13,6 +13,8 @@ did **not** work as carefully as the ones that did.
 
 ---
 
+> **Correction (2026-12-27).** The comparisons below are against ZFP only. SZ3 and BZT-P compress this data better: see [the report](../docs/HISOBOT_2026-12-27.md) (Uzbek).
+
 ## 1. What is actually measured
 
 Every number below is produced by a script in this directory, on real data, and stored as

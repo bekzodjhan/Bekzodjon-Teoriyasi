@@ -14,6 +14,11 @@ realizatsiyasi.**
 > [matematik yadro, ingliz tilida, 12 teorema](docs/en/MATH_CORE_en.md) ·
 > [qayerga yuborish va tayyor xatlar](docs/en/OUTREACH.md)
 
+> **Tuzatish (2026-12-27).** Quyidagi ZFP ga nisbatan ustunlik faqat ZFP bilan solishtiruv.
+> Kuchliroq raqib SZ3 va BZT-P natijalari BZT-2L dan yaxshi:
+> [to'liq hisobot](docs/HISOBOT_2026-12-27.md). «Bitta xona» g'oyasi ko'p sonni bitta
+> son o'rniga sig'dirmaydi: 1.9 trillion xil qiymatning **har biriga** 41 bit kerak.
+
 ## 📚 Ishlar indeksi — bitta repoda
 
 Har bir yo'nalish o'z papkasida, o'z README si va o'z o'lchovlari bilan. Raqamlar faqat
@@ -93,7 +98,7 @@ o'lchangan joyda yozilgan.
 > Oldingi (v1) materiallar quyida oʻz holida saqlangan.
 
 
-> G'oya: 10 ta raqamni, 100 tasini, trillionlab raqamni bitta «xona» — bitta
+> G'oya: 10 ta raqamni, 100 tasini, trillionlab xil qiymatdan istalganini bitta «xona» — bitta
 > katak, bitta token, bitta indeks — ko'rinishida saqlash. Natijada ma'lumot
 > hajmi kamayadi, o'qish va javob berish tezligi oshadi.
 

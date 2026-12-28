@@ -1,0 +1,26 @@
+impl,format,op,ns_per_op,n,note
+python,p24,encode,4983.814949991938,20000,exact Fraction prototype
+python,p24,decode,3147.841999998491,20000,exact Fraction prototype
+python,p24,encode+decode,8521.575949998805,20000,exact Fraction prototype
+python,a21,encode,35872.09274992347,20000,exact Fraction prototype
+python,a21,decode,4251.9534999883035,20000,exact Fraction prototype
+python,a21,encode+decode,41354.73019996425,20000,exact Fraction prototype
+python,a21_fix,encode,24748.546349837852,20000,exact Fraction prototype
+python,a21_fix,decode,3463.9054498256883,20000,exact Fraction prototype
+python,a21_fix,encode+decode,28351.050799938093,20000,exact Fraction prototype
+python,a22,encode,31537.4982999856,20000,exact Fraction prototype
+python,a22,decode,4129.755000030855,20000,exact Fraction prototype
+python,a22,encode+decode,36630.3702499863,20000,exact Fraction prototype
+python,a23,encode,28129.01029992645,20000,exact Fraction prototype
+python,a23,decode,4014.001500036102,20000,exact Fraction prototype
+python,a23,encode+decode,32744.639750126225,20000,exact Fraction prototype
+python,q16.16,encode,2721.4424500925816,20000,exact Fraction prototype
+python,q16.16,decode,619.9310000738478,20000,exact Fraction prototype
+python,q16.16,encode+decode,3359.367499979271,20000,exact Fraction prototype
+python,posit32_es2,encode,12956.17889991263,20000,exact Fraction prototype
+python,posit32_es2,decode,7473.940950148972,20000,exact Fraction prototype
+python,posit32_es2,encode+decode,21172.038850090757,20000,exact Fraction prototype
+python,a21,add(exact),105889.51949830516,2000,exact rational + one rounding
+python,a21,mul(exact),92168.27399905014,2000,exact rational + one rounding
+python,p24,exact_accum_add_product,698.9149987930432,2000,wide-integer accumulator
+python+numpy,p24,encode(vectorised),21.645000015269034,20000,"hardware cast, reference floor"

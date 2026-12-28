@@ -1,0 +1,20 @@
+impl,format,op,ns_per_op,n,note
+native,p24,encode,3.7854,1000000,float cast
+native,p24,decode,3.6269,1000000,float cast
+native,q16.16,encode,4.6125,1000000,rint + clip
+native,q16.16,decode,3.5974,1000000,int to double
+native,a21,encode,63.0501,1000000,hull grid
+native,a21,decode,13.5257,1000000,branchless class dispatch
+native,a21,add(via double)+encode,87.7949,500000,exact operand values
+native,a21_fix,encode,46.1444,1000000,uniform grid
+native,a21_fix,decode,11.8286,1000000,branchless class dispatch
+native,a21_fix,add(via double)+encode,67.5412,500000,exact operand values
+native,a22,encode,57.4617,1000000,hull grid
+native,a22,decode,13.9566,1000000,branchless class dispatch
+native,a22,add(via double)+encode,83.4155,500000,exact operand values
+native,a23,encode,52.4477,1000000,hull grid
+native,a23,decode,13.2542,1000000,branchless class dispatch
+native,a23,add(via double)+encode,78.1504,500000,exact operand values
+native,p24,dot_exact_accumulate,30.7317,1000000,Kulisch bins
+native,p24,dot_sequential_f32,0.8887,1000000,hardware float
+native,float64,dot_sequential_f64,0.8871,1000000,hardware double

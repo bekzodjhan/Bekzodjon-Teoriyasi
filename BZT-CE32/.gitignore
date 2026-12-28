@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+csrc/build/
+results/*.png
+.pytest_cache/

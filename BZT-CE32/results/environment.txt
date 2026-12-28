@@ -1,0 +1,10 @@
+date: 2026-12-28T18:41:26Z
+python: 3.13.15 (CPython)
+numpy: 2.5.5
+os: Linux-6.8.0-1055-gke-x86_64-with-glibc2.41
+machine: x86_64
+processor: unknown
+cpu_count: 4
+cpu: AMD EPYC 9B14
+gcc: gcc (Debian 14.2.0-19) 14.2.0
+uname: Linux runtime-bljnneqnnwzmkyan-769dccf7c6-wwqkm 6.8.0-1055-gke #61-Ubuntu SMP Tue May 26 22:57:42 UTC 2026 x86_64 GNU/Linux

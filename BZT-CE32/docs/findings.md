@@ -96,3 +96,47 @@ exact rational arithmetic as the reference (`docs/design-decisions.md` D-1).
   listed above, and F-01 is a plain coding bug in a benchmark helper, not in the codec.
 * No attempt was made to reverse-engineer the missing V3 file from the document's tables;
   that would have produced a straw man to compare against.
+
+---
+
+## Second iteration (0.2.0) — defects found while building the fast path
+
+### F-07 — the reference encoder compared rounded differences, so ties were resolved wrongly
+
+`bzt.c` used `fabs(a - v)` on doubles to choose between the BODY and ring candidates. Two
+candidates can decode to the *same* double while having different exact errors, so the
+comparison became a coin flip decided by parity. Reproductions (all four now agree with the
+exact `Fraction` reference):
+
+```
+x = 74.000000000098709   old: 0x12800002   exact: 0x12800001   (r = 1 has the smaller error)
+x = 105.00000000014143   old: 0x1A4036FE   exact: 0x1A403700   (the value is exactly representable!)
+x = 61.000000000159737   old: 0x0F405F43   exact: 0x0F405F44
+```
+
+Scale: 4,760 of 1.6e6 random in-zone values were affected. Fixed by comparing exact dyadic
+residues with 128-bit integer arithmetic (`err_cmp` in `csrc/bzt.c`, residue arithmetic in
+`csrc/bzt_fast.c`), and `results/exhaustive.csv` was regenerated: **0 non-canonical codes**
+over all 4 x 2^32 codes, where the old build reported 4,760-class errors on sampled codes.
+
+### F-08 — underflow returned `BODY|0` instead of the canonical zero
+
+For an underflowing value (`|x|` below the smallest subnormal of A22/A23) `af_encode`
+returned `(BODY << 29) | 0 = 0x20000000`, which decodes to `+0` but is *not* the canonical
+zero code and breaks `encode(decode(c)) == c`. Fixed: underflow returns `0x00000000`
+(`0x80000000` for negative). Found by the C fast-path self-test, which compares two
+independent implementations over 1.6e6 values.
+
+### F-09 — the "BZT is faster" hypothesis does not survive a fair measurement
+
+The first iteration compared a Python `Decimal` prototype against a C float32 cast and
+reported "34x slower". A fair comparison (same process, same compiler, same arrays, warmed
+up, median of 7 repetitions, `results/speed_fair.csv`) says:
+
+* encode: float32 0.89 ns, posit32 6.93 ns, A21-fix 8.34 ns, A21H 42.2 ns;
+* decode: float32 0.89 ns, posit32 3.60 ns, A21-fix 3.67 ns, A21H 8.60 ns;
+* exact dot: **A21 `acc46` 3.57 ns and exactly 0 error**, posit32 5.96 ns (5.4e-14),
+  Kulisch on float32 28.1 ns (exact), float32 sequential 0.89 ns (6.9e-6).
+
+So the format loses on scalar encode/decode and wins only on exact accumulation. That is the
+claim the repository now makes, and it is the one the CSVs support.

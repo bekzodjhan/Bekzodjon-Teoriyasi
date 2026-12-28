@@ -135,3 +135,33 @@ padding masks, and anything that is an integer plus a small residual — measure
 
 `archive/` holds the old codec files with a README stating where they came from and that
 they are frozen. The repository's own suites still pass (137 tests, `docs/findings.md`).
+
+---
+
+## D-11 — Measure every format in one process, one compiler, one dataset
+
+Early speed numbers compared a Python prototype (with `Decimal` and `Fraction`) against a
+hardware cast, which measures the language, not the format. The rule now: `csrc/bench2.c`
+runs every kernel over the same arrays, in one process, with `-O2` and no `-march=native`,
+warms up, takes the median of 7 repetitions, folds every result into a checksum, and reports
+accuracy next to the timing so speed cannot be quoted alone. The posit32 C implementation is
+ours and was cross-validated against `bzt_ce32/posit.py` (4,013 encode and 20,004 decode
+values, 0 mismatches) before being used as a baseline.
+
+## D-12 — Spend the two class bits on "which ring grid", not on extra exponent
+
+A21H keeps A21's geometry and only redefines class `10` as the uniform ring (payload 0 =
+infinity). Cost: nothing at encode/decode time beyond one extra candidate comparison. Benefit:
+the pointwise minimum of both grids, so the near-integer win and the mid-cell floor are held
+at the same time (`results/near_integer_by_gap.csv`: best or equal-best in all 12 rows).
+Rejected alternative: a third grid or a 3-bit class field — every extra grid bit is taken
+from the significand, and the measurement showed the two existing grids already reach the
+2^-23 floor that A21-fix provides.
+
+## D-13 — Canonical codes are defined by exact error, not by rounded error
+
+The tie between two candidates that decode to the same double must be decided *before* the
+double is formed. Comparing `fabs(a - v)` in binary64 makes the choice depend on rounding
+noise and produced F-07. The rule is now "smallest exact dyadic error, then class rank, then
+even code, then smaller code", implemented with integer residues in C and `Fraction` in
+Python, and the exhaustive verifier proves 0 non-canonical codes over 4 x 2^32.

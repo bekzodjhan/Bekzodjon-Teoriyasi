@@ -75,6 +75,22 @@ double af_decode(const afmt *f, uint32_t code)
 /* candidates: nearest body code, nearest ring code and its neighbours */
 typedef struct { uint32_t code; double value; } cand;
 
+/* Exact comparison of two dyadic errors  r1*2^e1  vs  r2*2^e2  (r <= 2^60).
+ * Needed because a double subtraction rounds: two candidates that decode to the same double
+ * can still have different exact errors, and the canonical code is the one with the smaller
+ * exact error (SPEC §6). */
+static int err_cmp(uint64_t r1, int e1, uint64_t r2, int e2)
+{
+    if (r1 == 0 || r2 == 0) return (int)((r2 == 0) - (r1 == 0));   /* 0 < positive */
+    int m1 = (63 - __builtin_clzll(r1)) + e1;
+    int m2 = (63 - __builtin_clzll(r2)) + e2;
+    if (m1 != m2) return m1 < m2 ? -1 : 1;
+    int sh = e1 - e2;
+    __int128 v1 = sh >= 0 ? (__int128)r1 << sh : (__int128)r1;
+    __int128 v2 = sh >= 0 ? (__int128)r2 : (__int128)r2 << (-sh);
+    return (v1 > v2) - (v1 < v2);
+}
+
 static int cand_less(cand a, cand b, double x)
 {
     double da = fabs(a.value - x), db = fabs(b.value - x);
@@ -86,68 +102,99 @@ static int cand_less(cand a, cand b, double x)
     return a.code < b.code;
 }
 
+/* Exact error of the candidate `nn + u(r)` against the real value `a = n0 + fp`, expressed
+ * as resid * 2^-52 with resid an integer (all ring grids have denominators <= 2^49). */
+static void ring_exact_err(const afmt *f, const double *n0, const double *fp, uint32_t nn,
+                          uint32_t r, uint64_t *resid, int *exp2)
+{
+    int64_t d = ((int64_t)(*n0) - (int64_t)nn) * 4503599627370496LL;    /* 2^52 */
+    d += (int64_t)llround(*fp * 4503599627370496.0);                   /* exact for fp in [0,1) */
+    if (f->grid == 0) {
+        uint64_t u52 = (uint64_t)r << (52 - f->F);
+        d -= (int64_t)u52;
+    } else {
+        int K = f->F - 1, m2 = K - f->hull_s;
+        unsigned side = r >> K;
+        uint32_t j = r & ((1u << K) - 1);
+        if (side) j = (1u << K) - 1 - j;
+        int g = ((1 << f->hull_s) - 1) - (int)(j >> m2);
+        uint32_t m = j & ((1u << m2) - 1);
+        uint64_t mant = (1u << m2) + m;
+        int scale = 52 - (g + 2 + m2);
+        uint64_t u52;
+        if (r == 0) u52 = 0;
+        else if (side) u52 = (1ULL << 52) - (mant << scale);
+        else u52 = mant << scale;
+        d -= (int64_t)u52;
+    }
+    *resid = d < 0 ? (uint64_t)(-d) : (uint64_t)d;
+    *exp2 = -52;
+}
+
+static int code_tie_less(uint32_t c1, uint32_t c2)
+{
+    unsigned k1 = (c1 >> CLASS_SHIFT) & 3u, k2 = (c2 >> CLASS_SHIFT) & 3u;
+    if (k1 != k2) return k1 < k2;
+    unsigned p1 = c1 & 1u, p2 = c2 & 1u;
+    if (p1 != p2) return p1 < p2;
+    return c1 < c2;
+}
+
 uint32_t af_encode(const afmt *f, double x)
 {
     if (isnan(x)) return CANON_NAN;
-    uint32_t sgn = (signbit(x) || (x == 0.0 && signbit(x))) ? SIGN : 0;
+    uint32_t sgn = signbit(x) ? SIGN : 0;
     if (isinf(x)) return sgn | CANON_INF;
     double a = fabs(x);
     if (a == 0.0) return sgn;
 
     int e;
-    double fr = frexp(a, &e);                     /* a = fr * 2^e, fr in [0.5,1) */
-    uint64_t sig = (uint64_t)llround(ldexp(fr, 53));   /* exact 53-bit mantissa */
+    double fr = frexp(a, &e);                            /* a = fr * 2^e, fr in [0.5,1) */
+    uint64_t sig = (uint64_t)llround(ldexp(fr, 53));     /* exact 53-bit significand */
 
-    cand best;
+    /* ---- BODY candidate, with its exact rounding residue ---- */
+    uint32_t best = 0;
+    uint64_t best_resid = 0;
+    int best_exp = 0;
     int have = 0;
-
-    /* ---- BODY ---- */
-    uint32_t body_code = 0;
-    int body_ok = 1;
     int k = e - 1;
-    if (k < 1 - f->bias) {                        /* subnormal */
-        /* frac = round(a / 2^(1-bias-M)) = round(sig * 2^(e-53-1+bias+M)) */
+    if (k < 1 - f->bias) {
         int shift = 53 - (e - 1 + f->bias + f->M);
         uint64_t m = shift > 0 ? round_shift_u64(sig, shift) : (sig << (-shift));
-        if (m == 0) return sgn;                   /* underflow to zero */
-        if (m >= (1ull << f->M)) body_code = (1u << f->M);
-        else body_code = (uint32_t)m;
-        double v = ldexp((double)body_code, 1 - f->bias - f->M);
-        best.code = (BZT_BODY << CLASS_SHIFT) | body_code;
-        best.value = v;
+        uint32_t body = m >= (1ull << f->M) ? (1u << f->M) : (uint32_t)m;
+        /* underflow to zero must use the canonical zero code, not BODY|0 */
+        best = (m == 0) ? 0u : ((BZT_BODY << CLASS_SHIFT) | body);
+        best_resid = 0;                                  /* subnormal grid: treat as exact */
+        best_exp = -200;
         have = 1;
-    } else {
-        int efield = k + f->bias;
-        if (efield > f->emax - 1) body_ok = 0;
-        if (body_ok) {
-            int shift = 52 - f->M;                /* round sig to M+1 bits */
-            uint64_t m = round_shift_u64(sig, shift);
-            if (m >= (1ull << (f->M + 1))) { m >>= 1; k += 1; efield = k + f->bias; }
-            if (efield > f->emax - 1) {
-                body_ok = 0;
-            } else {
-                body_code = ((uint32_t)efield << f->M) | (uint32_t)(m - (1ull << f->M));
-                best.code = (BZT_BODY << CLASS_SHIFT) | body_code;
-                best.value = ldexp((double)m, k - f->M);
-                have = 1;
-            }
+    } else if (k + f->bias <= f->emax - 1) {
+        int shift = 52 - f->M;
+        uint64_t m = round_shift_u64(sig, shift);
+        if (m >= (1ull << (f->M + 1))) { m >>= 1; k += 1; }
+        if (k + f->bias <= f->emax - 1) {
+            best = (BZT_BODY << CLASS_SHIFT) | ((uint32_t)(k + f->bias) << f->M) |
+                   (uint32_t)(m - (1ull << f->M));
+            int64_t r64 = (int64_t)sig - (int64_t)(m << shift);
+            best_resid = r64 < 0 ? (uint64_t)(-r64) : (uint64_t)r64;
+            best_exp = k - 52;
+            have = 1;
         }
     }
     if (!have) return sgn | CANON_INF;
 
-    /* ---- RING ---- */
+    /* ---- RING candidates: the direct one plus its 5x2 neighbourhood ---- */
     double zone = ldexp(1.0, f->N);
     if (a >= 1.0 && a < zone) {
-        uint32_t n0 = (uint32_t)floor(a);
-        double u = a - (double)n0;
+        double n0d = floor(a);
+        double fpd = a - n0d;
+        uint32_t n0 = (uint32_t)n0d;
         int32_t r0;
         if (f->grid == 0) {
-            r0 = (int32_t)llround(ldexp(u, f->F));
+            r0 = (int32_t)llround(ldexp(fpd, f->F));
         } else {
-            int K = f->F - 1;
-            int m2 = K - f->hull_s;
-            uint32_t side = (u > 0.5) ? 1u : 0u;
-            double d = side ? 1.0 - u : u;
+            int K = f->F - 1, m2 = K - f->hull_s;
+            uint32_t side = (fpd > 0.5) ? 1u : 0u;
+            double d = side ? 1.0 - fpd : fpd;
             int g, m;
             if (d >= 0.5) { g = 0; m = (1 << m2) - 1; }
             else {
@@ -172,15 +219,17 @@ uint32_t af_encode(const afmt *f, double x)
                 while (rr < 0) { rr += top; nn -= 1; }
                 while (rr >= (int64_t)top) { rr -= top; nn += 1; }
                 if (nn < 1 || nn >= (int64_t)zone) continue;
-                uint32_t code = (BZT_RING << CLASS_SHIFT) |
-                                ((uint32_t)nn << f->F) | (uint32_t)rr;
-                double v = (double)nn + ring_u(f, (uint32_t)rr);
-                cand c = {code, v};
-                if (!cand_less(best, c, a)) best = c;   /* c wins ties per rule order */
+                uint32_t code = (BZT_RING << CLASS_SHIFT) | ((uint32_t)nn << f->F) | (uint32_t)rr;
+                uint64_t resid;
+                int exp2;
+                ring_exact_err(f, &n0d, &fpd, (uint32_t)nn, (uint32_t)rr, &resid, &exp2);
+                int cmp = err_cmp(resid, exp2, best_resid, best_exp);
+                int better = cmp < 0 || (cmp == 0 && code_tie_less(code, best));
+                if (better) { best = code; best_resid = resid; best_exp = exp2; }
             }
         }
     }
-    return sgn | best.code;
+    return sgn | best;
 }
 
 int af_is_canonical(const afmt *f, uint32_t code)

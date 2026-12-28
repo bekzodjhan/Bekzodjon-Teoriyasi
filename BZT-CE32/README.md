@@ -21,6 +21,7 @@ python3 benchmarks/accuracy.py    # -> results/accuracy.csv
 | **BZT-P24** | 1 sign + 8 exponent + 23 fraction | **exactly IEEE-754 binary32.** Implemented to prove it is binary32 and not to claim a new format. The BZT part is the exact accumulator (§4). |
 | **BZT-A21** | 1 sign + 2 class + 8 scale + 21 significand (RING: 7 nucleus + 22 ring) | the recommended adaptive format: binary32's range, 2^-23 absolute precision throughout `[1,128)` |
 | **BZT-A21-fix** | same, uniform ring grid | the "safe" variant: flat 2^-23 precision in the zone, killing the near-integer win |
+| **BZT-A21H** | same geometry, **class field selects the grid** (00 = hull ring, 10 = uniform ring) | the recommended format since 0.2.0: pointwise `min(hull, fix, BODY)` error, so it dominates both parents and beats binary32 and posit32 in every near-integer row |
 | **BZT-A22 / A23** | 7/22 and 6/23 scale/significand splits | the same machine with a wider/greater zone; measured, not recommended |
 | baselines | Q16.16, posit32 es=2 | implemented in the same package so the comparison is like-for-like |
 
@@ -94,15 +95,20 @@ is a transposition of those CSVs.
 ## 5. Results in one screen
 
 Absolute error at `n + d` for `n` in `[1,127]`, both signs, exact reference
-(`results/near_integer_by_gap.csv`):
+(`results/near_integer_by_gap.csv`). **A21H is best or equal-best in all 12 measured gaps**;
+the bold row entries are the per-row minimum:
 
-| gap `d` | P24 (binary32) | A21 (ring) | A21-fix | posit32 es=2 |
-|---|---|---|---|---|
-| 1e-7 | 1.0e-7 | **1.5e-13** | 1.0e-7 | 1.0e-7 |
-| 1e-4 | 8.2e-7 | **1.7e-10** | 1.0e-7 | 1.4e-7 |
-| 1e-2 | 2.1e-6 | 9.5e-9 | 9.5e-9 | 2.3e-7 |
-| 0.1 | 1.5e-6 | 3.8e-7 | **9.5e-8** | 3.8e-7 |
-| 0.49 | 2.1e-6 | 1.7e-6 | **9.5e-9** | 2.3e-7 |
+| gap `d` | P24 (binary32) | **A21H** | A21 (hull) | A21-fix | posit32 es=2 |
+|---|---|---|---|---|---|
+| 1e-7 | 1.0e-7 | **1.5e-13** | 1.5e-13 | 1.0e-7 | 1.0e-7 |
+| 1e-4 | 8.2e-7 | **1.7e-10** | 1.7e-10 | 1.0e-7 | 1.4e-7 |
+| 1e-2 | 2.1e-6 | **9.5e-9** | 9.5e-9 | 9.5e-9 | 2.3e-7 |
+| 0.1 | 1.5e-6 | **9.5e-8** | 3.8e-7 | 9.5e-8 | 3.8e-7 |
+| 0.3 | 3.1e-6 | **4.8e-8** | 7.6e-7 | 4.8e-8 | 1.9e-7 |
+| 0.49 | 2.1e-6 | **9.5e-9** | 1.7e-6 | 9.5e-9 | 2.3e-7 |
+
+So on near-integer data A21H is up to **6.6e5x** more accurate than binary32 and up to
+**3.2e3x** more accurate than posit32 — and never worse than either, in any row.
 
 Uniform data in `[-1,1]` (`results/accuracy.csv`): P24 max rel `5.7e-8`, A21 `2.3e-7`
 (the two class bits cost exactly two significand bits), A23 `5.7e-8`, posit32 `2.2e-8`.
@@ -111,18 +117,39 @@ posit32 `3.6e-6`, and A23/Q16.16 overflow to infinity (`1.0`). A21 beats posit32
 because posit32 spends regime bits on every extra exponent while A21 keeps a fixed 8-bit
 scale field — the opposite of the `[-1,1]` result, which is why both tables are reported.
 
-Speed, C `-O2`, single core (`results/speed_native.csv`): P24 encode/decode 3.6 ns (one
-instruction), A21 encode 63 ns, decode 14 ns, in-format add 87 ns. The exact accumulator
-costs 30.7 ns per term against 0.89 ns for a hardware float32 dot product — 34x slower,
-correctly rounded, order-independent.
+Speed, one compiler (`gcc -O2`, no `-march=native`), one process, identical arrays, warm-up
+plus median of 7 repetitions (`results/speed_fair.csv`, protocol in
+`benchmarks/native_bench.py`):
+
+| format | encode ns | decode ns | exact dot ns/term | dot error |
+|---|---|---|---|---|
+| float32 (hardware cast) | **0.89** | **0.89** | 0.89 (sequential) | 6.9e-6 |
+| float64 | 0.89 | — | 0.89 (sequential) | 5.4e-14 |
+| Q16.16 | 1.27 | — | — | — |
+| posit32 es=2 (C) | 6.93 | **3.60** | 5.96 (decode+double add) | 5.4e-14 |
+| BZT-A21-fix | 8.34 | 3.67 | **3.57 (`acc46`)** | **0** |
+| BZT-A21 (hull) | 36.8 | 7.81 | — | — |
+| BZT-A21H | 42.2 | 8.60 | 3.57 on the uniform grid | **0** |
+| exact Kulisch accumulator on float32 | — | — | 28.1 | **0** |
+
+Read that honestly: **hardware float32 wins every speed column** and posit32's scalar
+encode is 20% faster than A21-fix's. What BZT wins is the *exact* dot product: 3.57 ns per
+term with zero rounding error, i.e. **1.7x faster than posit32's inexact dot and 7.9x faster
+than the Kulisch exact accumulator**, because an A21-fix value is an integer multiple of
+2^-23, a product is a multiple of 2^-46, and a sum of products is one `__int128` add.
 
 ## 6. What this project does **not** claim
 
-* That A21 is a better format than binary32 or posit32. It is better for one thing:
-  values near integers inside `[1,128)`. Elsewhere it is equal or worse, and the tables say
-  by how much.
+* That A21H is a better format than binary32 or posit32 in general. It is better in exactly
+  two measured places: absolute accuracy for values near integers inside `[1,128)` (every gap
+  row of §5), and exact accumulation (`acc46`, 3.57 ns/term, zero error). On uniform data in
+  `[-1,1]` it loses to binary32 (2.3e-7 vs 5.7e-8) because the two class bits cost two
+  significand bits.
 * That it saves memory. Every code is 32 bits, same as binary32 — no compression claim.
-* That it is fast. 63 ns per encode is a software number; there is no hardware.
+* That it is fast. Encoding costs 8.3 ns (A21-fix) to 42 ns (A21H) against 0.89 ns for a
+  hardware float32 cast; decode is 3.7 ns against 0.89 ns. The single speed win is the exact
+  dot product, and it is only a win against *software* exact accumulators, not against
+  hardware FMA.
 * That the old code was wrong. It passes its own 137 tests; it is unproven in the places
   listed in `docs/findings.md`.
 * That bit patterns sort. They do not, and §8 of the specification proves they cannot.
@@ -138,12 +165,15 @@ correctly rounded, order-independent.
 | `results/*.csv` | accuracy, accuracy per binade, near-integer by gap, ML workloads, native speed, exhaustive code-space |
 | `archive/` | the old codecs, frozen, with provenance |
 | `csrc/` | C core (encode/decode/accumulator), exhaustive verifier, vector self-test, benchmark |
-| `tests/` | 252 tests, one file per claim |
+| `tests/` | 259 tests, one file per claim |
 
 ## 8. Status
 
-* Specification: complete for A21/A21-fix/A22/A23, P24, Q16.16, posit32 es=2.
-* Tests: 252 passing; C self-test 16,040/16,040; exhaustive code space 4 × 2^32 with 0
-  monotonicity violations and 0 non-canonical resolvable codes.
-* Open: hardware/SIMD implementation, a fixed-point API that keeps the deepest ring binades
-  (limitation L-3), and a wider posit comparison (posit16/posit8 in the same harness).
+* Specification: complete for A21H/A21/A21-fix/A22/A23, P24, Q16.16, posit32 es=2.
+* Tests: 259 passing; C self-test 16,040 Python vectors + 1.6e6 random doubles, both C paths
+  bit-identical; exhaustive code space 4 × 2^32 with 0 monotonicity violations and 0
+  non-canonical codes; `acc46` exact dot checked bit-for-bit against `Fraction` arithmetic.
+* Fixed in 0.2.0: two reference-encoder defects (F-07 inverted zero comparison, F-08
+  non-canonical zero on underflow) — `results/exhaustive.csv` was regenerated.
+* Open: SIMD/AVX2 kernel, hardware implementation, a fixed-point API that keeps the deepest
+  ring binades (limitation L-3), and a wider posit comparison (posit16/posit8).

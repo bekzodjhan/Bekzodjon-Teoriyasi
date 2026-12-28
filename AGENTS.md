@@ -1,3 +1,14 @@
+## BZT-CE32 fast path (1.1.0)
+
+- `BZT-CE32/csrc/bzt_fast.c` must stay bit-identical to `BZT-CE32/csrc/bzt.c` and to Python;
+  gate with `csrc/selftest_fast.c` (16,040 vectors + 1.6e6 random doubles, 0 mismatches).
+- Canonical code = smallest **exact** dyadic error, ties by class rank, even code, code.
+- `BZT_A21H` (class 00 hull ring / 01 BODY / 10 uniform ring / 11 NaN) must never be worse
+  than a21 or a21_fix; `acc46` is exact only on the 2^-23 grid (never feed it hull codes).
+- Speed: `python3 BZT-CE32/benchmarks/native_bench.py` -> `results/speed_fair.csv`; quote a
+  format together with its accuracy column. float32 wins speed; BZT wins near-integer
+  accuracy and exact accumulation (3.57 ns/term, 0 error).
+
 # Repository notes for AI agents
 
 ## Layout

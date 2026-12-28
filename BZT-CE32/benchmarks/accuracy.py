@@ -230,7 +230,7 @@ def near_integer_sweep() -> None:
     """Error as a function of the gap to the integer: the table the ring grid is for."""
     gaps = ["0.0000001", "0.000001", "0.00001", "0.0001", "0.001", "0.01", "0.05",
             "0.1", "0.2", "0.3", "0.4", "0.49"]
-    names = ["p24", "a21", "a21_fix", "a22", "a23", "posit32_es2"]
+    names = ["p24", "a21h", "a21", "a21_fix", "a22", "a23", "posit32_es2"]
     rows = []
     for gap in gaps:
         d = Fraction(Decimal(gap))

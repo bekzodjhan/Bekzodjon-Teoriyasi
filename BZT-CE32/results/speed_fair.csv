@@ -1,0 +1,19 @@
+format,op,ns_per_op,max_abs_error,note
+float32,encode,0.8940,3.814677e-06,hardware cast; in-zone data
+float64,encode,0.8931,0.000000e+00,8-byte store cost (reference only)
+q16.16,encode,1.2700,7.629391e-06,rint + clip
+posit32,encode,6.9290,4.768354e-07,C; regime + es + frac
+a21,encode,36.7823,1.907339e-06,hull ring; 5x2 neighbourhood
+a21_fix,encode,8.3405,1.192091e-07,uniform ring; no neighbourhood
+a21h,encode,42.2427,1.192086e-07,hybrid; picks nearer grid
+a21,decode,7.8124,1.907339e-06,bit ops; no libm
+a21h,decode,8.6005,1.192086e-07,class dispatch + grid select
+a21_fix,decode,3.6661,1.192091e-07,uniform grid only
+posit32,decode,3.5949,4.768354e-07,regime via clz + es + frac
+float32,decode,0.8896,3.814677e-06,hardware cast
+f32_sequential,dot,0.8921,6.944167e-06,same operands; vs exact sum
+f64_sequential,dot,0.8872,5.366061e-14,same operands; vs exact sum
+posit32_codes,dot,5.9601,5.366061e-14,same operands; vs exact sum
+a21_codes,dot,5.3269,1.256781e-10,same operands; vs exact sum
+a21_acc46_exact,dot,3.5709,0.000000e+00,vs exact sum of stored values (must be 0)
+exact_kulisch,dot,28.1426,0.000000e+00,same operands; vs exact sum

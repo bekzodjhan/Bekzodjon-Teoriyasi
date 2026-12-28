@@ -246,3 +246,77 @@ def order_key(code: int) -> int:
     """Value-monotone unsigned key (§8). Works for any of the A-formats."""
     code &= 0xFFFFFFFF
     return (code ^ 0x80000000) if code < 0x80000000 else (~code & 0xFFFFFFFF)
+
+
+class HybridFormat:
+    """BZT-A21H: A21's geometry with *both* ring grids available (class field selects).
+
+    class 00 = hull ring, 01 = BODY, 10 = uniform ring (payload 0 = infinity), 11 = NaN.
+    The encoder picks the grid with the smaller exact error, so inside [1,128) the bound is
+    min(2^-23, d * 2^-17): the uniform grid covers the middle of a cell, the hull grid covers
+    the near-integer region. It dominates both parent grids pointwise (docs/findings F-08).
+    """
+
+    name = "a21h"
+
+    def __init__(self, base=None):
+        self.base = base or A21
+        self.N, self.F, self.M = self.base.N, self.base.F, self.base.M
+        self.hull_s, self.zone, self.E = self.base.hull_s, self.base.zone, self.base.E
+
+    def _candidates(self, a: Fraction):
+        cands = []
+        body = self.base._body(a)
+        if body is not None and body[1] != 0:
+            cands.append(((BODY << CLASS_SHIFT) | body[0], body[1]))
+        if 1 <= a < self.zone:
+            for payload, value in self.base._ring_candidates(a):
+                cands.append(((RING << CLASS_SHIFT) | payload, value))
+            for payload, value in A21_FIX._ring_candidates(a):
+                cands.append(((2 << CLASS_SHIFT) | payload, value))
+        return cands
+
+    def encode_frac(self, x, negative_zero: bool = False) -> int:
+        if isinstance(x, float) and not math.isfinite(x):
+            return CANON_NAN if x != x else ((SIGN if x < 0 else 0) | CANON_INF)
+        if isinstance(x, float) and x == 0.0:
+            negative_zero = negative_zero or math.copysign(1.0, x) < 0
+        a0 = _frac(x)
+        sign = SIGN if (a0 < 0 or (a0 == 0 and negative_zero)) else 0
+        a = abs(a0)
+        if a == 0:
+            return sign
+        cands = self._candidates(a)
+        if not cands:
+            return sign | CANON_INF
+        best = min(cands, key=lambda cv: (abs(cv[1] - a), (cv[0] >> CLASS_SHIFT) & 3, cv[0]))
+        return sign | best[0]
+
+    def decode_frac(self, code: int):
+        code &= 0xFFFFFFFF
+        sign = -1 if code & SIGN else 1
+        cls = (code >> CLASS_SHIFT) & 3
+        payload = code & ((1 << CLASS_SHIFT) - 1)
+        if cls == NAN:                                     # 11
+            return math.nan
+        if cls == 2:                                       # 10: uniform ring, payload 0 = inf
+            if payload == 0:
+                return sign * math.inf
+            return sign * A21_FIX.decode_frac(payload)     # payload carries class 00
+        if cls == BODY:                                    # 01
+            return sign * self.base.decode_frac(payload | (BODY << CLASS_SHIFT))
+        return self.base.decode_frac(code)                 # 00: hull ring (sign is in the code)
+
+    def decode_f64(self, code: int) -> float:
+        v = self.decode_frac(code)
+        return float(v)
+
+    def quantize(self, x):
+        import numpy as np
+        arr = np.asarray(x, dtype=np.float64)
+        flat = arr.ravel()
+        out = np.array([self.decode_f64(self.encode_frac(float(v))) for v in flat], dtype=np.float64)
+        return out.reshape(arr.shape) if arr.ndim else out[0]
+
+    def roundtrip(self, x):
+        return self.decode_frac(self.encode_frac(x))

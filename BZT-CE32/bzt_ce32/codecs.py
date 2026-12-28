@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .a21 import A21, A21_FIX, A22, A22_FIX, A23, A23_FIX
+from .a21 import A21, A21_FIX, A22, A22_FIX, A23, A23_FIX, HybridFormat
 from .fixedpoint import Q16_16
 from .p24 import P24_FORMAT
 from .posit import POSIT32
@@ -54,6 +54,7 @@ class _F64:
 
 FORMATS = {
     "p24": P24_FORMAT,
+    "a21h": _Adaptive(HybridFormat()),
     "a21": _Adaptive(A21),
     "a21_fix": _Adaptive(A21_FIX),
     "a22": _Adaptive(A22),
@@ -66,7 +67,7 @@ FORMATS = {
 }
 
 # formats that are 32-bit and fully specified (usable as storage candidates)
-CANDIDATES = ("p24", "a21", "a21_fix", "a22", "a23")
+CANDIDATES = ("p24", "a21h", "a21", "a21_fix", "a22", "a23")
 BASELINES = ("q16.16", "posit32_es2")
 
 

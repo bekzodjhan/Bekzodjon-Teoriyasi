@@ -11,6 +11,7 @@ Each block is independent (random access) and protected by CRC32.
 from __future__ import annotations
 
 import lzma
+import math
 import struct
 import zlib
 
@@ -134,11 +135,17 @@ def encode(x, tol: float = 0.0, *, block: int = 65536, backend: str = "lzma",
         raise ValueError("tol must be finite and >= 0")
     if not 1 <= block <= 1 << 24:
         raise ValueError("block must be in 1..2**24")
+    # The scale rule, stated instead of silenced: an empty block, a block whose finite range
+    # does not fit a float64 (hi - lo overflows), a constant block, or a range so tiny that the
+    # tolerance would be denormal all mean "store the block exactly" (eb = 0).
     finite = x[np.isfinite(x)]
-    with np.errstate(over="ignore"):
-        eb = float(tol * (finite.max() - finite.min())) if finite.size else 0.0
-    if not np.isfinite(eb) or eb < 1e-290:
-        eb = 0.0                       # constant, extreme or tiny range: store exactly
+    eb = 0.0
+    if finite.size and tol > 0:
+        span = float(finite.max()) - float(finite.min())
+        if math.isfinite(span) and tol * span >= 1e-290:
+            eb = tol * span
+            if not math.isfinite(eb):
+                eb = 0.0
     out = bytearray(HEAD.pack(MAGIC, x.size, block, eb, BACKENDS.index(backend)))
     out += struct.pack("<I", zlib.crc32(bytes(out)))
     for i in range(0, x.size, block):

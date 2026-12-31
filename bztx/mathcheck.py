@@ -159,17 +159,33 @@ def m5_ring_encoder_input():
 
 
 def m6_special_values():
-    """NaN / +-Inf handling in the BZT-R encoder and decoder."""
+    """NaN / +-Inf handling in the BZT-R encoder and decoder.
+
+    The contract is "typed rejection, or a NaR code" (see v2-yadro-halqa/bzt3/ring.py).
+    A builtin ValueError/OverflowError leaking out of `math.floor` is the defect; a
+    `CodecError` is the documented behaviour and must not be scored as a failure.
+    """
     out = {}
+    ok = True
     for name, v in (("nan", float("nan")), ("inf", float("inf")), ("-inf", float("-inf"))):
         try:
-            ring.encode(v)
-            out[name] = "accepted"
-        except Exception as e:                     # noqa: BLE001
-            out[name] = f"{type(e).__name__}: {e}"
+            code = ring.encode(v)
+        except ring.CodecError as e:
+            out[name] = f"CodecError: {e}"
+        except Exception as e:                     # noqa: BLE001  (the defect we look for)
+            out[name] = f"leaked {type(e).__name__}: {e}"
+            ok = False
+        else:
+            out[name] = f"accepted as {code}"
+            ok = False
+    # a finite value must still encode, and the decoder must reproduce it
+    probe = 101 - 1e-9
+    out["finite_roundtrip_err"] = float(abs(ring.decode(ring.encode(probe)) - probe))
+    if not out["finite_roundtrip_err"] <= ring.max_abs_error(ring.encode(probe)):
+        ok = False
     return _rec("M6", "the encoder handles NaN and infinity",
-                "ring.encode(nan/inf/-inf)",
-                "FAIL" if any("Error" in v for v in out.values()) else "PASS",
+                "ring.encode(nan/inf/-inf) must raise CodecError, not a builtin",
+                "PASS" if ok else "FAIL",
                 out, severity="High",
                 fix="raise a typed CodecError (or map to a NaR code) "
                     "instead of leaking ValueError/OverflowError")
@@ -322,6 +338,11 @@ CHECKS = [m1_decomposition, m2_body_error, m3_ring_error, m4_ring_large_nucleus,
           m13_key_monotonicity]
 
 
+def exit_status(res):
+    """0 when no check FAILed, 1 otherwise. CONDITIONAL is a documented scope limit, not a bug."""
+    return 1 if any(r["verdict"] == "FAIL" for r in res) else 0
+
+
 def run():
     OUT.mkdir(parents=True, exist_ok=True)
     res = [fn() for fn in CHECKS]
@@ -331,8 +352,11 @@ def run():
     summary = {v: sum(1 for r in res if r["verdict"] == v)
                for v in ("PASS", "FAIL", "CONDITIONAL")}
     print(summary)
+    failed = [r["id"] for r in res if r["verdict"] == "FAIL"]
+    if failed:
+        print(f"FAIL: {failed}", file=sys.stderr)
     return res
 
 
 if __name__ == "__main__":
-    run()
+    sys.exit(exit_status(run()))

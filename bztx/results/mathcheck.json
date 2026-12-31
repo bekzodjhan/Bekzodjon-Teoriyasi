@@ -97,12 +97,13 @@
   {
     "id": "M6",
     "claim": "the encoder handles NaN and infinity",
-    "method": "ring.encode(nan/inf/-inf)",
-    "verdict": "FAIL",
+    "method": "ring.encode(nan/inf/-inf) must raise CodecError, not a builtin",
+    "verdict": "PASS",
     "evidence": {
-      "nan": "ValueError: cannot convert float NaN to integer",
-      "inf": "OverflowError: cannot convert float infinity to integer",
-      "-inf": "OverflowError: cannot convert float infinity to integer"
+      "nan": "CodecError: BZT-R encodes finite reals only; got nan",
+      "inf": "CodecError: BZT-R encodes finite reals only; got inf",
+      "-inf": "CodecError: BZT-R encodes finite reals only; got -inf",
+      "finite_roundtrip_err": 0.0
     },
     "severity": "High",
     "fix": "raise a typed CodecError (or map to a NaR code) instead of leaking ValueError/OverflowError"

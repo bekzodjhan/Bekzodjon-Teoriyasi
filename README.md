@@ -466,12 +466,11 @@ and fixed (missing checksum, non-monotone key, takum carry across zero); one is 
 
 ## Litsenziya
 
-Ikki litsenziya, chunki bu repoda ikki narsa bor:
+Bitta litsenziya: **MIT**, [`LICENSE`](LICENSE) ga qarang.
 
-- **Kod** (`impl/`, `codecs/`, `bztx/`, `bench/`, `glyph/`, `hpc/`, `gns/`, `tools/`) —
-  **MIT**, [`LICENSE`](LICENSE) ga qarang. Joylashtiring, fork qiling, mahsulotga qo'shing.
-- **Yozma asar** (`v6-kitob/` dagi kitoblar, `docs/` dagi maqolalar, README'lar) —
-  **CC BY 4.0**, `CITATION.cff` da e'lon qilinganidek. Iqtibos bilan foydalaning.
+U kodga ham, yozma matnga ham (`v6-kitob/` dagi kitoblar, `docs/` dagi maqolalar,
+README'lar), rasmlarga ham tegishli — `CITATION.cff` ham shuni e'lon qiladi. Joylashtiring,
+fork qiling, mahsulotga qo'shing; iqtibos ixtiyoriy, lekin manbani ko'rsatish odat.
 
 `data/` dagi o'lchov ma'lumotlari NASA SPDF (OMNI2), JPL Horizons va SatNOGS TLE laridan
 o'z shartlari bilan olingan; manba jadvali — [`bztx/README.uz.md`](bztx/README.uz.md).

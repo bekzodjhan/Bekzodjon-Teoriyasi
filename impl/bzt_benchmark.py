@@ -21,7 +21,6 @@ import argparse
 import random
 import struct
 import time
-import hashlib
 import platform
 import sys
 

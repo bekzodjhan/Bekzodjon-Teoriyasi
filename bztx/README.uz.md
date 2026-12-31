@@ -39,36 +39,55 @@ hajmga bo'linadi, bunda har bir tiklangan qiymat `talab × oraliq` ichida qolish
 
 ### 2.1 Diapazon — 30 haqiqiy kanal, olti talab
 
-Barcha 30 kanal medianasi (beshta obyektning X, Y, Z, VX, VY, VZ):
+Barcha 30 kanal medianasi (beshta obyektning X, Y, Z, VX, VY, VZ).
 
-| Ruxsat etilgan xato | BZT-2L | ZFP | Ustunlik |
-|---|---|---|---|
-| 1 % | **19.37×** | 7.31× | 2.65× |
-| 0.1 % | **10.77×** | 5.78× | 1.86× |
-| 0.01 % | **6.50×** | 4.67× | 1.39× |
-| 10⁻⁵ | **4.97×** | 3.78× | 1.32× |
-| 10⁻⁶ | **4.01×** | 3.16× | 1.27× |
-| 10⁻⁷ | **3.20×** | 2.72× | 1.18× |
+**Raqamdan oldin protokolni o'qing.** BZT-2L — transformatsiya: quyidagi barcha nisbatlar
+uning chiqishini LZMA-6 dan o'tkazadi. ZFP — to'liq kodek, shuning uchun adolatli taqqoslash
+ZFP ga ham xuddi shu backendni beradi. *E'lon qilingan ustunlik* — o'ralgan BZT ni **xom**
+ZFP bilan taqqoslagan tarixiy raqam; *simmetrik ustunlik* — iqtibos qilinadigan raqam.
+Ikkalasini `python3 -m bztx.backend_envelope` o'lchaydi, jadvalni
+`python3 -m bztx.render_tables` yozadi.
 
-**Kesishish yo'q**: har bir talabda ikki qatlamli sxema kichikroq. Talab qat'iylashgan
-sari ustunlik torayadi, chunki 10⁻⁷ da ikkala kodek ham o'z formatining tubiga yaqin.
+<!-- table:envelope begin -->
+| Allowed error | BZT-2L | ZFP (raw) | published lead | ZFP + LZMA-6 | symmetric lead | per channel: wins, median (worst) |
+|---|---|---|---|---|---|---|
+| 1 % | **19.37×** | 7.31× | 2.65× | 12.55× | **1.54×** | 30/30, 1.47× (1.04×) |
+| 0.1 % | **10.77×** | 5.78× | 1.86× | 8.31× | **1.30×** | 30/30, 1.26× (1.10×) |
+| 0.01 % | **6.50×** | 4.67× | 1.39× | 5.96× | **1.09×** | 27/30, 1.07× (0.89×) |
+| 10⁻⁵ | **4.97×** | 3.78× | 1.32× | 4.42× | **1.12×** | 25/30, 1.08× (0.95×) |
+| 10⁻⁶ | **4.01×** | 3.16× | 1.27× | 3.51× | **1.14×** | 28/30, 1.08× (0.97×) |
+| 10⁻⁷ | **3.20×** | 2.72× | 1.18× | 2.95× | **1.09×** | 25/30, 1.04× (0.94×) |
+<!-- table:envelope end -->
+
+**Ikkala protokolda ham kesishish yo'q**: har bir talabda ikki qatlamli sxema kichikroq.
+Talab qat'iylashgan sari ustunlik torayadi, chunki 10⁻⁷ da ikkala kodek ham o'z formatining
+tubiga yaqin. 1 % da 2.65× — xom ZFP ga qarshi; ZFP ga ham entropiya bosqichi berilganda
+**1.54×** qoladi.
+
+Oxirgi ustun — taqrizchi so'raydigan raqam. Nisbatlar medianasi medianalar nisbati emas: 1 % da
+BZT-2L **30 kanalning 30 tasida** kichikroq, kanal bo'yicha mediana **1.47×**, **eng yomon kanal
+ham 1.04× bilan yutadi** (belgi testi p = 2 × 10⁻⁹). 0.1 % da ham 30/30. 0.01 % va undan pastda
+30 dan 25–28 tasida yutadi, eng yomon kanal 11 % gacha yutqazadi — da'vo shu yerda tugaydi va
+bu izohda emas, shu yerda yozilgan.
 
 ### 2.2 Obyekt konteyneri — v2.0 da **kodda**
 
 Bitta obyektning olti kanali umumiy tuzilishga ega, shuning uchun ular **birga**, bitta
-faylga siqiladi (`bztx/container.py`). Chiqarilgan yo'l bo'yicha o'lchandi (LZMA-6 va
-brotli-11 dan yaxshisi; qavsda ZFP ning 6×N chaqiruvi, har bir kanal o'z oralig'iga
-normallangan):
+faylga siqiladi (`bztx/container.py`). Chiqarilgan yo'l bo'yicha o'lchandi, har bir kodek uchun eng yaxshi backend bilan; qavsda
+ZFP ning 6×N chaqiruvi (har bir kanal o'z oralig'iga normallangan) **o'sha backendda**
+o'ralgan — ya'ni yuqoridagi simmetrik protokol:
 
-| Obyekt | 1 % | 0.1 % | 0.01 % | Ustunlik 1 % da |
+<!-- table:container begin -->
+| Object | 1 % BZT (ZFP) | 0.1 % BZT (ZFP) | 0.01 % BZT (ZFP) | lead at 1 % / 0.1 % / 0.01 % |
 |---|---|---|---|---|
-| ISS | **29.20** (6.69) | 13.70 (5.14) | 7.48 (3.78) | 4.36× |
-| GOES-16 | **21.15** (6.91) | 11.83 (5.28) | 7.20 (3.97) | 3.06× |
-| Parker | **31.13** (7.60) | 15.91 (5.91) | 9.24 (4.41) | 4.10× |
-| Oy | **16.48** (8.11) | 9.56 (6.02) | 6.24 (4.42) | 2.03× |
-| Voyager 1 | **36.72** (3.61) | 19.35 (3.11) | 12.59 (2.62) | 10.17× |
+| ISS | 29.19 (13.04) | 13.70 (8.71) | 7.48 (5.59) | 2.24× | 1.57× | 1.34× |
+| GOES16 | 20.97 (11.42) | 11.83 (7.90) | 7.19 (5.57) | 1.84× | 1.50× | 1.29× |
+| Parker | 31.10 (17.62) | 15.85 (10.94) | 9.21 (7.13) | 1.77× | 1.45× | 1.29× |
+| Moon | 16.50 (12.00) | 9.57 (8.19) | 6.24 (5.69) | 1.37× | 1.17× | 1.10× |
+| Voyager1 | 36.72 (15.37) | 19.33 (8.94) | 12.55 (6.15) | 2.39× | 2.16× | 2.04× |
+<!-- table:container end -->
 
-Bu raqamlar sof tajribadan 0.1–6 % past, chunki **konteynerning o'z JSON sarlavhasi ham
+Bu raqamlar sof tajribadan ±2 % ichida, chunki **konteynerning o'z JSON sarlavhasi ham
 siqilgan oqim ichida** — o'z-o'zini tavsiflovchi faylning halol narxi. Format o'zini
 tekshiradi: inkod har bir kanalni qayta o'qib, chegara buzilsa xato ko'taradi; dekod
 notanish magic, noma'lum versiya, kesilgan payload yoki kanal soni mos kelmasa rad etadi.
@@ -175,10 +194,10 @@ To'liq yozuv, xatolar bilan: [`../docs/en/BZT_X_AUDIT.md`](../docs/en/BZT_X_AUDI
 
 | Yo'nalish | Holat |
 |---|---|
-| ZFP ga qarshi diapazon, 30 kanal | **bajarildi** — 1.18–2.65× |
+| ZFP ga qarshi diapazon, 30 kanal | **bajarildi** — 1 % da simmetrik 1.54× (xom ZFP ga qarshi 2.65×), 1 % dan qattiqroqda 1.09–1.30× |
 | O'n yillik OMNI2 | **bajarildi** — 1.38–2.05× |
 | Bir yil / o'n yil Horizons qatorlari | **bajarildi** |
-| Obyekt konteyneri | **kodda** — `bztx/container.py` + CLI, 2.03–10.17× |
+| Obyekt konteyneri | **kodda** — `bztx/container.py` + CLI, simmetrik 1.37–2.39× |
 | `float32` bilan taqqoslash | **bajarildi** — uning hajmining 0.69× i |
 | C kernel | bayt-bayt bir xil; faqat bir kanalli |
 | Real slew orientatsiyasi | **yopildi** — ochiq o'quvchi yo'q (quyida) |

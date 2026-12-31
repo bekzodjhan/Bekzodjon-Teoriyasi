@@ -4,13 +4,16 @@ import math
 import numpy as np
 import pytest
 
-from bztx.bzt_float import (decode_lossless, decode_lossy, encode_lossless,
-                            encode_lossy)
-from bztx.formats import (FORMATS, linear_takum_decode, linear_takum_encode,
-                          takum_decode, takum_encode)
+from bztx.bzt_float import decode_lossless, decode_lossy, encode_lossless, encode_lossy
+from bztx.formats import (
+    FORMATS,
+    linear_takum_decode,
+    linear_takum_encode,
+    takum_decode,
+    takum_encode,
+)
 from bztx.mathcheck import CHECKS
-from bztx.vector import bzt16_decode, bzt16_encode, bzt16_encode_block
-
+from bztx.vector import bzt16_decode, bzt16_encode_block
 
 # ------------------------------------------------------------------ takum
 
@@ -28,7 +31,7 @@ def test_takum_roundtrip_and_monotonicity():
     r = FORMATS["takum32"][0](g)
     assert np.max(np.abs(r - g) / g) < 2 ** -22
     codes = [takum_encode(v) for v in g]
-    assert all(a < b for a, b in zip(codes, codes[1:]))
+    assert all(a < b for a, b in zip(codes, codes[1:], strict=False))
 
 
 def test_takum_special_values():

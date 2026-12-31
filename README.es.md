@@ -26,7 +26,7 @@ de este repositorio.
 
 ## 1. El problema
 
-Los sistemas grandes guardan números como texto. Un identificador de pedido de 14 dígitos,
+Los sistemas grandes guardan números como texto. Un identificador de pedido de 13 dígitos,
 una marca de tiempo, un precio o un identificador de transacción ocupa **13,89 bytes** en
 JSON. Con 10¹² registros son **13,89 TB** de carga útil, y la mayor parte de esos bytes no
 transporta información.
@@ -64,7 +64,7 @@ porque es donde debe empezar una revisión.
 
 | Clase | Ejemplo | Estado |
 |---|---|---|
-| **Demostrado** | cota inferior de 44 bits para un número aleatorio de 14 dígitos (Shannon); garantía de BZT-R32 `\|d̂ − d\| ≤ 2⁻²⁴·d`; cruce de fixed32 y BZT-R32 en `d ≈ 0,002` | con demostraciones en el libro |
+| **Demostrado** | cota inferior de 44 bits para un número aleatorio de 13 dígitos (Shannon); garantía de BZT-R32 `\|d̂ − d\| ≤ 2⁻²⁴·d`; cruce de fixed32 y BZT-R32 en `d ≈ 0,002` | con demostraciones en el libro |
 | **Medido aquí** | 13,89 → 5,50 B (2,53×); IDs secuenciales 11,0×; baja cardinalidad 8,71×; BZT-30 3,75 B/valor; núcleo C 95,2 M escrituras/s y 84,6 M lecturas/s | registros en `experiments/` |
 | **Hipótesis** | «10× sobre datos arbitrarios»; mejoras de precisión de Neuro-BZT para pesos neuronales | **no se afirma como resultado** |
 | **Refutado** | las afirmaciones de 10×/1000× del antiguo «paquete BZT 1.0» | refutado en `docs/15` |
@@ -75,7 +75,7 @@ corregida), una línea base inconsistente en la primera auditoría y un prototip
 
 ## 4. Resultados medidos
 
-### Frente a algoritmos existentes (números aleatorios de 14 dígitos)
+### Frente a algoritmos existentes (números aleatorios de 13 dígitos)
 
 | Método | bytes/registro | Ahorro | Lectura |
 |---|---|---|---|
@@ -151,7 +151,7 @@ creo que merece una prueba independiente:
 
 ## 7. Límites honestos
 
-- **El 2,5× es un límite físico.** Un número aleatorio de 14 dígitos transporta 43,2 bits;
+- **El 2,5× es un límite físico.** Un número aleatorio de 13 dígitos transporta 43,2 bits;
   ningún algoritmo puede superarlo. Yo estoy en 44 bits.
 - **El 10× exige estructura.** Es real para IDs secuenciales, marcas de tiempo y columnas de
   baja cardinalidad, e imposible para datos aleatorios. Cualquier afirmación de «10× en todo»

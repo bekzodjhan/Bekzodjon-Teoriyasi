@@ -47,8 +47,12 @@ def _rd(x, tol):
         import zfpy
         zb = zfpy.compress_numpy(x, tolerance=tol * span)
         row["zfp"] = {"ratio": x.nbytes / len(zb)}
+        # Symmetric protocol: BZT-2L is always wrapped, so ZFP gets the same backend. The raw
+        # column stays for continuity, but only this one is a codec comparison.
+        row["zfp_wrapped"] = {"ratio": x.nbytes / len(z(zb))}
     except Exception:                                 # noqa: BLE001
         row["zfp"] = None
+        row["zfp_wrapped"] = None
     return row
 
 
@@ -65,7 +69,10 @@ def run(force: bool = False):
         line = f"  {name:<14} n={info['points']:<6}"
         for t in ("1e-02", "1e-04", "1e-06"):
             r = entry["rows"]["X"][t]
-            line += f"  X {t}: {r['bzt2l']['ratio']:5.2f} (zfp {r['zfp']['ratio']:4.2f})"
+            zfp = r.get("zfp")
+            line += (f"  X {t}: {r['bzt2l']['ratio']:5.2f} "
+                     f"(zfp {zfp['ratio']:4.2f})" if zfp
+                     else f"  X {t}: {r['bzt2l']['ratio']:5.2f} (zfp   --)")
         print(line, flush=True)
     OUT.mkdir(exist_ok=True)
     (OUT / "orbital_long.json").write_text(json.dumps(res, indent=1), encoding="utf-8")

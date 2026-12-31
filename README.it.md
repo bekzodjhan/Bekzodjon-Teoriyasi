@@ -26,7 +26,7 @@ questo repository.
 
 ## 1. Il problema
 
-I sistemi grandi memorizzano i numeri come testo. Un identificatore d'ordine di 14 cifre,
+I sistemi grandi memorizzano i numeri come testo. Un identificatore d'ordine di 13 cifre,
 un timestamp, un prezzo o un identificatore di transazione occupa **13,89 byte** in JSON.
 Con 10¹² record sono **13,89 TB** di payload, e la maggior parte di quei byte non trasporta
 informazione.
@@ -64,7 +64,7 @@ perché è da qui che deve partire una revisione.
 
 | Classe | Esempio | Stato |
 |---|---|---|
-| **Dimostrato** | limite inferiore di 44 bit per un numero casuale di 14 cifre (Shannon); garanzia BZT-R32 `\|d̂ − d\| ≤ 2⁻²⁴·d`; incrocio tra fixed32 e BZT-R32 in `d ≈ 0,002` | con dimostrazioni nel libro |
+| **Dimostrato** | limite inferiore di 44 bit per un numero casuale di 13 cifre (Shannon); garanzia BZT-R32 `\|d̂ − d\| ≤ 2⁻²⁴·d`; incrocio tra fixed32 e BZT-R32 in `d ≈ 0,002` | con dimostrazioni nel libro |
 | **Misurato qui** | 13,89 → 5,50 B (2,53×); ID sequenziali 11,0×; bassa cardinalità 8,71×; BZT-30 3,75 B/valore; nucleo C 95,2 M scritture/s, 84,6 M letture/s | registri in `experiments/` |
 | **Ipotesi** | «10× su dati arbitrari»; guadagni di precisione di Neuro-BZT per pesi neurali | **non rivendicato come risultato** |
 | **Confutato** | le affermazioni 10×/1000× del vecchio «pacchetto BZT 1.0» | confutato in `docs/15` |
@@ -75,7 +75,7 @@ del nucleo C.
 
 ## 4. Risultati misurati
 
-### Rispetto agli algoritmi esistenti (numeri casuali di 14 cifre)
+### Rispetto agli algoritmi esistenti (numeri casuali di 13 cifre)
 
 | Metodo | byte/record | Risparmio | Lettura |
 |---|---|---|---|
@@ -149,7 +149,7 @@ a mio parere, meritano una verifica indipendente:
 
 ## 7. Limiti onesti
 
-- **Il 2,5× è un limite fisico.** Un numero casuale di 14 cifre porta 43,2 bit; nessun
+- **Il 2,5× è un limite fisico.** Un numero casuale di 13 cifre porta 43,2 bit; nessun
   algoritmo può scendere sotto. Io sono a 44 bit.
 - **Il 10× richiede struttura.** È reale per ID sequenziali, timestamp e colonne a bassa
   cardinalità — impossibile su dati casuali. Qualsiasi affermazione di «10× su tutto» è falsa.

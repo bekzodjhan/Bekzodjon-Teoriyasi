@@ -17,7 +17,7 @@ import zlib
 
 import numpy as np
 
-from bztx.bzt_float import decode_lossy, encode_lossless, encode_lossy, decode_lossless
+from bztx.bzt_float import decode_lossless, decode_lossy, encode_lossless, encode_lossy
 
 OUT = pathlib.Path(__file__).resolve().parent / "results"
 
@@ -62,7 +62,7 @@ def codecs_for(x: np.ndarray):
     out["zlib_raw"] = (lambda a: zlib.compress(a.astype("<f8").tobytes(), 6),
                        lambda b: np.frombuffer(zlib.decompress(b), dtype="<f8"))
     try:
-        from numcodecs import Blosc, LZ4, Zstd
+        from numcodecs import LZ4, Blosc, Zstd
         z = Zstd(level=5)
         out["zstd_raw"] = (lambda a: z.encode(a.astype("<f8").tobytes()),
                            lambda b: np.frombuffer(z.decode(b), dtype="<f8"))

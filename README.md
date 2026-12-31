@@ -31,7 +31,7 @@ o'lchangan joyda yozilgan.
 
 | Yo'nalish | Nima | Holat |
 |---|---|---|
-| [**BZT-2L** — kosmik telemetriya kodeki](bztx/README.uz.md) | ikki qatlamli taxirlik kodeki: ZFP dan 1.18–2.65×, obyekt-konteyner 2.03–10.17×, 10 yillik OMNI2 | **v2.0, yakunlangan** |
+| [**BZT-2L** — kosmik telemetriya kodeki](bztx/README.uz.md) | ikki qatlamli taxirlik kodeki: bir xil entropiya backendida ZFP dan 1.09–1.54× (xom ZFP ga qarshi 2.65× gacha), obyekt-konteyner 1.37–2.39×, 10 yillik OMNI2 | **v2.0, yakunlangan** |
 | [**BZT-R32** — 32-bit format benchmark](bench/README.md) | binary32 / binary64 / posit bilan bir xil savol, bir xil vazifalar | o'lchangan |
 | [**BZT-30 / BZT-L / BZT-QHCP**](codecs/README.md) | uchta kichik, bog'liqliksiz kodek | ishlaydi |
 | [**BZT-30 HPC**](hpc/README.md) | auditdan o'tgan, race-free, bayt-bayt aniq realizatsiya | ishlaydi |
@@ -52,8 +52,9 @@ o'lchangan joyda yozilgan.
 >   [audit — rad etilgan g'oyalar ham](docs/en/BZT_X_AUDIT.md)
 >
 > **v2.0 (yakuniy):** 30 real kosmik kanal, **10 yillik OMNI2** (~87 000 namuna/kanal),
-> bir yillik va o'n yillik Horizons qatorlari. 1 % xatoda ZFP dan **2.65×**;
-> **obyekt-konteyner kodda** (`bztx/container.py`, CLI bilan) — **2.03–10.17×**;
+> bir yillik va o'n yillik Horizons qatorlari. 1 % xatoda, ikkala kodekka ham bir xil
+> backend berilganda ZFP dan **1.54×** (xom ZFP ga qarshi 2.65×);
+> **obyekt-konteyner kodda** (`bztx/container.py`, CLI bilan) — **1.37–2.39×**;
 > `float32` hajmining **0.69×** i. Yo'qotgan 6 g'oya ham raqamlari bilan yozilgan.
 > Real slew bandi **yopilgan** (ochiq o'quvchi yo'q) — da'vo ham, taxmin ham yo'q.
 
@@ -112,7 +113,7 @@ chegara bor — hammasi testlar va benchmark bilan.
 
 ## Natijalar
 
-### Mavjud algoritmlar bilan taqqoslash (14 xonali tasodifiy son)
+### Mavjud algoritmlar bilan taqqoslash (`0 … 10¹³−1` — ko'pi bilan 13 xona)
 
 | Usul | bayt/yozuv | Tejash | O'qish |
 |---|---|---|---|
@@ -126,6 +127,13 @@ chegara bor — hammasi testlar va benchmark bilan.
 
 B-kodek eng kichik **va** eng tez o'qiydigan usul. Chegara: 5.40 bayt
 (43.2 bit) — biz 44 bitdamiz.
+
+Bitta xona ko'proq — faqat shift o'zgaradi, nisbat emas (`python3 impl/bench.py`, 0-bo'lim):
+
+| Poligon | Matnda | B-kodek | Tejash | Chegara |
+|---|---|---|---|---|
+| `0 … 10¹³−1` (≤ 13 xona) | 13.89 B | **5.50 B** (44 bit) | 2.53x | 5.40 B (43.19 bit) |
+| `0 … 10¹⁴−1` (≤ 14 xona) | 14.89 B | **5.88 B** (47 bit) | 2.53x | 5.81 B (46.51 bit) |
 
 ### Struktura bo'lsa — 10x
 
@@ -336,7 +344,7 @@ python3 demo_bzt.py                           # YGÖABT + BZT-30 birgalikda
 
 ## Halol chegara
 
-Tasodifiy 14 xonali sonning eng kichik yo'qotishsiz hajmi — **44 bit = 5.5
+Tasodifiy sonning (10¹³ gacha) eng kichik yo'qotishsiz hajmi — **44 bit = 5.5
 bayt** (Shennon). Undan kichraytirish mumkin emas:
 
 - tasodifiy sonlar uchun **2.5x** — maksimum;
@@ -411,8 +419,10 @@ sparse 20.60x -> 26.83x (+30 %); long smooth series pick 16384, a counter-like r
 Per-block bit width was measured and rejected: on the channel it targets it is 22 % worse.
 
 **Real spacecraft** (JPL Horizons for Parker/Voyager 1/Moon, SatNOGS TLE + SGP4 for ISS and
-GOES-16), 30 channels, median ratio against ZFP: 2.65x at 1 % allowed error, 1.86x at 0.1 %,
-1.39x at 0.01 %, 1.32x at 0.001 %, 1.18x at 1e-7 - no crossover. At float32's own error we
+GOES-16), 30 channels, median ratio against raw ZFP: 2.65x at 1 % allowed error, 1.86x at
+0.1 %, 1.39x at 0.01 %, 1.32x at 0.001 %, 1.27x at 1e-6, 1.18x at 1e-7 - no crossover. Give
+ZFP the same LZMA-6 stage BZT-2L uses and the picture holds at 1.54x / 1.30x / 1.09x / 1.12x
+/ 1.14x / 1.09x; the difference between the two columns is the entropy stage, not the codec. At float32's own error we
 need 0.69x of its bytes. With ground-station gaps (keep 10, drop 30) the ratio falls to 11.03x
 at 1 % against ZFP's 6.99x, and LVLH attitude quaternions derived from the same real state
 vectors code at 18-29x at 1 %.
@@ -432,8 +442,8 @@ every case 0.8-39 % worse, because the exponent is the largest part of it, not a
 Backends and containers: brotli-11 beats the published LZMA-6 envelope by 4 % (20.09x vs
 19.37x at 1 % error) and zlib-9 is 3-20x faster for 8 % less, so the published numbers are
 conservative. Putting all six channels of one object in a single compressed container is
-worth +22-67 % for both codecs - ISS 29.16x, Voyager 41.40x - and leaves us 1.44-4.36x
-ahead of ZFP with the same container advantage.
+worth +18-64 % for both codecs - ISS 29.20x, Voyager 36.72x - and leaves us 1.37-2.39x
+ahead of ZFP with the same container advantage and the same entropy backend on both.
 
 Bit accounting (`bztx/bitacct.py`) on those streams found two real defects in the tapered
 hull code: block extremes decoded to half the block range (`frexp(0)`) and the mantissa
@@ -453,3 +463,15 @@ stochastic rounding reaches the same order), the drift claim (bit-identical to f
 and BZT-FY does not beat ZFP or int8 where the boundary is irrelevant. Three defects were found
 and fixed (missing checksum, non-monotone key, takum carry across zero); one is open (NaN/Inf in
 `bzt3/ring.py`). See `docs/en/BZT_X_AUDIT.md`.
+
+## Litsenziya
+
+Ikki litsenziya, chunki bu repoda ikki narsa bor:
+
+- **Kod** (`impl/`, `codecs/`, `bztx/`, `bench/`, `glyph/`, `hpc/`, `gns/`, `tools/`) —
+  **MIT**, [`LICENSE`](LICENSE) ga qarang. Joylashtiring, fork qiling, mahsulotga qo'shing.
+- **Yozma asar** (`v6-kitob/` dagi kitoblar, `docs/` dagi maqolalar, README'lar) —
+  **CC BY 4.0**, `CITATION.cff` da e'lon qilinganidek. Iqtibos bilan foydalaning.
+
+`data/` dagi o'lchov ma'lumotlari NASA SPDF (OMNI2), JPL Horizons va SatNOGS TLE laridan
+o'z shartlari bilan olingan; manba jadvali — [`bztx/README.uz.md`](bztx/README.uz.md).

@@ -5,7 +5,6 @@ Run:  python3 -m pytest bench/test_formats.py -q
 from __future__ import annotations
 
 import json
-import math
 
 import numpy as np
 import pytest

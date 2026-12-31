@@ -26,7 +26,7 @@ pengukuran di repositori ini.
 
 ## 1. Masalah
 
-Sistem besar menyimpan bilangan sebagai teks. ID pesanan 14 digit, cap waktu, harga, atau ID
+Sistem besar menyimpan bilangan sebagai teks. ID pesanan 13 digit, cap waktu, harga, atau ID
 transaksi memakan **13,89 byte** dalam JSON. Pada 10¹² catatan itu menjadi **13,89 TB**
 muatan, dan sebagian besar byte-nya tidak membawa informasi apa pun.
 
@@ -63,7 +63,7 @@ sebuah tinjauan seharusnya dimulai.
 
 | Kelas | Contoh | Status |
 |---|---|---|
-| **Terbukti** | batas bawah 44 bit untuk bilangan acak 14 digit (Shannon); jaminan BZT-R32 `\|d̂ − d\| ≤ 2⁻²⁴·d`; perpotongan fixed32 dan BZT-R32 pada `d ≈ 0,002` | dengan pembuktian di buku |
+| **Terbukti** | batas bawah 44 bit untuk bilangan acak 13 digit (Shannon); jaminan BZT-R32 `\|d̂ − d\| ≤ 2⁻²⁴·d`; perpotongan fixed32 dan BZT-R32 pada `d ≈ 0,002` | dengan pembuktian di buku |
 | **Terukur di sini** | 13,89 → 5,50 B (2,53×); ID berurutan 11,0×; kardinalitas rendah 8,71×; BZT-30 3,75 B/nilai; inti C 95,2 juta tulis/dtk, 84,6 juta baca/dtk | catatan di `experiments/` |
 | **Hipotesis** | «10× pada data sembarang»; kenaikan akurasi Neuro-BZT untuk bobot neural | **tidak diklaim sebagai hasil** |
 | **Terbantah** | klaim 10×/1000× dari «paket BZT 1.0» sebelumnya | terbantah di `docs/15` |
@@ -74,7 +74,7 @@ diperbaiki), garis dasar yang tidak konsisten pada audit pertama, dan prototipe 
 
 ## 4. Hasil terukur
 
-### Dibandingkan algoritma yang ada (bilangan acak 14 digit)
+### Dibandingkan algoritma yang ada (bilangan acak 13 digit)
 
 | Metode | byte/catatan | Penghematan | Baca |
 |---|---|---|---|
@@ -149,7 +149,7 @@ saya layak diuji secara independen:
 
 ## 7. Batas yang jujur
 
-- **2,5× adalah batas fisik.** Bilangan acak 14 digit membawa 43,2 bit; tidak ada algoritma
+- **2,5× adalah batas fisik.** Bilangan acak 13 digit membawa 43,2 bit; tidak ada algoritma
   yang bisa melampaui itu. Saya di 44 bit.
 - **10× menuntut struktur.** Nyata untuk ID berurutan, cap waktu, dan kolom berkardinalitas
   rendah — mustahil untuk data acak. Klaim «10× untuk segalanya» adalah salah.

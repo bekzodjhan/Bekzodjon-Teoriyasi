@@ -26,7 +26,7 @@ français ; tous les chiffres proviennent du code et des journaux de mesure de c
 ## 1. Le problème
 
 Les grands systèmes stockent les nombres sous forme de texte. Un identifiant de commande de
-14 chiffres, un horodatage, un prix ou un identifiant de transaction occupe **13,89 octets**
+13 chiffres, un horodatage, un prix ou un identifiant de transaction occupe **13,89 octets**
 en JSON. Pour 10¹² enregistrements, cela fait **13,89 To** de charge utile, dont la majorité
 des octets ne transporte aucune information.
 
@@ -63,7 +63,7 @@ cette page, car c'est là que doit commencer une évaluation.
 
 | Catégorie | Exemple | Statut |
 |---|---|---|
-| **Démontré** | borne inférieure de 44 bits pour un nombre aléatoire de 14 chiffres (Shannon) ; garantie BZT-R32 `\|d̂ − d\| ≤ 2⁻²⁴·d` ; croisement de fixed32 et BZT-R32 en `d ≈ 0,002` | démonstrations dans le livre |
+| **Démontré** | borne inférieure de 44 bits pour un nombre aléatoire de 13 chiffres (Shannon) ; garantie BZT-R32 `\|d̂ − d\| ≤ 2⁻²⁴·d` ; croisement de fixed32 et BZT-R32 en `d ≈ 0,002` | démonstrations dans le livre |
 | **Mesuré ici** | 13,89 → 5,50 o (2,53×) ; identifiants séquentiels 11,0× ; faible cardinalité 8,71× ; BZT-30 3,75 o/valeur ; noyau C 95,2 M écritures/s, 84,6 M lectures/s | journaux dans `experiments/` |
 | **Hypothèse** | « 10× sur des données quelconques » ; gains de précision de Neuro-BZT pour les poids de réseaux | **non revendiqué comme résultat** |
 | **Réfuté** | les affirmations 10×/1000× de l'ancien « paquet BZT 1.0 » | réfuté dans `docs/15` |
@@ -74,7 +74,7 @@ lent que le noyau C.
 
 ## 4. Résultats mesurés
 
-### Face aux algorithmes existants (nombres aléatoires de 14 chiffres)
+### Face aux algorithmes existants (nombres aléatoires de 13 chiffres)
 
 | Méthode | octets/enregistrement | Gain | Lecture |
 |---|---|---|---|
@@ -150,7 +150,7 @@ méritent, à mon avis, un test indépendant :
 
 ## 7. Limites honnêtes
 
-- **Le 2,5× est une limite physique.** Un nombre aléatoire de 14 chiffres porte 43,2 bits ;
+- **Le 2,5× est une limite physique.** Un nombre aléatoire de 13 chiffres porte 43,2 bits ;
   aucun algorithme ne peut descendre en dessous. Je suis à 44 bits.
 - **Le 10× exige de la structure.** C'est réel pour les identifiants séquentiels, les
   horodatages et les colonnes à faible cardinalité — impossible sur des données aléatoires.

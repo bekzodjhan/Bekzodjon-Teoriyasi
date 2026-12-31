@@ -6,7 +6,11 @@ rests on, and joins the inventory with the measured verdicts from the other
 bztx modules. The component table is written as JSON so the report and the
 README are generated from the same numbers.
 
-    python3 -m bztx.audit      # -> bztx/results/audit.json
+    python3 -m bztx.audit               # -> bztx/results/audit.json
+    python3 -m bztx.audit --no-write    # print only; the file is a census, not a measurement
+
+`audit.json` counts files and lines, so it goes stale the moment anything is added.
+CI runs the module with `--no-write` and the file is refreshed deliberately.
 """
 from __future__ import annotations
 
@@ -33,7 +37,8 @@ def inventory():
         if not p.is_file():
             continue
         rel = p.relative_to(ROOT).as_posix()
-        if any(part in SKIP or part.startswith(".git") for part in p.parts) or "/bztx/results" in rel:
+        skipped = any(part in SKIP or part.startswith(".git") for part in p.parts)
+        if skipped or "/bztx/results" in rel:
             continue
         ext = p.suffix.lower()
         kind = CODE_EXT.get(ext)
@@ -95,11 +100,13 @@ def components():
                 "nucleus width not in the bit count (M7)",
          "severity": "High"},
         {"component": "BZT-R32 (bench/formats.py)", "math": "1 hull bit + binary32 of d",
-         "code": "present", "test": f"M11/M12 {verdicts.get('M11', '?')}/{verdicts.get('M12', '?')}",
+         "code": "present",
+         "test": f"M11/M12 {verdicts.get('M11', '?')}/{verdicts.get('M12', '?')}",
          "gap": "domain [0,1] only; needs a block range outside it", "severity": "Medium"},
         {"component": "BZT-Float (bztx/bzt_float.py)", "math": "Gorilla XOR / block range + hull",
-         "code": "present", "test": f"fuzz {fuzz.get('lossless', {}).get('mutated', {}).get('accepted', '?')}"
-                                     f" accepted of {fuzz.get('lossless', {}).get('mutated', {}).get('n', '?')}",
+         "code": "present",
+         "test": (f"fuzz {fuzz.get('lossless', {}).get('mutated', {}).get('accepted', '?')}"
+                  f" accepted of {fuzz.get('lossless', {}).get('mutated', {}).get('n', '?')}"),
          "gap": "lossy rate is fixed at ~2x; no variable-rate knob", "severity": "Medium"},
         {"component": "takum (bztx/formats.py)", "math": "Hunhold 2408.10594 Def. 1-2",
          "code": "present", "test": "roundtrip 2^-23 / 2^-48, monotone",
@@ -110,15 +117,16 @@ def components():
     ]
 
 
-def run():
+def run(write: bool = True):
     counts, loc, files = inventory()
     res = {"files_by_kind": counts, "lines_by_kind": loc,
            "total_files": len(files), "total_lines": sum(loc.values()),
            "tests": test_inventory(files), "key_hashes": hashes(),
            "components": components(),
            "largest": sorted(files, key=lambda f: -f["lines"])[:10]}
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "audit.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+    if write:
+        OUT.mkdir(parents=True, exist_ok=True)
+        (OUT / "audit.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(f"files: {len(files)}, lines: {sum(loc.values())}")
     for k in sorted(counts):
         print(f"  {k:<12} {counts[k]:>4} files {loc[k]:>7} lines")
@@ -128,4 +136,5 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    import sys
+    run(write="--no-write" not in sys.argv[1:])

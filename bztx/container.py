@@ -1,7 +1,7 @@
 """One object, one compressed container: the six-channel wrapper.
 
 §6.15 measured that concatenating the channels of one object and compressing once is
-worth 22-67 % over per-channel files, because the channels share structure (X and Y are
+worth 18-64 % over per-channel files, because the channels share structure (X and Y are
 the same sinusoid a quarter period apart) and the backend can only exploit that if it
 sees them together. This module is that measurement made into a file format.
 
@@ -24,10 +24,10 @@ from __future__ import annotations
 import argparse
 import json
 import lzma
-import zlib
 import pathlib
 import struct
 import sys
+import zlib
 
 import numpy as np
 
@@ -164,10 +164,15 @@ def bench(targets=("ISS", "GOES16", "Parker", "Moon", "Voyager1"),
                               "worst_err": worst}
             try:
                 import zfpy
-                row["zfp_6xN_normalised"] = {"bytes": len(zfpy.compress_numpy(norm, tolerance=tol)),
-                                             "ratio": raw / len(zfpy.compress_numpy(norm, tolerance=tol))}
             except ImportError:
                 pass
+            else:
+                z = zfpy.compress_numpy(norm, tolerance=tol)
+                post = {bn: len(backends()[bn](z)) for bn in backends_used}
+                row["zfp_6xN_normalised"] = {
+                    "bytes": len(z), "ratio": raw / len(z),
+                    "post": post,
+                    "ratio_post": {bn: raw / n for bn, n in post.items()}}
             entry[f"{tol:.0e}"] = row
         out["targets"][name] = entry
     res = pathlib.Path(__file__).resolve().parent / "results" / "container.json"

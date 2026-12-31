@@ -23,7 +23,7 @@ import numpy as np
 
 from bench.formats import bzt32_decode, bzt32_encode, f32_roundtrip
 from bztx.rate_distortion import _zfp
-from bztx.twolayer import decode, encode, encode_best
+from bztx.twolayer import decode, encode_best
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -124,7 +124,8 @@ def rd_compare(x, targets=(1e-2, 1e-3, 1e-4, 1e-5)):
 
 
 def run(channels=("Bz_GSM", "V_sw", "N_p", "P_dyn"), path=None):
-    res = {"source": "NASA/GSFC SPDF OMNI2 hourly, 2024", "file": str(path or SAMPLE), "channels": {}}
+    res = {"source": "NASA/GSFC SPDF OMNI2 hourly, 2024",
+           "file": str(path or SAMPLE), "channels": {}}
     for ch in channels:
         x = load(path, ch)
         if x.size < 100:

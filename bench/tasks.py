@@ -10,8 +10,7 @@ import math
 
 import numpy as np
 
-from .formats import (FORMATS, bzt32_encode, bzt32_decode, f32_roundtrip,
-                      posit_encode, posit_decode)
+from .formats import (FORMATS, bzt32_encode, bzt32_decode, posit_encode, posit_decode)
 
 # --------------------------------------------------------------- helpers
 

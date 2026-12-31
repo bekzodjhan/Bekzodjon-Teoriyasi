@@ -12,7 +12,6 @@ import math
 import random
 from collections import Counter
 
-import bcodec as bc
 
 TOP = 1 << 32
 HALF = TOP >> 1

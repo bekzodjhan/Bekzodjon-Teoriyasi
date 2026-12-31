@@ -89,7 +89,7 @@ def _unused_2l(x, target, wraps=("none", "zstd", "lzma")):
                 if wrap == "none":
                     b = blob
                 elif wrap == "zstd":
-                    import zstandard as zstd_mod   # optional
+                    import zstandard as zstd_mod  # optional
                     b = zstd_mod.ZstdCompressor(level=19).compress(blob)
                 else:
                     b = lzma.compress(blob, preset=6)

@@ -14,7 +14,6 @@ qulaylashtiradi: kichik siljishlar ustida amal bajariladi.
 from __future__ import annotations
 
 import bisect
-import math
 import random
 import time
 from collections import Counter

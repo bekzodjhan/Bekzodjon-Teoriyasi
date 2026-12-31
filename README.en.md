@@ -291,12 +291,11 @@ the logs and this page are language-neutral.
 
 ## Licence
 
-Two licences, because this repository is two things:
+One licence: **MIT**, see [`LICENSE`](LICENSE).
 
-- **Code** (`impl/`, `codecs/`, `bztx/`, `bench/`, `glyph/`, `hpc/`, `gns/`, `tools/`) —
-  **MIT**, see [`LICENSE`](LICENSE). Embed it, fork it, ship it in a product.
-- **The written work** (the books in `v6-kitob/`, the papers in `docs/`, the READMEs) —
-  **CC BY 4.0**, as declared in `CITATION.cff`. Quote it with attribution.
+It covers the code, the written work (the books in `v6-kitob/`, the papers in `docs/`, the
+READMEs) and the figures — `CITATION.cff` declares the same. Embed it, fork it, ship it in a
+product; attribution is not required, but naming the source is good practice.
 
 Measured data in `data/` is redistributed from NASA SPDF (OMNI2), JPL Horizons and SatNOGS
 TLEs under their own terms; the per-source provenance table is in

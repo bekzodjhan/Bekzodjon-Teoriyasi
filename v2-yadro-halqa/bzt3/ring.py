@@ -3,6 +3,11 @@
 Yadro — butun son (0, 1, 2, ...). Har yadro atrofida halqalar:
 halqa j = [1 - 10^-(j+1), 1 - 10^-j) masofada yotgan sonlar.
 Son yadro chegarasiga yaqinlashsa, aniqlik oshadi (halqa qo'shiladi).
+
+Qiymatlar to'plami — chekli haqiqiy sonlar. `nan`, `+inf`, `-inf` kodda
+ifodalanmaydi (kod fazosida NaR uchun joy ajratilmagan), shuning uchun
+`encode` ularni **CodecError** bilan rad etadi — `ValueError`/`OverflowError`
+sizib chiqmaydi (mathcheck M6).
 """
 
 import math
@@ -11,6 +16,10 @@ BODY = 0
 RING = 1
 
 MAX_RING = 15
+
+
+class CodecError(ValueError):
+    """The value or the code is outside the BZT-R value set."""
 
 
 def _ring_index(d):
@@ -23,7 +32,9 @@ def _ring_index(d):
 
 
 def decompose(x):
-    """x -> (yadro, rejim, halqa, mantissa)."""
+    """x -> (yadro, rejim, halqa, mantissa). Chekli bo'lmagan x — CodecError."""
+    if not isinstance(x, (int, float)) or (isinstance(x, float) and not math.isfinite(x)):
+        raise CodecError(f"BZT-R encodes finite reals only; got {x!r}")
     n = math.floor(x)
     f = x - n
     if f >= 1.0:
@@ -46,7 +57,10 @@ def decompose(x):
 
 
 def encode(x, p=6):
-    """Kod: (n, mode, k, m). m — p xonali butun mantissa."""
+    """Kod: (n, mode, k, m). m — p xonali butun mantissa.
+
+    nan/inf — CodecError: kod fazosida ular uchun kod yo'q (NaR kiritilmagan).
+    """
     n, mode, k, y = decompose(x)
     scale = 10 ** p
     m = int(round(y * scale))

@@ -34,9 +34,10 @@ jobs:
         run: ./verify.sh
 
       - name: BZT-X (P0 to'plami)
-        run: |
-          python3 -m bztx.run_all --quick
-          python3 -c "import json;d=json.load(open('bztx/results/mathcheck.json'));print(len(d),'tekshiruv');print([r['id'] for r in d if r['verdict']=='FAIL'])"
+        # run_all exits non-zero when a stage fails; mathcheck exits non-zero when any
+        # verdict is FAIL. A printed list of FAIL ids is not a gate (it exits 0).
+        run: python3 -m bztx.run_all --quick
+
 
       - name: Kodek smoke-test
         run: |

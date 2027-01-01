@@ -37,7 +37,7 @@ marta saqlab, har bir sonni 1–2 baytda yozish mumkin.
 | Uch langar atrofida (90k) | 16.00 | 6.38 | **2.87** | **5.58x** |
 | Tasodifiy 16 xonali (50k) | 16.00 | 6.75 | 8.21 | 1.95x (bit-pack yutadi) |
 
-**Halol:** tasodifiy sonlarda B-yozuv bit-packdan **yomon** (8.21 vs 6.75),
+**Ochiq:** tasodifiy sonlarda B-yozuv bit-packdan **yomon** (8.21 vs 6.75),
 chunki langar yo'q — siljish katta. Nomlash o'zi siqmaydi; **langar jadvali**
 siqadi.
 
@@ -77,7 +77,7 @@ vektorlar `int64` dan 2–4x kam band kenglik oladi.
    tezroq `join`.
 5. **KV-cache indekslari, sparse ID** — xotira bosimi kamayadi.
 
-### Qayerda foyda yo'q (halol)
+### Qayerda foyda yo'q (ochiq)
 
 1. **Model og'irliklari.** Ular `FP16/BF16` va deyarli tasodifiy —
    entropiya ~15 bit/og'irlik. 2.5x kutish xato.

@@ -44,15 +44,27 @@ olindi, o‘n bir savolga yozma javob berildi — [`docs/AUDIT_5_UZ.md`](docs/AU
 
 | Bob | Nima | Asosiy raqam |
 |-----|------|--------------|
-| 6 | qoldiq xatosi | 10⁻⁷ da 3 481× yutuq, 10⁻⁹ da float32 100% xato |
+| 6 | qoldiq xatosi | 10⁻⁷ da 1 024×–167 086 991× yutuq (7 o‘lchangan holat), 10⁻⁹ da float32 100% xato |
 | 7 | besh format | maks. xato 0.20 → 5.9·10⁻⁸ |
 | 8 | tartib | 32-bitli kalitda 0.31% tenglik, 64-bitlida 0.0035% |
 | 9 | siqish | 4 bit + zlib 7.5–100×, tasodifiy baytlarda 1.0003× |
 | 10 | tezlik | pack ≈3.0 Gqiymat/s, sodda variantdan ≈19× tez |
-| 11 | BZT-F | tekis 3.75 MB, blokli 1.26 MB, zlib 1.95 MB |
+| 11 | BZT-F | global→blok: `ketma-ket` 2.50→1.26 MB (2.0×), `vaqt belgilari` 3.38→2.13 MB (1.6×); qolgan 3 to‘plamda blok kattaroq |
 
 Barcha raqamlar [`out/results5.json`](out/results5.json) dan olinadi — kitob
 matniga qo‘lda kiritilgan raqam yo‘q.
+
+> **Tuzatish (2027-01-01).** Ikki qator `results5.json` ga mos kelmasdi.
+>
+> * **6-qator:** «3 481×» daraxtning hech yerida uchramaydi — `results5.json` da yo‘q.
+>   O‘lchangan nisbatlar: grover 1 024×, nevro 15 729 264×, LHC 26 971 180×,
+>   AI 167 086 991×; math/grav/DNA da qoldiq aynan 0. 3 481 na minimum, na maksimum,
+>   na mediana — kuzatib bo‘lmaydigan son edi.
+> * **11-qator:** «tekis 3.75 / blokli 1.26 / zlib 1.95 MB» — bu **uch xil to‘plam**
+>   (`uniform 1e9` global, `ketma-ket` blok, `vaqt belgilari` zlib), bitta qatorga
+>   qo‘shib yozilgan. Hech bir to‘plamda bu uchlik birga uchramaydi. To‘g‘ri
+>   taqqoslama — bir to‘plam ichida global va blok: faqat 2 to‘plamda blok yutadi,
+>   3 tasida blok **kattaroq**.
 
 ## 3. Papka tarkibi
 

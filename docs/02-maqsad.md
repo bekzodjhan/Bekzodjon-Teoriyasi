@@ -28,7 +28,7 @@ shu hisobiga ishlash tezligini oshirish — **kamida 2.5x, struktura bo'lsa
    bo'lmasligi uchun (CryptoPrince qoidasi: mikro-birliklar).
 5. **Portativlik.** Sof Python (Termux/Android da ham ishlaydi), keyin C.
 
-## Maqsad emas (halol ro'yxat)
+## Maqsad emas (ochiq ro'yxat)
 
 - ❌ Tasodifiy 14 xonali sonni 1 baytga sig'dirish — **imkonsiz** (Shennon).
 - ❌ Ma'lumotni «yo'q qilib» qayta tiklash — bu siqish emas, bu yo'qotish.

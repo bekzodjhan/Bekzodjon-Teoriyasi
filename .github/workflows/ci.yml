@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: LICENSE is canonical MIT, and NOTICE covers third-party data
+        run: python3 scripts/check_license.py
 
       - uses: actions/setup-python@v5
         with:
@@ -24,10 +26,23 @@ jobs:
       - name: Python paketlari
         run: |
           python3 -m pip install --upgrade pip
-          python3 -m pip install pillow pytest
+          # Pinned: an unpinned brotli/zfpy moves the published ratios without a diff.
+          python3 -m pip install -r requirements.txt
+
+      - name: Ruff (bztx)
+        run: python3 -m ruff check bztx
 
       - name: Tekshiruv (testlar + belgi + C++ + bayt)
-        run: ./verify.sh
+        # --strict: a missing g++, ruff or numpy fails the job instead of silently
+        # skipping a section. GitHub sets CI=true, which enables strict mode too;
+        # the flag is passed explicitly so the intent survives a local run.
+        run: ./verify.sh --strict
+
+      - name: BZT-X (P0 to'plami)
+        # run_all exits non-zero when a stage fails; mathcheck exits non-zero when any
+        # verdict is FAIL. A printed list of FAIL ids is not a gate (it exits 0).
+        run: python3 -m bztx.run_all --quick
+
 
       - name: Kodek smoke-test
         run: |

@@ -45,7 +45,7 @@ bir xil mashinada solishtirish. Bu — da’vo emas, o‘lchov.
 - zstd-3 — tez, lekin tuzilmani yaxshi ko‘rmaydi.
 - Biz `sequential`/`timestamps` da **4–5x tez** va **10x kichik**.
 
-## 4. Nega yutqazamiz (halol sabab)
+## 4. Nega yutqazamiz (ochiq sabab)
 
 `categorical` (i % 8) va `sparse` (99% nol) — **uzun takrorlanish**.
 zstd buni LZ77 bilan topadi: 20 mln qiymat → **7 KB**. Bizning blok kodekimiz

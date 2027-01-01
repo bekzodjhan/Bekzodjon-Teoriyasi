@@ -11,3 +11,19 @@ hpc/results/*.time
 hpc/results/dump/
 *.bin
 experiments/*/results/dump/
+
+# backtest ma'lumot keshi (qayta yuklab olinadi)
+experiments/.cache/
+
+# bench: CI quick-run natijalari
+bench/results/results_quick.json
+bench/results/results_quick.csv
+
+bztx/native/libbzt2l.so
+bztx/native/bzt2l
+data/omni_cache/
+
+# SPICE kernels are re-downloadable from NAIF; data/spice/MANIFEST.json records their SHA-256
+data/spice/*.bc
+data/spice/*.tf
+data/spice/*.tls

@@ -58,4 +58,4 @@ fi
 PORT=$(sshd -T 2>/dev/null | awk '/^port /{print $2; exit}')
 echo
 echo "TAYYOR. SSH: $USER_NAME@<host> -p ${PORT:-22}"
-echo "Kalitni bekor qilish: sed -i '/openhands-bzt/d' $HOME_DIR/.ssh/authorized_keys"
+echo "Kalitni bekor qilish: sed -i '/bzt-vps/d' $HOME_DIR/.ssh/authorized_keys"

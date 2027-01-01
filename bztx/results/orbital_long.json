@@ -1,0 +1,598 @@
+{
+ "series": {
+  "Parker_long": {
+   "spec": {
+    "command": "-96",
+    "center": "500@10",
+    "start": "2024-01-01",
+    "stop": "2025-01-01",
+    "step": "1 h",
+    "note": "heliocentric, 1 h, 1 year"
+   },
+   "points": 8785,
+   "sha256": "78a18bedea38e86d8837c801eb2836dbb426de2a2bcbe7088318f78cb8676e78",
+   "rows": {
+    "X": {
+     "1e-02": {
+      "bzt2l": {
+       "ratio": 25.68713450292398,
+       "block": 8192,
+       "bits": 10,
+       "residual": false,
+       "max_err": 0.007810566203889349
+      },
+      "zfp": {
+       "ratio": 7.7674624226348365
+      },
+      "zfp_wrapped": {
+       "ratio": 24.539106145251395
+      }
+     },
+     "1e-03": {
+      "bzt2l": {
+       "ratio": 13.546646106399383,
+       "block": 8192,
+       "bits": 13,
+       "residual": false,
+       "max_err": 0.0009764902945691427
+      },
+      "zfp": {
+       "ratio": 5.711963589076723
+      },
+      "zfp_wrapped": {
+       "ratio": 10.203252032520325
+      }
+     },
+     "1e-04": {
+      "bzt2l": {
+       "ratio": 7.805419813416259,
+       "block": 8192,
+       "bits": 17,
+       "residual": false,
+       "max_err": 6.09592656132806e-05
+      },
+      "zfp": {
+       "ratio": 4.740960604425256
+      },
+      "zfp_wrapped": {
+       "ratio": 7.570012925463162
+      }
+     },
+     "1e-05": {
+      "bzt2l": {
+       "ratio": 5.736206333659811,
+       "block": 8192,
+       "bits": 20,
+       "residual": false,
+       "max_err": 7.6285859967413035e-06
+      },
+      "zfp": {
+       "ratio": 4.020594965675057
+      },
+      "zfp_wrapped": {
+       "ratio": 5.640449438202247
+      }
+     },
+     "1e-06": {
+      "bzt2l": {
+       "ratio": 4.500512295081967,
+       "block": 8192,
+       "bits": 23,
+       "residual": false,
+       "max_err": 9.536237166598106e-07
+      },
+      "zfp": {
+       "ratio": 3.1875907111756168
+      },
+      "zfp_wrapped": {
+       "ratio": 4.139962299717248
+      }
+     },
+     "1e-07": {
+      "bzt2l": {
+       "ratio": 3.5034895314057826,
+       "block": 8192,
+       "bits": 27,
+       "residual": false,
+       "max_err": 5.960195721828988e-08
+      },
+      "zfp": {
+       "ratio": 2.7730429292929295
+      },
+      "zfp_wrapped": {
+       "ratio": 3.3415747432483833
+      }
+     }
+    },
+    "VX": {
+     "1e-02": {
+      "bzt2l": {
+       "ratio": 38.19565217391305,
+       "block": 8192,
+       "bits": 10,
+       "residual": false,
+       "max_err": 0.007758312340012383
+      },
+      "zfp": {
+       "ratio": 9.257112750263435
+      },
+      "zfp_wrapped": {
+       "ratio": 21.85323383084577
+      }
+     },
+     "1e-03": {
+      "bzt2l": {
+       "ratio": 19.244249726177436,
+       "block": 8192,
+       "bits": 13,
+       "residual": false,
+       "max_err": 0.0009686986771205789
+      },
+      "zfp": {
+       "ratio": 6.580524344569288
+      },
+      "zfp_wrapped": {
+       "ratio": 10.892746435213887
+      }
+     },
+     "1e-04": {
+      "bzt2l": {
+       "ratio": 10.33529411764706,
+       "block": 8192,
+       "bits": 17,
+       "residual": false,
+       "max_err": 6.0408537749870466e-05
+      },
+      "zfp": {
+       "ratio": 5.314579552329098
+      },
+      "zfp_wrapped": {
+       "ratio": 7.716293368467282
+      }
+     },
+     "1e-05": {
+      "bzt2l": {
+       "ratio": 7.272350993377484,
+       "block": 8192,
+       "bits": 20,
+       "residual": false,
+       "max_err": 7.5576068067503295e-06
+      },
+      "zfp": {
+       "ratio": 4.434628975265018
+      },
+      "zfp_wrapped": {
+       "ratio": 6.017123287671233
+      }
+     },
+     "1e-06": {
+      "bzt2l": {
+       "ratio": 5.499217527386541,
+       "block": 8192,
+       "bits": 23,
+       "residual": false,
+       "max_err": 9.474735470812059e-07
+      },
+      "zfp": {
+       "ratio": 3.555240793201133
+      },
+      "zfp_wrapped": {
+       "ratio": 4.253207455821835
+      }
+     },
+     "1e-07": {
+      "bzt2l": {
+       "ratio": 4.069955987954598,
+       "block": 8192,
+       "bits": 27,
+       "residual": false,
+       "max_err": 5.9277186607299656e-08
+      },
+      "zfp": {
+       "ratio": 3.045060658578856
+      },
+      "zfp_wrapped": {
+       "ratio": 3.4771422917078962
+      }
+     }
+    }
+   }
+  },
+  "Moon_long": {
+   "spec": {
+    "command": "301",
+    "center": "500@399",
+    "start": "2024-01-01",
+    "stop": "2025-01-01",
+    "step": "1 h",
+    "note": "geocentric, 1 h, 1 year"
+   },
+   "points": 8785,
+   "sha256": "c042b11c1a478c3a6348217c2498a4479212167bc12d7902e5ed4e0159ea3fd0",
+   "rows": {
+    "X": {
+     "1e-02": {
+      "bzt2l": {
+       "ratio": 17.83756345177665,
+       "block": 8192,
+       "bits": 10,
+       "residual": false,
+       "max_err": 0.007807036586748289
+      },
+      "zfp": {
+       "ratio": 7.1191247974068075
+      },
+      "zfp_wrapped": {
+       "ratio": 13.111940298507463
+      }
+     },
+     "1e-03": {
+      "bzt2l": {
+       "ratio": 10.07454128440367,
+       "block": 8192,
+       "bits": 13,
+       "residual": false,
+       "max_err": 0.0009753834886743891
+      },
+      "zfp": {
+       "ratio": 5.693454309786131
+      },
+      "zfp_wrapped": {
+       "ratio": 8.214118747078073
+      }
+     },
+     "1e-04": {
+      "bzt2l": {
+       "ratio": 6.16274991231147,
+       "block": 8192,
+       "bits": 17,
+       "residual": false,
+       "max_err": 6.100678912402327e-05
+      },
+      "zfp": {
+       "ratio": 4.60912906610703
+      },
+      "zfp_wrapped": {
+       "ratio": 6.277241872097178
+      }
+     },
+     "1e-05": {
+      "bzt2l": {
+       "ratio": 4.7653919175481425,
+       "block": 8192,
+       "bits": 20,
+       "residual": false,
+       "max_err": 7.625364723875318e-06
+      },
+      "zfp": {
+       "ratio": 3.576954397394137
+      },
+      "zfp_wrapped": {
+       "ratio": 4.311656441717791
+      }
+     },
+     "1e-06": {
+      "bzt2l": {
+       "ratio": 3.8871681415929205,
+       "block": 8192,
+       "bits": 23,
+       "residual": false,
+       "max_err": 9.531132282219004e-07
+      },
+      "zfp": {
+       "ratio": 3.063110181311018
+      },
+      "zfp_wrapped": {
+       "ratio": 3.492347445835818
+      }
+     },
+     "1e-07": {
+      "bzt2l": {
+       "ratio": 3.1191194745251196,
+       "block": 8192,
+       "bits": 27,
+       "residual": false,
+       "max_err": 5.956315285269693e-08
+      },
+      "zfp": {
+       "ratio": 2.6791704788045134
+      },
+      "zfp_wrapped": {
+       "ratio": 3.0126886145404663
+      }
+     }
+    },
+    "VX": {
+     "1e-02": {
+      "bzt2l": {
+       "ratio": 18.397905759162303,
+       "block": 8192,
+       "bits": 10,
+       "residual": false,
+       "max_err": 0.007794367312276319
+      },
+      "zfp": {
+       "ratio": 7.4957337883959045
+      },
+      "zfp_wrapped": {
+       "ratio": 12.871794871794872
+      }
+     },
+     "1e-03": {
+      "bzt2l": {
+       "ratio": 10.26285046728972,
+       "block": 8192,
+       "bits": 13,
+       "residual": false,
+       "max_err": 0.0009743477532420127
+      },
+      "zfp": {
+       "ratio": 5.931802835921674
+      },
+      "zfp_wrapped": {
+       "ratio": 8.434949591934709
+      }
+     },
+     "1e-04": {
+      "bzt2l": {
+       "ratio": 6.302008608321377,
+       "block": 8192,
+       "bits": 17,
+       "residual": false,
+       "max_err": 6.087209469995619e-05
+      },
+      "zfp": {
+       "ratio": 4.461655662772981
+      },
+      "zfp_wrapped": {
+       "ratio": 5.676898222940226
+      }
+     },
+     "1e-05": {
+      "bzt2l": {
+       "ratio": 4.864341085271318,
+       "block": 8192,
+       "bits": 20,
+       "residual": false,
+       "max_err": 7.612410582154705e-06
+      },
+      "zfp": {
+       "ratio": 3.6896262074758504
+      },
+      "zfp_wrapped": {
+       "ratio": 4.308484551250613
+      }
+     },
+     "1e-06": {
+      "bzt2l": {
+       "ratio": 3.9474275443720512,
+       "block": 8192,
+       "bits": 23,
+       "residual": false,
+       "max_err": 9.510269117090107e-07
+      },
+      "zfp": {
+       "ratio": 3.145363408521303
+      },
+      "zfp_wrapped": {
+       "ratio": 3.5245737211634904
+      }
+     },
+     "1e-07": {
+      "bzt2l": {
+       "ratio": 3.1617779377361885,
+       "block": 8192,
+       "bits": 27,
+       "residual": false,
+       "max_err": 5.947199329643411e-08
+      },
+      "zfp": {
+       "ratio": 2.628665469778576
+      },
+      "zfp_wrapped": {
+       "ratio": 2.822943444730077
+      }
+     }
+    }
+   }
+  },
+  "Voyager1_long": {
+   "spec": {
+    "command": "-31",
+    "center": "500@10",
+    "start": "2015-01-01",
+    "stop": "2025-01-01",
+    "step": "1 d",
+    "note": "heliocentric, 1 d, 10 years"
+   },
+   "points": 3654,
+   "sha256": "04c74f1bba0760550d2b1b006fec9292406747c2ddb71e4e6baab336188ec3e7",
+   "rows": {
+    "X": {
+     "1e-02": {
+      "bzt2l": {
+       "ratio": 66.43636363636364,
+       "block": 512,
+       "bits": 8,
+       "residual": false,
+       "max_err": 0.004403747425029699
+      },
+      "zfp": {
+       "ratio": 6.214285714285714
+      },
+      "zfp_wrapped": {
+       "ratio": 18.408060453400505
+      }
+     },
+     "1e-03": {
+      "bzt2l": {
+       "ratio": 52.57553956834533,
+       "block": 512,
+       "bits": 11,
+       "residual": false,
+       "max_err": 0.0005503356927446779
+      },
+      "zfp": {
+       "ratio": 5.04
+      },
+      "zfp_wrapped": {
+       "ratio": 11.90228013029316
+      }
+     },
+     "1e-04": {
+      "bzt2l": {
+       "ratio": 38.0625,
+       "block": 512,
+       "bits": 14,
+       "residual": false,
+       "max_err": 6.868081409788615e-05
+      },
+      "zfp": {
+       "ratio": 4.078125
+      },
+      "zfp_wrapped": {
+       "ratio": 7.978165938864628
+      }
+     },
+     "1e-05": {
+      "bzt2l": {
+       "ratio": 22.34862385321101,
+       "block": 512,
+       "bits": 17,
+       "residual": false,
+       "max_err": 8.552429954836303e-06
+      },
+      "zfp": {
+       "ratio": 3.564878048780488
+      },
+      "zfp_wrapped": {
+       "ratio": 7.93485342019544
+      }
+     },
+     "1e-06": {
+      "bzt2l": {
+       "ratio": 10.653061224489797,
+       "block": 512,
+       "bits": 21,
+       "residual": false,
+       "max_err": 5.375385703851964e-07
+      },
+      "zfp": {
+       "ratio": 3.1691240242844754
+      },
+      "zfp_wrapped": {
+       "ratio": 5.587155963302752
+      }
+     },
+     "1e-07": {
+      "bzt2l": {
+       "ratio": 7.26441351888668,
+       "block": 512,
+       "bits": 24,
+       "residual": false,
+       "max_err": 6.714944165347597e-08
+      },
+      "zfp": {
+       "ratio": 2.8502340093603746
+      },
+      "zfp_wrapped": {
+       "ratio": 4.539130434782609
+      }
+     }
+    },
+    "VX": {
+     "1e-02": {
+      "bzt2l": {
+       "ratio": 26.67153284671533,
+       "block": 2048,
+       "bits": 10,
+       "residual": false,
+       "max_err": 0.007809824755074359
+      },
+      "zfp": {
+       "ratio": 5.429420505200595
+      },
+      "zfp_wrapped": {
+       "ratio": 16.571428571428573
+      }
+     },
+     "1e-03": {
+      "bzt2l": {
+       "ratio": 13.458563535911603,
+       "block": 2048,
+       "bits": 13,
+       "residual": false,
+       "max_err": 0.0009757816075145475
+      },
+      "zfp": {
+       "ratio": 4.550435865504359
+      },
+      "zfp_wrapped": {
+       "ratio": 11.526813880126182
+      }
+     },
+     "1e-04": {
+      "bzt2l": {
+       "ratio": 7.733333333333333,
+       "block": 1024,
+       "bits": 16,
+       "residual": false,
+       "max_err": 8.437254435889928e-05
+      },
+      "zfp": {
+       "ratio": 3.751540041067762
+      },
+      "zfp_wrapped": {
+       "ratio": 7.178781925343811
+      }
+     },
+     "1e-05": {
+      "bzt2l": {
+       "ratio": 5.647604327666151,
+       "block": 2048,
+       "bits": 20,
+       "residual": false,
+       "max_err": 7.622572314341884e-06
+      },
+      "zfp": {
+       "ratio": 3.271262309758281
+      },
+      "zfp_wrapped": {
+       "ratio": 5.157374735356386
+      }
+     },
+     "1e-06": {
+      "bzt2l": {
+       "ratio": 4.464263897373244,
+       "block": 2048,
+       "bits": 23,
+       "residual": false,
+       "max_err": 9.527908609403671e-07
+      },
+      "zfp": {
+       "ratio": 2.8413685847589423
+      },
+      "zfp_wrapped": {
+       "ratio": 3.9652740097666848
+      }
+     },
+     "1e-07": {
+      "bzt2l": {
+       "ratio": 3.5134615384615384,
+       "block": 1024,
+       "bits": 26,
+       "residual": false,
+       "max_err": 8.245268425132018e-08
+      },
+      "zfp": {
+       "ratio": 2.413474240422721
+      },
+      "zfp_wrapped": {
+       "ratio": 3.104502973661852
+      }
+     }
+    }
+   }
+  }
+ }
+}

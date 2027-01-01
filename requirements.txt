@@ -1,0 +1,14 @@
+# The versions the committed numbers in bztx/results/ were produced with (GAPS.md G2).
+# `bztx.backend_envelope` refuses to run when a backend from this list is missing, because a
+# silently dropped column changes every published table.
+numpy==2.5.5
+zfpy==1.0.1.post0
+zstandard==0.26.0
+brotli==1.2.1
+sgp4==2.27
+numcodecs==0.18.0
+matplotlib==3.11.2
+pillow==13.0.0
+reportlab==5.2.0
+pytest==9.2.0
+ruff==0.17.8

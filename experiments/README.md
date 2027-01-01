@@ -65,7 +65,7 @@ python3 -m pip install --upgrade pillow pytest
 ## VPS tayyorlash (bir marta)
 
 ```bash
-sudo bash vps_setup.sh "ssh-ed25519 AAAA... openhands-bzt"
+sudo bash vps_setup.sh "ssh-ed25519 AAAA... bzt-vps"
 ```
 
 Skript: `bzt` foydalanuvchisi, faqat apt uchun sudo, SSH kalit, build-essential,
@@ -73,7 +73,7 @@ python3-venv, venv ichida pillow/pytest/paramiko, repo kloni va `./verify.sh`.
 
 ## VPS ga ulanish (paramiko)
 
-Parol chatga yozilmaydi — OpenHands secrets bo'limida `VPS_HOST`, `VPS_USER`,
+Parol chatga yozilmaydi — muhit o'zgaruvchilari orqali beriladi: `VPS_HOST`, `VPS_USER`,
 `VPS_PASSWORD` (yoki `VPS_KEY`) ni ro'yxatdan o'tkazing.
 
 ```bash

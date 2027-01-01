@@ -2,7 +2,7 @@
 
 ## 5.1. Halqalar — bu oʻlchov daraxti
 
-Kvant oʻlchovi intervalni ketma-ket aniqlashtiradi:
+Oʻxshatish sifatida (bu kvant mexanikasi qonuni emas) intervalni ketma-ket aniqlashtirishni tasavvur qilaylik:
 
 1. birinchi oʻlchov: natija [0, 1) oraliqda, qoʻpol;
 2. ikkinchi oʻlchov: interval 10 barobar torayadi;
@@ -21,7 +21,7 @@ Demak BZT-R — **oʻlchov daraxtining manzil yozuvi**: «qaysi shoxga tushdik»
 
 **Ochiq gap.** Bu kvant mexanikasini oʻzgartirmaydi. Born qoidasi, unitar evolyutsiya, chalkashlik — hammasi oʻz joyida. BZT-R faqat **natijani yozish va uzatish** tilini beradi.
 
-[[FIG:fig_ch5_tree.png|5.1-rasm. Oʻlchov daraxti: har qatlam 3 barobar aniqlashtiradi — bu halqalar ketma-ketligi bilan bir xil.]]
+[[FIG:fig_ch5_tree.png|5.1-rasm. Oʻlchov daraxti: har qatlam 10 barobar aniqlashtiradi — bu halqalar ketma-ketligi bilan bir xil.]]
 
 ## 5.2. Nima uchun 0 … 1 muhim
 
@@ -50,11 +50,11 @@ Bu — kichik, lekin amaliy farq: xatoni topish osonlashadi.
 
 Bu yerda chegarani aniq aytaman [Manba].
 
-Kvant holatini uning von Neumann entropiyasidan ortiq siqib boʻlmaydi:
+Bir xil manbadan olingan juda koʻp nusxa uchun kvant holatlarini von Neumann entropiyasidan ortiq siqib boʻlmaydi (Schumacher, asimptotik chegara):
 
 $$S(ρ) = −Tr(ρ log₂ ρ)$$
 
-Yaʼni *n* kubitli holat uchun minimal hajm *n·S(ρ)* bit. BZT-R bu chegarani **oʻzgartirmaydi** va bunday daʼvo qilmaydi.
+Yaʼni *n* ta nusxa uchun taxminan *n·S(ρ)* **kubit** kerak. BZT-R bu chegarani **oʻzgartirmaydi** va bunday daʼvo qilmaydi.
 
 **Nima qiladi?** Klassik tomonni tartibga soladi:
 

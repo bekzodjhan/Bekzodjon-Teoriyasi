@@ -9,7 +9,9 @@ import time
 import bcodec as bc
 
 N = 50_000
-LIMIT = 10**13  # 14 xonali sonlar chegarasi
+# 10**13 - 1 = 9 999 999 999 999: the largest 13-digit number. 10**13 itself is the
+# first 14-digit one, which is why the band below is labelled 13 digits (44 bits).
+LIMIT = 10**13
 ALPHABET94 = "".join(chr(c) for c in range(33, 127))
 
 
@@ -37,13 +39,22 @@ def show(title, data, cases, note=""):
 
 rnd = random.Random(11)
 
-# 1. 14 xonali tasodifiy sonlar — eng qiyin holat
-uniform = [rnd.randrange(LIMIT + 1) for _ in range(N)]
+# 0. chegara: 13 xona va 14 xona yonma-yon. Matn ham, kodek ham bir xonaga o'sadi,
+# shuning uchun nisbat o'zgarmaydi, lekin "14 xonali" yorlig'i faqat ikkinchi qatorga to'g'ri.
+for hi in (13, 14):
+    band = [rnd.randrange(10**hi) for _ in range(N)]
+    text_b = sum(len(str(v)) + 1 for v in band) / N      # digits + separator, CSV
+    codec_b = len(bc.encode_bits(band)) / N
+    print(f"\n0) 0 .. 10^{hi}-1 (ko'pi bilan {hi} xona): matn {text_b:.2f} bayt -> "
+          f"kodek {codec_b:.2f} bayt ({text_b / codec_b:.2f}x), chegara {hi * 0.4152:.2f} bayt")
+
+# 1. 13 xonali tasodifiy sonlar — eng qiyin holat
+uniform = [rnd.randrange(LIMIT) for _ in range(N)]
 show(
-    "1) 14 xonali tasodifiy son (0 .. 10^13)",
+    "1) 13 xonali tasodifiy son (0 .. 10^13-1)",
     uniform,
     [
-        ("text (14 xona)", lambda v: "\n".join(map(str, v)).encode()),
+        ("text (13 xona)", lambda v: "\n".join(map(str, v)).encode()),
         ("varint", lambda v: b"".join(bc.varint(x) for x in v)),
         ("bit-pack 44 bit", bc.encode_bits),
         ("B-xona 8 bayt", lambda v: b"".join(bc.to_cell(x) for x in v)),
@@ -103,8 +114,8 @@ print(f"  qaytarish: {bc.unpack(b_number, 10, 10**10) == group}")
 print(f"  matnda: {sum(len(str(x)) + 1 for x in group)} bayt · "
       f"B-son baytda: {len(b_number.to_bytes((b_number.bit_length() + 7) // 8, 'little'))} bayt")
 
-# 6. bitta 14 xonali son — uch ko'rinish
-n = 9_876_543_210_123
+# 6. bitta 14 xonali son — uch ko'rinish (14 xona = 47 bit = 5.88 bayt)
+n = 98_765_432_101_234
 print("\n6) Bitta 14 xonali sonning ko'rinishlari")
 print(f"  text    : {n}  ({len(str(n))} belgi)")
 print(f"  B-xona  : {bc.to_cell(n).hex()}  (8 bayt)")

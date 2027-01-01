@@ -215,12 +215,42 @@ in decoding this makes no difference.
 In BZT-R32, for every `d ∈ (0, 0.5]`,
 
 ```
-|d̂ − d| ≤ 2⁻²⁴ · d.
+|d̂ − d| ≤ 2⁻²⁴ · d        for d ≥ 2⁻¹²⁶      (normal range)
+|d̂ − d| ≤ 2⁻¹⁵⁰            for d <  2⁻¹²⁶      (subnormal range)
 ```
 
 *Proof.* The binary32 mantissa has `p = 24` bits. Rounding to the nearest number does not
-exceed half an ulp. For `d ∈ [2ᵉ, 2ᵉ⁺¹)` we have `ulp = 2⁻²³ ≤ 2⁻²³·d`, hence half an ulp
-`≤ 2⁻²⁴·d`. The bound does not depend on `e`, i.e. it holds however small `d` is. ∎
+exceed half an ulp. For `d ∈ [2ᵉ, 2ᵉ⁺¹)` with `e ≥ −126` we have `ulp = 2ᵉ⁻²³ ≤ 2⁻²³·d`,
+hence half an ulp `≤ 2⁻²⁴·d`, independent of `e`. The exponent field is 8 bits wide, so
+`e ≥ −126` is exactly the normal range; below it the encoding is subnormal, the spacing is
+fixed at `2⁻¹⁴⁹` and half an ulp is `2⁻¹⁵⁰`, which no longer scales with `d`. Hence the
+absolute bound `2⁻¹⁵⁰` in the subnormal range, with relative error `2⁻¹⁵⁰/d` rising to `1`
+at `d = 2⁻¹⁵⁰`, where `d̂ = 0`. ∎
+
+> **Correction (audit, 2027-01-01).** This theorem was previously stated for every
+> `d ∈ (0, 0.5]`, with the proof concluding "the bound does not depend on `e`, i.e. it holds
+> however small `d` is". That conclusion is wrong. It holds however small `d` is *within the
+> normal range*; the subnormal range breaks it, and the proof's own step `ulp = 2⁻²³` is the
+> step that silently assumes `e ≥ −126`.
+>
+> Measured in exact rational arithmetic (`Fraction`; the conversion to binary32 is the only
+> rounding, and it is the step being tested):
+>
+> | `d` | `\|d̂ − d\|` | claim `2⁻²⁴·d` | violated by |
+> |---|---|---|---|
+> | `2⁻¹²⁶ + 2⁻¹⁵⁰` | `2⁻¹⁵⁰` | `2⁻¹⁵⁰·4` | holds |
+> | `2⁻¹²⁷ + 2⁻¹⁵⁰` | `2⁻¹⁵⁰` | `2⁻¹⁵¹` | **2×** |
+> | `2⁻¹³⁰ + 2⁻¹⁵⁰` | `2⁻¹⁵⁰` | `4.379e-47` | **16×** |
+> | `2⁻¹⁵⁰` | `2⁻¹⁵⁰` (`d̂ = 0`) | `4.176e-53` | **1.678e7× = 2²⁴** |
+>
+> The threshold is exactly `2⁻¹²⁶`: the statement holds at `d = 2⁻¹²⁶` and fails at
+> `d = 2⁻¹²⁷`. Every `<` above is a strict rational comparison, not a float comparison.
+>
+> The same defect, in a different format, was found and fixed independently in
+> `BZT-CE32-bit21-bit24` as finding F-A22 — there the grid's finest binade begins above the
+> theoretical floor because one code is reserved for the exact offset, and the bound was
+> likewise quoted for all `d`. A bound quoted without the hypothesis that makes it true is
+> not a bound. This repository now states the hypothesis in the theorem, not in a footnote.
 
 ### Theorem I3 · The remainder law of float32
 

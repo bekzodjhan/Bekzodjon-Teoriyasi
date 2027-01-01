@@ -60,7 +60,7 @@ vardır:
 
 | Sınıf | Örnek | Durum |
 |---|---|---|
-| **Kanıtlandı** | rastgele 13 basamaklı sayı için 44 bit alt sınır (Shannon); BZT-R32 garantisi `\|d̂ − d\| ≤ 2⁻²⁴·d`; fixed32 ile BZT-R32'nin `d ≈ 0,002`'de kesişmesi | kitapta kanıtlarla |
+| **Kanıtlandı** | rastgele 13 basamaklı sayı için 44 bit alt sınır (Shannon); BZT-R32 garantisi `\|d̂ − d\| ≤ 2⁻²⁴·d` (d ≥ 2⁻¹²⁶); fixed32 ile BZT-R32'nin `d ≈ 0,002`'de kesişmesi | kitapta kanıtlarla |
 | **Burada ölçüldü** | 13,89 → 5,50 B (2,53×); sıralı kimlikler 11,0×; düşük kardinalite 8,71×; BZT-30 3,75 B/değer; C çekirdeği 95,2 M yazma/s, 84,6 M okuma/s | `experiments/` kayıtları |
 | **Varsayım** | «rastgele veride 10×»; Neuro-BZT'nin sinir ağırlıkları için doğruluk kazancı | **sonuç olarak iddia edilmiyor** |
 | **Çürütüldü** | eski «BZT 1.0 paketi»nin 10×/1000× iddiaları | `docs/15`'te çürütüldü |
@@ -116,7 +116,7 @@ BZT-R32, işaret bitinin bir **yan bayrağına** dönüştüğü 32 bitlik bir s
 
 Kitapta kanıtlanan sonuçlar:
 
-- göreli hata `|d̂ − d| ≤ 2⁻²⁴ · d` ile tüm tanım kümesinde düzgün biçimde sınırlıdır;
+- göreli hata `|d̂ − d| ≤ 2⁻²⁴ · d` (d ≥ 2⁻¹²⁶) ile tüm tanım kümesinde düzgün biçimde sınırlıdır;
 - 1'e yakın değerlerde BZT-R32, fixed32'den **22× daha duyarlıdır**;
 - düzgün dağılmış değerlerde fixed32, BZT-R32'den **86× daha duyarlıdır**;
 - ek bit harcanmaz: kod sayısı yine 2³¹'dir.

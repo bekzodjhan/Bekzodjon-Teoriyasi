@@ -1,5 +1,11 @@
 # Outreach pack — where to send, and what to write
 
+> **Audit note (2027-01-01).** Theorem I2 is quoted as `|d̂ − d| ≤ 2⁻²⁴·d` **for
+> `d ≥ 2⁻¹²⁶`** throughout the drafts below. As originally written it was stated for every
+> `d ∈ (0, 0.5]`; that is false in the binary32 subnormal range. If any of these letters has
+> already been sent, the recipient should be told. Corrected statement and counterexamples:
+> `docs/en/MATH_CORE_en.md` §I2.
+
 Everything here is ready to send. Replace nothing except your signature line if you wish.
 **Always send links, never attachments.**
 
@@ -38,8 +44,8 @@ attachments, one clear ask, and a subject line that says exactly what the work i
 >
 > I am an independent researcher in Uzbekistan. I have built a 32-bit format, BZT-R32, that
 > stores the distance to the nearest boundary (`d = 1 − x`) instead of `x` itself, using the
-> float32 sign bit as a side flag. It gives a uniform relative bound `|d̂ − d| ≤ 2⁻²⁴·d` over
-> the whole domain at no extra bit, and exact recovery for `d < 2⁻²⁹` (Sterbenz).
+> float32 sign bit as a side flag. It gives a uniform relative bound `|d̂ − d| ≤ 2⁻²⁴·d` (d ≥ 2⁻¹²⁶) over
+> the normal range at no extra bit, and exact recovery for `d < 2⁻²⁹` (Sterbenz).
 >
 > Your frame-of-reference work is the closest thing I know to this, and it is the comparison I
 > most want: I have written the protocol for a fair test against ZFP on real arrays but I have
@@ -62,7 +68,7 @@ attachments, one clear ask, and a subject line that says exactly what the work i
 > I am an independent researcher working on number representation and lossless encoding. My
 > work is in two parts: a lossless bit-packing codec (2.53× on random 14-digit integers, 11× on
 > sequential IDs) and a 32-bit format, BZT-R32, with a proved uniform relative-error bound
-> `|d̂ − d| ≤ 2⁻²⁴·d` near 1.
+> `|d̂ − d| ≤ 2⁻²⁴·d` (d ≥ 2⁻¹²⁶) near 1.
 >
 > SZ3 is the baseline I respect most, and it is the one I cannot test properly on my own: I
 > only have a 4-core VPS, no HPC allocation and no representative scientific arrays.
@@ -85,8 +91,8 @@ attachments, one clear ask, and a subject line that says exactly what the work i
 >
 > I am an independent researcher in Uzbekistan. I have written a 32-bit numeric format,
 > BZT-R32, that spends the unused float32 sign bit as a "side" flag and stores the distance to
-> 1 rather than the value. The result is a uniform relative-error bound, `|d̂ − d| ≤ 2⁻²⁴·d`,
-> over the entire domain, plus exact recovery for `d < 2⁻²⁹`.
+> 1 rather than the value. The result is a uniform relative-error bound, `|d̂ − d| ≤ 2⁻²⁴·d` (d ≥ 2⁻¹²⁶),
+> over the normal range, plus exact recovery for `d < 2⁻²⁹`.
 >
 > I am not claiming a better compressor. My question is narrower: in error-bounded lossy
 > compression, would a format with a *uniform relative* bound near a boundary (residuals,
@@ -160,7 +166,7 @@ For ИППИ РАН (Kharkevich Institute), МГУ ВМК, and Russian-speaking 
 >
 > Я построил 32-битный формат BZT-R32: знаковый бит float32 используется как флаг «стороны»,
 > а хранится не само число, а расстояние до 1 (`d = 1 − x`). Это даёт равномерную
-> относительную погрешность `|d̂ − d| ≤ 2⁻²⁴·d` на всей области определения без
+> относительную погрешность `|d̂ − d| ≤ 2⁻²⁴·d` (d ≥ 2⁻¹²⁶) на всей области определения без
 > дополнительного бита, а при `d < 2⁻²⁹` — точное восстановление (лемма Стербенза).
 > Всего в работе 12 теорем, доказательства короткие и опираются только на правила округления
 > IEEE-754.

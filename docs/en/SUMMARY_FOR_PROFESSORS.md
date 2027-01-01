@@ -26,14 +26,14 @@ information-theoretic bound is 5.40 bytes (43.2 bit); the codec sits at 44 bit, 
 of the bound. On structured data (sequential IDs, timestamps, low-cardinality columns) the
 saving is 3.4×–11×. On the format side, BZT-R32 spends the otherwise unused float32 sign bit as
 a "side" flag and stores the distance to 1 instead of the value, which yields a **uniform
-relative error bound** `|d̂ − d| ≤ 2⁻²⁴·d` over the whole domain at **no extra bit**.
+relative error bound** `|d̂ − d| ≤ 2⁻²⁴·d` (d ≥ 2⁻¹²⁶) over the whole domain at **no extra bit**.
 
 ## 3. What is proved (12 theorems, each with a short proof)
 
 | # | Statement |
 |---|---|
 | I1 | The (side, distance) representation is unique for every `x ∈ [0, 1)` |
-| I2 | `\|d̂ − d\| ≤ 2⁻²⁴·d` for all `d ∈ (0, 0.5]`, independent of the exponent |
+| I2 | `\|d̂ − d\| ≤ 2⁻²⁴·d` for all `d ∈ [2⁻¹²⁶, 0.5]`, independent of the exponent; `≤ 2⁻¹⁵⁰` below `2⁻¹²⁶` (corrected — the relative form does not extend into the subnormal range; see MATH_CORE §I2) |
 | I3 | float32's relative error on the same quantity is `2⁻²⁵/d` and diverges as `d → 0` |
 | I4 | The optimal switching threshold is exactly `d = 0.5` (from `2⁻²⁴ = 2⁻²⁵/d`) |
 | I5 | No extra bit is needed: the code count stays 2³¹ |

@@ -64,7 +64,7 @@ porque es donde debe empezar una revisión.
 
 | Clase | Ejemplo | Estado |
 |---|---|---|
-| **Demostrado** | cota inferior de 44 bits para un número aleatorio de 13 dígitos (Shannon); garantía de BZT-R32 `\|d̂ − d\| ≤ 2⁻²⁴·d`; cruce de fixed32 y BZT-R32 en `d ≈ 0,002` | con demostraciones en el libro |
+| **Demostrado** | cota inferior de 44 bits para un número aleatorio de 13 dígitos (Shannon); garantía de BZT-R32 `\|d̂ − d\| ≤ 2⁻²⁴·d` (d ≥ 2⁻¹²⁶); cruce de fixed32 y BZT-R32 en `d ≈ 0,002` | con demostraciones en el libro |
 | **Medido aquí** | 13,89 → 5,50 B (2,53×); IDs secuenciales 11,0×; baja cardinalidad 8,71×; BZT-30 3,75 B/valor; núcleo C 95,2 M escrituras/s y 84,6 M lecturas/s | registros en `experiments/` |
 | **Hipótesis** | «10× sobre datos arbitrarios»; mejoras de precisión de Neuro-BZT para pesos neuronales | **no se afirma como resultado** |
 | **Refutado** | las afirmaciones de 10×/1000× del antiguo «paquete BZT 1.0» | refutado en `docs/15` |
@@ -122,7 +122,7 @@ BZT-R32 es un formato numérico de 32 bits en el que el bit de signo se conviert
 
 Consecuencias, todas demostradas en el libro:
 
-- el error relativo está acotado por `|d̂ − d| ≤ 2⁻²⁴ · d`, de forma uniforme en todo el dominio;
+- el error relativo está acotado por `|d̂ − d| ≤ 2⁻²⁴ · d` (d ≥ 2⁻¹²⁶), de forma uniforme en todo el dominio;
 - para valores cercanos a 1, BZT-R32 es **22× más preciso** que fixed32;
 - para valores uniformemente distribuidos, fixed32 es **86× más preciso** que BZT-R32;
 - no se gasta ningún bit extra: el número de códigos sigue siendo 2³¹.

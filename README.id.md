@@ -63,7 +63,7 @@ sebuah tinjauan seharusnya dimulai.
 
 | Kelas | Contoh | Status |
 |---|---|---|
-| **Terbukti** | batas bawah 44 bit untuk bilangan acak 13 digit (Shannon); jaminan BZT-R32 `\|d̂ − d\| ≤ 2⁻²⁴·d`; perpotongan fixed32 dan BZT-R32 pada `d ≈ 0,002` | dengan pembuktian di buku |
+| **Terbukti** | batas bawah 44 bit untuk bilangan acak 13 digit (Shannon); jaminan BZT-R32 `\|d̂ − d\| ≤ 2⁻²⁴·d` (d ≥ 2⁻¹²⁶); perpotongan fixed32 dan BZT-R32 pada `d ≈ 0,002` | dengan pembuktian di buku |
 | **Terukur di sini** | 13,89 → 5,50 B (2,53×); ID berurutan 11,0×; kardinalitas rendah 8,71×; BZT-30 3,75 B/nilai; inti C 95,2 juta tulis/dtk, 84,6 juta baca/dtk | catatan di `experiments/` |
 | **Hipotesis** | «10× pada data sembarang»; kenaikan akurasi Neuro-BZT untuk bobot neural | **tidak diklaim sebagai hasil** |
 | **Terbantah** | klaim 10×/1000× dari «paket BZT 1.0» sebelumnya | terbantah di `docs/15` |
@@ -120,7 +120,7 @@ BZT-R32 adalah format numerik 32-bit yang bit tandanya menjadi **bendera sisi**:
 
 Konsekuensinya, semuanya dibuktikan di buku:
 
-- galat relatif dibatasi oleh `|d̂ − d| ≤ 2⁻²⁴ · d`, seragam di seluruh domain;
+- galat relatif dibatasi oleh `|d̂ − d| ≤ 2⁻²⁴ · d` (d ≥ 2⁻¹²⁶), seragam di seluruh domain;
 - untuk nilai dekat 1, BZT-R32 **22× lebih teliti** daripada fixed32;
 - untuk nilai tersebar seragam, fixed32 **86× lebih teliti** daripada BZT-R32;
 - tidak ada bit tambahan yang terpakai: jumlah kode tetap 2³¹.

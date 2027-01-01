@@ -63,7 +63,7 @@ onde uma revisão deve começar.
 
 | Classe | Exemplo | Estado |
 |---|---|---|
-| **Provado** | limite inferior de 44 bits para um número aleatório de 13 dígitos (Shannon); garantia do BZT-R32 `\|d̂ − d\| ≤ 2⁻²⁴·d`; cruzamento de fixed32 e BZT-R32 em `d ≈ 0,002` | com demonstrações no livro |
+| **Provado** | limite inferior de 44 bits para um número aleatório de 13 dígitos (Shannon); garantia do BZT-R32 `\|d̂ − d\| ≤ 2⁻²⁴·d` (d ≥ 2⁻¹²⁶); cruzamento de fixed32 e BZT-R32 em `d ≈ 0,002` | com demonstrações no livro |
 | **Medido aqui** | 13,89 → 5,50 B (2,53×); IDs sequenciais 11,0×; baixa cardinalidade 8,71×; BZT-30 3,75 B/valor; núcleo C 95,2 M escritas/s, 84,6 M leituras/s | registros em `experiments/` |
 | **Hipótese** | «10× em dados arbitrários»; ganhos de precisão do Neuro-BZT para pesos neurais | **não é afirmado como resultado** |
 | **Refutado** | as afirmações de 10×/1000× do antigo «pacote BZT 1.0» | refutado em `docs/15` |
@@ -121,7 +121,7 @@ lado**:
 
 Consequências, todas demonstradas no livro:
 
-- o erro relativo é limitado por `|d̂ − d| ≤ 2⁻²⁴ · d`, uniformemente em todo o domínio;
+- o erro relativo é limitado por `|d̂ − d| ≤ 2⁻²⁴ · d` (d ≥ 2⁻¹²⁶), uniformemente em todo o domínio;
 - para valores próximos de 1, o BZT-R32 é **22× mais preciso** que o fixed32;
 - para valores uniformemente distribuídos, o fixed32 é **86× mais preciso** que o BZT-R32;
 - nenhum bit extra é gasto: o número de códigos continua sendo 2³¹.

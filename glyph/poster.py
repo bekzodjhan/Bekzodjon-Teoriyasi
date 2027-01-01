@@ -29,12 +29,33 @@ PALETTE = ["#6D5EFC", "#22D3EE", "#34D399", "#FBBF24", "#FB7185",
 FONT_DIR = "/usr/share/fonts/truetype/dejavu/"
 
 
+def _font_dirs():
+    """Directories that may hold DejaVu fonts, in search order.
+
+    The old code only looked at the Debian path and crashed on any machine without it
+    (e.g. a clean venv where only matplotlib bundles the fonts).
+    """
+    dirs = [FONT_DIR]
+    try:
+        import importlib.util
+        spec = importlib.util.find_spec("matplotlib")
+        if spec and spec.origin:
+            dirs.append(os.path.join(os.path.dirname(spec.origin), "mpl-data", "fonts", "ttf"))
+    except Exception:
+        pass
+    return dirs
+
+
 def font(size: int, bold: bool = False, serif: bool = False):
-    if serif:
-        name = "DejaVuSerif-Bold.ttf" if bold else "DejaVuSerif.ttf"
-    else:
-        name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
-    return ImageFont.truetype(os.path.join(FONT_DIR, name), size)
+    sans = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
+    serif_name = "DejaVuSerif-Bold.ttf" if bold else "DejaVuSerif.ttf"
+    names = [serif_name, sans] if serif else [sans]
+    for directory in _font_dirs():
+        for name in names:
+            path = os.path.join(directory, name)
+            if os.path.exists(path):
+                return ImageFont.truetype(path, size)
+    return ImageFont.load_default()
 
 
 def rgb(hex_color: str, alpha: int = 255):

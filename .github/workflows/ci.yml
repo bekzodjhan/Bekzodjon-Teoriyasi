@@ -31,7 +31,10 @@ jobs:
         run: python3 -m ruff check bztx
 
       - name: Tekshiruv (testlar + belgi + C++ + bayt)
-        run: ./verify.sh
+        # --strict: a missing g++, ruff or numpy fails the job instead of silently
+        # skipping a section. GitHub sets CI=true, which enables strict mode too;
+        # the flag is passed explicitly so the intent survives a local run.
+        run: ./verify.sh --strict
 
       - name: BZT-X (P0 to'plami)
         # run_all exits non-zero when a stage fails; mathcheck exits non-zero when any

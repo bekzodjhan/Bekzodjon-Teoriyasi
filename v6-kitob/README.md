@@ -40,7 +40,7 @@ review, real HPC cluster va haqiqiy QPU sinovi bajarilmagan.
 ## Kitobning asosiy yangiliklari
 
 - **BZT-R32** — ishor biti «tomon» bayrog'i bo'ldi: pastki yarim float32 bilan bir
-  xil, yuqori yarim `1` ga yaqin sonlarni aniq saqlaydi (`|d̂ − d| ≤ 2⁻²⁴·d`).
+  xil, yuqori yarim `1` ga yaqin sonlarni aniq saqlaydi (`|d̂ − d| ≤ 2⁻²⁴·d` (d ≥ 2⁻¹²⁶)).
 - **BZT-F** — ixtiyoriy butun oraliq uchun frame-of-reference formati.
 - Halol benchmark protokoli, Neyro-BZT tanqidi va tuzatish rejasi, 90 kunlik
   yo'l xaritasi.

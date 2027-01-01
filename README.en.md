@@ -123,7 +123,7 @@ page, because it is where a reviewer should start.
 
 | Class | Example | Status |
 |---|---|---|
-| **Proved** | 43.2-bit lower bound (44 bit rounded up) for a random number below 10¹³ (Shannon); BZT-R32 guarantee `\|d̂ − d\| ≤ 2⁻²⁴·d`; fixed32 and BZT-R32 cross at `d ≈ 0.002` | written out with proofs in the book |
+| **Proved** | 43.2-bit lower bound (44 bit rounded up) for a random number below 10¹³ (Shannon); BZT-R32 guarantee `\|d̂ − d\| ≤ 2⁻²⁴·d` (d ≥ 2⁻¹²⁶); fixed32 and BZT-R32 cross at `d ≈ 0.002` | written out with proofs in the book |
 | **Measured here** | 13.89 → 5.50 B (2.53×); sequential IDs 11.0×; low-cardinality 8.71×; BZT-30 3.75 B/value; C kernel 95.2 M writes/s, 84.6 M reads/s | logs in `experiments/` |
 | **Hypothesis** | "10× on arbitrary data"; Neuro-BZT accuracy gains for neural weights | **not claimed as a result** |
 | **Rejected** | the 10×/1000× claims of the earlier "BZT 1.0 package" | refuted in `docs/15` |
@@ -190,7 +190,7 @@ BZT-R32 is a 32-bit numeric format in which the sign bit becomes a **side flag**
 
 Consequences, all proved in the book:
 
-- relative error is bounded by `|d̂ − d| ≤ 2⁻²⁴ · d` — uniform over the whole domain;
+- relative error is bounded by `|d̂ − d| ≤ 2⁻²⁴ · d` (d ≥ 2⁻¹²⁶) — uniform over the whole domain;
 - for values near 1, BZT-R32 is **22× more accurate** than fixed32;
 - for uniformly spread values, fixed32 is **86× more accurate** than BZT-R32;
 - no extra bit is spent: the code count is still 2³¹.

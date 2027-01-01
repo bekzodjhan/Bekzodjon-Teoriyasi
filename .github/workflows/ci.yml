@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: LICENSE is canonical MIT, and NOTICE covers third-party data
+        run: python3 scripts/check_license.py
 
       - uses: actions/setup-python@v5
         with:

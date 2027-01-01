@@ -89,6 +89,17 @@ o'lchangan joyda yozilgan.
 | 5 | 2026 | «Yadro va halqa» — 42 sahifa | [Release v5.0](https://github.com/bekzodjhan/Bekzodjon-Teoriyasi/releases/tag/v5.0) |
 | 2 | 2026 | «Yadro va halqalar» (BZT-R) — 49 sahifa | [PDF](v2-yadro-halqa/book/BEKZODJON_THEORY_YADRO.pdf) |
 | 1 | 2026 | birinchi nashr: B-son, B-xona, B-token | [`docs/`](docs/) |
+> ### 📕 5-nashr — «Yadro va halqa» (2026-12-22, tarixiy)
+>
+> To‘rtinchi nashr auditdan o‘tdi: 10 da’vo rad etildi, 3 hisoblash xatosi tuzatildi.
+> Yozuv **ikki tomonlama** bo‘ldi — qoldiq `d = min(x, 1 − x)`, qo‘shimcha bit kerak emas.
+> Optimal chegara **0.5** deb isbotlandi.
+>
+> - 📕 [Kitob, 42 sahifa (PDF)](v5-yadro-halqa/out/Bekzodjon_Theory_5_nashr.pdf)
+> - 💻 [Kod, o‘lchov, testlar](v5-yadro-halqa/README.md) — `core/ring.py`, 13 test, 8 rasm
+> - 📊 [Audit](v5-yadro-halqa/docs/AUDIT_5_UZ.md) · [11 savol-javob](v5-yadro-halqa/docs/OCHIQ_SAVOLLAR_UZ.md) · [Protokol](v5-yadro-halqa/docs/PROTOKOL_5_UZ.md)
+> - Raqamlar: [`out/results5.json`](v5-yadro-halqa/out/results5.json) — quyidagi
+>   tuzatishga qarang.
 
 > ### 🆕 v2 — «Yadro va halqalar» (2026)
 >
